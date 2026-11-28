@@ -15792,6 +15792,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position de vente (SHORT) d\u00e9j\u00e0 ouverte sur cet actif."
+          },
+          "outcome": {
+            "retPct": -0.945,
+            "hit": true
           }
         },
         "ETHUSDT": {
@@ -15805,6 +15809,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "\u00c9vitement d'une surexposition vendeuse sur le march\u00e9 crypto durant un week-end de Thanksgiving \u00e0 faible liquidit\u00e9, malgr\u00e9 une tendance baissi\u00e8re marqu\u00e9e."
+          },
+          "outcome": {
+            "retPct": -1.44,
+            "hit": true
           }
         },
         "XRPUSDT": {
@@ -15818,6 +15826,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "La divergence entre la force fondamentale locale de Ripple et la faiblesse macro\u00e9conomique globale incite \u00e0 rester neutre."
+          },
+          "outcome": {
+            "retPct": -1.357,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -15831,6 +15843,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position de vente (SHORT) d\u00e9j\u00e0 ouverte sur cet actif."
+          },
+          "outcome": {
+            "retPct": -0.664,
+            "hit": true
           }
         },
         "SOLUSDT": {
@@ -15844,6 +15860,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position d'achat (LONG) d\u00e9j\u00e0 ouverte sur cet actif."
+          },
+          "outcome": {
+            "retPct": -2.069,
+            "hit": null
           }
         }
       },
@@ -16382,7 +16402,8 @@
             "stop": 570.0,
             "target": 510.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "SOLUSDT": {
@@ -16422,25 +16443,130 @@
         "candidatesTokenCount": 1029,
         "totalTokenCount": 12934
       }
+    },
+    {
+      "barClose": 1795896000000,
+      "requestedAt": 1795896096840,
+      "analyzedAt": 1795896121698,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La macro\u00e9conomie p\u00e8se lourdement sur les actifs risqu\u00e9s. Avec une croissance solide et une inflation persistante, les march\u00e9s anticipent une hausse des taux de la Fed le 9 d\u00e9cembre. Le dollar fort et les rendements \u00e9lev\u00e9s des Treasuries accentuent les sorties record des ETF spot Bitcoin en novembre.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 42,
+          "reason": "Le rejet brutal du rebond de vendredi \u00e0 62,1k$ vers un plus bas \u00e0 58,7k$ confirme l'absence de force acheteuse. Les pressions macro\u00e9conomiques persistent, notamment avec des sorties record d'ETF spot BTC en novembre (~4,7 milliards de dollars), la force du dollar am\u00e9ricain et la perspective d'une hausse des taux de la Fed le 9 d\u00e9cembre.",
+          "risks": "Support acheteur dense d\u00e9tect\u00e9 sur le carnet d'ordres entre 50k$ et 58k$, faible liquidit\u00e9 du week-end pouvant provoquer un short squeeze temporaire.",
+          "price0": 59320.2,
+          "breakout": null,
+          "trade": {
+            "action": "SHORT",
+            "conviction": 65,
+            "reason": "La tendance 4H reste r\u00e9solument baissi\u00e8re sous l'EMA 200 (68,1k$) et les EMAs \u00e0 court terme. Le march\u00e9 a nettoy\u00e9 les positions de levier lors de la baisse de vendredi (228M$ liquid\u00e9s), ouvrant la voie \u00e0 une nouvelle baisse ordonn\u00e9e vers le support majeur de la zone des 55k$.",
+            "stop": 61300.0,
+            "target": 55500.0,
+            "maxHoldHours": 48,
+            "valid": true
+          }
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "ETH a \u00e9chou\u00e9 \u00e0 maintenir le niveau de support de 1664$, qui fait maintenant office de r\u00e9sistance. Le sentiment g\u00e9n\u00e9ral reste tr\u00e8s baissier avec une baisse de l'int\u00e9r\u00eat ouvert de 11% sur Hyperliquid, indiquant une capitulation partielle des acheteurs et des sorties continues des ETF.",
+          "risks": "Indicateurs techniques proches de zones de survente (RSI quotidien \u00e0 28), rebond technique possible si le BTC se stabilise.",
+          "price0": 1646.47,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position vendeuse d\u00e9j\u00e0 ouverte sur ETH (entr\u00e9e \u00e0 1665.2, stop \u00e0 1720, target \u00e0 1545), actuellement en profit l\u00e9ger."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 45,
+          "reason": "Le r\u00e9cent rebond technique vers 0,98$ (li\u00e9 au partenariat de Ripple Custody avec la banque turque Yap\u0131 Kredi et l'approbation de l'amendement de pr\u00eat) s'est estomp\u00e9. L'actif fait face \u00e0 une lib\u00e9ration d'un milliard de jetons XRP d'ici le 1er d\u00e9cembre, augmentant la pression vendeuse potentielle.",
+          "risks": "Soutien communautaire fort et dynamique sp\u00e9culative propre \u00e0 XRP qui r\u00e9siste parfois aux tendances globales du march\u00e9.",
+          "price0": 0.9376,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position vendeuse d\u00e9j\u00e0 ouverte sur XRP (entr\u00e9e \u00e0 0.9416, stop \u00e0 0.9782, target \u00e0 0.86), actuellement en l\u00e9ger profit."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "BNB fait preuve d'une relative r\u00e9silience autour des 550$ malgr\u00e9 la publication de son litepaper pour une nouvelle L1 d\u00e9di\u00e9e au trading haute fr\u00e9quence et aux agents IA sans nouveau jeton (testnet au T1 2027). La dynamique reste toutefois comprim\u00e9e sous les EMA 20/50 4H.",
+          "risks": "Baisse globale du march\u00e9 entra\u00eenant le BNB, mais soutenu par l'utilit\u00e9 du token comme gaz et collat\u00e9ral.",
+          "price0": 550.72,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position vendeuse d\u00e9j\u00e0 ouverte sur BNB (entr\u00e9e \u00e0 550.73, stop \u00e0 570, target \u00e0 510)."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "DOWN",
+          "probUp": 42,
+          "reason": "SOL est sous forte pression vendeuse (-25,7% en novembre) avec des flux importants de baleines transf\u00e9rant des SOL vers FalconX pour les liquider. Le support cl\u00e9 hebdomadaire entre 62$ et 70$ est activement test\u00e9 et un \u00e9chec pourrait acc\u00e9l\u00e9rer les pertes vers les 60$.",
+          "risks": "Annonces institutionnelles positives r\u00e9centes (Aon et DTCC choisissant Solana) qui pourraient soutenir le prix si le march\u00e9 se stabilise.",
+          "price0": 70.52,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position acheteuse actuellement ouverte (entr\u00e9e \u00e0 73.26, stop \u00e0 69.2, target \u00e0 78.4). Le prix teste actuellement notre stop, aucune nouvelle transaction possible."
+          }
+        }
+      },
+      "queries": [
+        "\"BTC\" price Nov 2026",
+        "crypto market news November 28 2026",
+        "\"bitcoin\" OR \"crypto\" November 2026",
+        "macro economic events late November 2026",
+        "\"ETH\" price \"November 28 2026\"",
+        "\"XRP\" \"November 2026\" news",
+        "\"SOL\" \"Solana\" news November 2026",
+        "\"BNB\" news November 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4155,
+        "candidatesTokenCount": 1260,
+        "totalTokenCount": 11523
+      }
     }
   ],
   "attempts": {
-    "1795867200000": 1,
-    "1795881600000": 1
+    "1795881600000": 1,
+    "1795896000000": 1
   },
-  "generatedAt": 1795895168112,
+  "generatedAt": 1795896096840,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 136,
-    "totalTokens": 1552864,
+    "analyses": 137,
+    "totalTokens": 1564387,
     "direction": {
-      "scored": 650,
-      "called": 323,
-      "neutral": 327,
-      "hits": 190,
-      "hitRate": 0.5882,
-      "brier": 0.2422,
+      "scored": 655,
+      "called": 326,
+      "neutral": 329,
+      "hits": 193,
+      "hitRate": 0.592,
+      "brier": 0.2419,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -16490,43 +16616,26 @@
       }
     },
     "portfolio": {
-      "trades": 33,
-      "wins": 20,
-      "winRate": 0.6061,
-      "avgR": 0.3452,
-      "totalR": 11.3916,
+      "trades": 34,
+      "wins": 21,
+      "winRate": 0.6176,
+      "avgR": 0.3573,
+      "totalR": 12.1467,
       "open": 4,
-      "equityMarked": 561.252944,
-      "returnPct": 12.2506
+      "equityMarked": 560.678487,
+      "returnPct": 12.1357
     }
   },
   "lastRun": {
-    "at": 1795895168112,
-    "status": "up-to-date",
+    "at": 1795896096840,
+    "status": "ok",
     "error": null,
-    "barClose": 1795881600000
+    "barClose": 1795896000000
   },
   "portfolio": {
     "startCapital": 500.0,
-    "equity": 557.791365,
+    "equity": 562.050054,
     "positions": [
-      {
-        "id": "BTCUSDT-1795708800000",
-        "symbol": "BTCUSDT",
-        "side": "SHORT",
-        "entryTime": 1795723200000,
-        "entryPrice": 60697.1,
-        "stop": 62400.0,
-        "target": 57000.0,
-        "risk": 1702.9000000000015,
-        "stake": 5.639924,
-        "conviction": 60,
-        "reason": "Le rebond au-dessus de 60k$ est principalement d\u00fb \u00e0 des rachats de shorts techniques. Entr\u00e9e en SHORT sous la r\u00e9sistance locale pour viser 57k$, stop \u00e0 62,4k$ (environ 1,5x ATR) pour se prot\u00e9ger en cas d'extension du rebond.",
-        "exitBy": 1795896000000,
-        "lastBar": 1795867200000,
-        "markR": 0.8124,
-        "markPrice": 59313.6
-      },
       {
         "id": "SOLUSDT-1795752000000",
         "symbol": "SOLUSDT",
@@ -16540,9 +16649,9 @@
         "conviction": 65,
         "reason": "Le puissant catalyseur fondamental de la joint-venture japonaise SBI Solana Global et le retour de flux ETF positifs l\u00e9gitiment un achat \u00e0 court terme avec stop sous l'EMA20.",
         "exitBy": 1796025600000,
-        "lastBar": 1795867200000,
-        "markR": -0.6897,
-        "markPrice": 70.46
+        "lastBar": 1795881600000,
+        "markR": -0.6576,
+        "markPrice": 70.59
       },
       {
         "id": "ETHUSDT-1795824000000",
@@ -16557,9 +16666,9 @@
         "conviction": 60,
         "reason": "La tendance de fond est baissi\u00e8re avec un d\u00e9couplage n\u00e9gatif par rapport aux actions. Sous l'EMA20 et 50, l'ETH est sous pression constante en raison de la chute de 58% des frais br\u00fbl\u00e9s. Une position courte cible le bas r\u00e9cent \u00e0 1536 avec un stop de s\u00e9curit\u00e9 au-dessus de l'EMA50.",
         "exitBy": 1796011200000,
-        "lastBar": 1795867200000,
-        "markR": 0.3633,
-        "markPrice": 1645.29
+        "lastBar": 1795881600000,
+        "markR": 0.3307,
+        "markPrice": 1647.08
       },
       {
         "id": "XRPUSDT-1795867200000",
@@ -16574,9 +16683,26 @@
         "conviction": 65,
         "reason": "Le momentum \u00e0 court terme est baissier, sous les EMA20/50. Le d\u00e9verrouillage massif de jetons le 1er d\u00e9cembre et la baisse des volumes d'ETF soutiennent un trade vendeur vers le support des $0,86.",
         "exitBy": 1796054400000,
-        "lastBar": 1795881599999,
-        "markR": 0.1257,
-        "markPrice": 0.937
+        "lastBar": 1795881600000,
+        "markR": 0.0874,
+        "markPrice": 0.9384
+      },
+      {
+        "id": "BNBUSDT-1795881600000",
+        "symbol": "BNBUSDT",
+        "side": "SHORT",
+        "entryTime": 1795896000000,
+        "entryPrice": 550.73,
+        "stop": 570.0,
+        "target": 510.0,
+        "risk": 19.269999999999982,
+        "stake": 5.620501,
+        "conviction": 75,
+        "reason": "La pression juridique accrue (DOJ et gel de fonds) et la fragilit\u00e9 technique sous les r\u00e9sistances EMAs court terme offrent un excellent point d'entr\u00e9e pour viser le support des 510 $.",
+        "exitBy": 1796068800000,
+        "lastBar": 1795895999999,
+        "markR": -0.0062,
+        "markPrice": 550.85
       }
     ],
     "trades": [
@@ -17173,6 +17299,24 @@
         "rNet": -0.0445,
         "pnl": -0.247682,
         "equityAfter": 557.791365
+      },
+      {
+        "id": "BTCUSDT-1795708800000",
+        "symbol": "BTCUSDT",
+        "side": "SHORT",
+        "entryTime": 1795723200000,
+        "entryPrice": 60697.1,
+        "stop": 62400.0,
+        "target": 57000.0,
+        "stake": 5.639924,
+        "conviction": 60,
+        "reason": "Le rebond au-dessus de 60k$ est principalement d\u00fb \u00e0 des rachats de shorts techniques. Entr\u00e9e en SHORT sous la r\u00e9sistance locale pour viser 57k$, stop \u00e0 62,4k$ (environ 1,5x ATR) pour se prot\u00e9ger en cas d'extension du rebond.",
+        "exitTime": 1795896000000,
+        "exitPrice": 59320.2,
+        "exitReason": "TIME",
+        "rNet": 0.7551,
+        "pnl": 4.258689,
+        "equityAfter": 562.050054
       }
     ],
     "entryAfterAnalysisSince": 1794345059480
