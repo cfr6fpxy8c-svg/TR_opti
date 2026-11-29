@@ -15900,6 +15900,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position vendeuse d\u00e9j\u00e0 ouverte et active sur le Bitcoin."
+          },
+          "outcome": {
+            "retPct": -0.922,
+            "hit": true
           }
         },
         "ETHUSDT": {
@@ -15918,6 +15922,10 @@
             "maxHoldHours": 48,
             "valid": true,
             "status": "opened"
+          },
+          "outcome": {
+            "retPct": -0.896,
+            "hit": true
           }
         },
         "XRPUSDT": {
@@ -15931,6 +15939,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Le XRP est actuellement pi\u00e9g\u00e9 dans une phase de consolidation \u00e9troite et sans tendance claire, avec un RSI neutre \u00e0 51. Malgr\u00e9 des d\u00e9veloppements techniques encourageants sur le Ledger (XLS-65), l'environnement macro\u00e9conomique hostile et la faiblesse du BTC incitent \u00e0 rester \u00e0 l'\u00e9cart."
+          },
+          "outcome": {
+            "retPct": -0.938,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -15944,6 +15956,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position courte est d\u00e9j\u00e0 ouverte et active sur BNB."
+          },
+          "outcome": {
+            "retPct": -0.456,
+            "hit": true
           }
         },
         "SOLUSDT": {
@@ -15957,6 +15973,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position longue est d\u00e9j\u00e0 ouverte et active sur SOL."
+          },
+          "outcome": {
+            "retPct": -1.578,
+            "hit": true
           }
         }
       },
@@ -16457,7 +16477,8 @@
             "stop": 61300.0,
             "target": 55500.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "ETHUSDT": {
@@ -16538,25 +16559,126 @@
         "candidatesTokenCount": 1260,
         "totalTokenCount": 11523
       }
+    },
+    {
+      "barClose": 1795910400000,
+      "requestedAt": 1795910501696,
+      "analyzedAt": 1795910527842,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Ind\u00e9cision avant la semaine charg\u00e9e : PMI ISM et JOLTS mardi, NFP am\u00e9ricain vendredi. Le dollar (DXY) reste fort face aux attentes de hausses de taux de la Fed. Le sentiment crypto est en Extreme Fear (Fear & Greed \u00e0 8) apr\u00e8s les menaces de tarifs douaniers et les sorties massives d'ETF.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Le rebond de vendredi a \u00e9chou\u00e9 sous 62k$ et le BTC est retomb\u00e9 sous 60k$. Les flux ETF de novembre sont historiquement n\u00e9gatifs (-5,8 Md$). Le sentiment est en peur extr\u00eame (index \u00e0 8). Une cassure de la zone cl\u00e9 de support \u00e0 55 150 $ risquerait de d\u00e9clencher des liquidations massives de positions longues \u00e0 effet de levier vers 50k$ voire 40k$.",
+          "risks": "Rebond technique suite \u00e0 un RSI quotidien survendu ou retour d'app\u00e9tit pour le risque si les donn\u00e9es macro\u00e9conomiques de la semaine sont plus faibles que pr\u00e9vu.",
+          "price0": 59340.8,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Une position vendeuse (SHORT) est d\u00e9j\u00e0 ouverte sur le BTC dans notre portefeuille papier, emp\u00eachant toute nouvelle entr\u00e9e selon les r\u00e8gles du syst\u00e8me."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 35,
+          "reason": "La faiblesse d'ETH persiste avec un RSI quotidien sous 30 pendant 18 jours cons\u00e9cutifs (un record depuis 2018). Les contrats d'options montrent une forte demande de couverture de baisse (puts $1200 en janvier). Les flux restent tr\u00e8s d\u00e9fensifs et aucune impulsion acheteuse ne se dessine.",
+          "risks": "Sursaut technique violent d\u00fb au caract\u00e8re extr\u00eamement survendu du march\u00e9 (RSI \u00e9tir\u00e9).",
+          "price0": 1646.66,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Une position vendeuse (SHORT) est d\u00e9j\u00e0 ouverte sur l'ETH dans notre portefeuille papier, emp\u00eachant toute nouvelle entr\u00e9e selon les r\u00e8gles."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "XRP d\u00e9fend son support imm\u00e9diat \u00e0 0,93$-0,95$. Bien que la tendance globale soit baissi\u00e8re (-50% en 2026), le support hebdomadaire de long terme (qui monte depuis 2017) maintient le prix. Cependant, l'adoption croissante de RLUSD (le stablecoin de Ripple) menace \u00e0 terme l'utilit\u00e9 du XRP comme pont.",
+          "risks": "Risque de cassure du support si le BTC plonge sous 55k$, ou sursaut sp\u00e9culatif court-terme.",
+          "price0": 0.9396,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Une position vendeuse (SHORT) est d\u00e9j\u00e0 ouverte sur l'XRP dans notre portefeuille papier, emp\u00eachant toute nouvelle entr\u00e9e selon les r\u00e8gles."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 47,
+          "reason": "Binance a enti\u00e8rement lev\u00e9 la suspension des retraits li\u00e9e au hack d'octobre le 26 novembre, rassurant les utilisateurs. CZ s'est exprim\u00e9 au Binance Blockchain Week sur la s\u00e9curit\u00e9. De plus, 500M USDC ont \u00e9t\u00e9 inject\u00e9s dans le fonds d'urgence SAFU. Ces nouvelles stabilisent le BNB par rapport au march\u00e9.",
+          "risks": "Sensibilit\u00e9 aux baisses globales du march\u00e9 si le BTC casse ses supports cl\u00e9s.",
+          "price0": 552.5,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Une position vendeuse (SHORT) est d\u00e9j\u00e0 ouverte sur le BNB dans notre portefeuille papier, emp\u00eachant toute nouvelle entr\u00e9e selon les r\u00e8gles."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "DOWN",
+          "probUp": 42,
+          "reason": "Kyle Samani, l'un des plus grands taureaux de Solana, a retir\u00e9 528k SOL du staking et transf\u00e9r\u00e9 144k SOL (10,3M$) vers FalconX, marquant sa premi\u00e8re vente en 13 mois. Cela p\u00e8se sur le sentiment \u00e0 court terme. De plus, les parieurs Polymarket estiment \u00e0 48% la probabilit\u00e9 d'un SOL \u00e0 60$ d'ici fin 2026.",
+          "risks": "Lancement r\u00e9ussi d'applications sur sa nouvelle plateforme AI Playground ou forte activit\u00e9 de jetons m\u00e8mes.",
+          "price0": 70.5,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Une position acheteuse (LONG) est d\u00e9j\u00e0 ouverte sur SOL dans notre portefeuille papier, emp\u00eachant toute nouvelle entr\u00e9e selon les r\u00e8gles."
+          }
+        }
+      },
+      "queries": [
+        "crypto market news November 28 2026",
+        "bitcoin news November 29 2026",
+        "federal reserve schedule november 2026",
+        "cpi jobs release november december 2026",
+        "economic calendar November 30 2026 December 1 2026",
+        "crypto funding rates November 28 2026",
+        "solana news November 28 2026",
+        "binance bnb news November 28 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4223,
+        "candidatesTokenCount": 1200,
+        "totalTokenCount": 11821
+      }
     }
   ],
   "attempts": {
-    "1795881600000": 1,
-    "1795896000000": 1
+    "1795896000000": 1,
+    "1795910400000": 1
   },
-  "generatedAt": 1795909567600,
+  "generatedAt": 1795910501696,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 137,
-    "totalTokens": 1564387,
+    "analyses": 138,
+    "totalTokens": 1576208,
     "direction": {
-      "scored": 655,
-      "called": 326,
-      "neutral": 329,
-      "hits": 193,
-      "hitRate": 0.592,
-      "brier": 0.2419,
+      "scored": 660,
+      "called": 330,
+      "neutral": 330,
+      "hits": 197,
+      "hitRate": 0.597,
+      "brier": 0.2417,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -16611,16 +16733,16 @@
       "winRate": 0.6176,
       "avgR": 0.3573,
       "totalR": 12.1467,
-      "open": 4,
-      "equityMarked": 560.296182,
-      "returnPct": 12.0592
+      "open": 5,
+      "equityMarked": 560.151228,
+      "returnPct": 12.0302
     }
   },
   "lastRun": {
-    "at": 1795909567600,
-    "status": "up-to-date",
+    "at": 1795910501696,
+    "status": "ok",
     "error": null,
-    "barClose": 1795896000000
+    "barClose": 1795910400000
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -16639,9 +16761,9 @@
         "conviction": 65,
         "reason": "Le puissant catalyseur fondamental de la joint-venture japonaise SBI Solana Global et le retour de flux ETF positifs l\u00e9gitiment un achat \u00e0 court terme avec stop sous l'EMA20.",
         "exitBy": 1796025600000,
-        "lastBar": 1795881600000,
-        "markR": -0.67,
-        "markPrice": 70.54
+        "lastBar": 1795896000000,
+        "markR": -0.6995,
+        "markPrice": 70.42
       },
       {
         "id": "ETHUSDT-1795824000000",
@@ -16656,9 +16778,9 @@
         "conviction": 60,
         "reason": "La tendance de fond est baissi\u00e8re avec un d\u00e9couplage n\u00e9gatif par rapport aux actions. Sous l'EMA20 et 50, l'ETH est sous pression constante en raison de la chute de 58% des frais br\u00fbl\u00e9s. Une position courte cible le bas r\u00e9cent \u00e0 1536 avec un stop de s\u00e9curit\u00e9 au-dessus de l'EMA50.",
         "exitBy": 1796011200000,
-        "lastBar": 1795881600000,
-        "markR": 0.3429,
-        "markPrice": 1646.41
+        "lastBar": 1795896000000,
+        "markR": 0.3551,
+        "markPrice": 1645.74
       },
       {
         "id": "XRPUSDT-1795867200000",
@@ -16673,9 +16795,9 @@
         "conviction": 65,
         "reason": "Le momentum \u00e0 court terme est baissier, sous les EMA20/50. Le d\u00e9verrouillage massif de jetons le 1er d\u00e9cembre et la baisse des volumes d'ETF soutiennent un trade vendeur vers le support des $0,86.",
         "exitBy": 1796054400000,
-        "lastBar": 1795881600000,
-        "markR": 0.0902,
-        "markPrice": 0.9383
+        "lastBar": 1795896000000,
+        "markR": 0.0656,
+        "markPrice": 0.9392
       },
       {
         "id": "BNBUSDT-1795881600000",
@@ -16690,9 +16812,26 @@
         "conviction": 75,
         "reason": "La pression juridique accrue (DOJ et gel de fonds) et la fragilit\u00e9 technique sous les r\u00e9sistances EMAs court terme offrent un excellent point d'entr\u00e9e pour viser le support des 510 $.",
         "exitBy": 1796068800000,
-        "lastBar": 1795895999999,
-        "markR": -0.0768,
-        "markPrice": 552.21
+        "lastBar": 1795896000000,
+        "markR": -0.082,
+        "markPrice": 552.31
+      },
+      {
+        "id": "BTCUSDT-1795896000000",
+        "symbol": "BTCUSDT",
+        "side": "SHORT",
+        "entryTime": 1795910400000,
+        "entryPrice": 59340.8,
+        "stop": 61300.0,
+        "target": 55500.0,
+        "risk": 1959.199999999997,
+        "stake": 5.620501,
+        "conviction": 65,
+        "reason": "La tendance 4H reste r\u00e9solument baissi\u00e8re sous l'EMA 200 (68,1k$) et les EMAs \u00e0 court terme. Le march\u00e9 a nettoy\u00e9 les positions de levier lors de la baisse de vendredi (228M$ liquid\u00e9s), ouvrant la voie \u00e0 une nouvelle baisse ordonn\u00e9e vers le support majeur de la zone des 55k$.",
+        "exitBy": 1796083200000,
+        "lastBar": 1795910399999,
+        "markR": 0.021,
+        "markPrice": 59299.7
       }
     ],
     "trades": [
