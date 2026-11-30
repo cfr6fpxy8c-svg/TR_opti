@@ -19547,7 +19547,11 @@
             "reason": "Une position SHORT est d\u00e9j\u00e0 ouverte et se cl\u00f4turera \u00e0 21h00. Le rebond technique actuel limite l'attrait d'une nouvelle entr\u00e9e imm\u00e9diate."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -3.907,
+            "hit": null
+          }
         },
         "ETHUSDT": {
           "direction": "DOWN",
@@ -19561,7 +19565,11 @@
             "reason": "Une position SHORT est d\u00e9j\u00e0 en cours jusqu'\u00e0 21h00. La faiblesse persistante d'ETH incite \u00e0 la prudence face \u00e0 tout rebond technique temporaire."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.746,
+            "hit": true
+          }
         },
         "XRPUSDT": {
           "direction": "NEUTRAL",
@@ -19575,7 +19583,11 @@
             "reason": "Une position SHORT est d\u00e9j\u00e0 active dans le portefeuille jusqu'au 1er d\u00e9cembre."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.573,
+            "hit": null
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -19589,7 +19601,11 @@
             "reason": "Absence de signal directionnel clair. L'annonce du nouveau L1 offre un soutien fondamental, mais le contexte g\u00e9n\u00e9ral reste trop risqu\u00e9 pour initier une position."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.163,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -19603,7 +19619,11 @@
             "reason": "Aucun breakout technique n'est valid\u00e9. SOL \u00e9volue au milieu de son canal de prix, ce qui ne pr\u00e9sente aucun avantage statistique clair."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.685,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -20215,10 +20235,128 @@
         "candidatesTokenCount": 1154,
         "totalTokenCount": 11686
       }
+    },
+    {
+      "barClose": 1796068800000,
+      "requestedAt": 1796068947464,
+      "analyzedAt": 1796068976619,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Le FOMC est en p\u00e9riode de r\u00e9serve avant sa r\u00e9union des 8-9 d\u00e9cembre. Les march\u00e9s anticipent \u00e0 ~85-90% une hausse des taux de 25 pb en raison de pressions inflationnistes persistantes (PCE \u00e0 3,8%). L'attention se tourne vers l'ISM manufacturier (mardi) et le rapport NFP (vendredi) dans un contexte de",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Le march\u00e9 subit une pression vendeuse intense avec des sorties de fonds record sur les ETF spot Bitcoin en novembre (5,78 Md$), men\u00e9es par BlackRock. De plus, l'offre de stablecoins s'est fortement contract\u00e9e de 8,1 Md$ en 60 jours, limitant la liquidit\u00e9 disponible. Le sentiment g\u00e9n\u00e9ral est fig\u00e9 dans l'extr\u00eame peur (indice \u00e0 19), et la structure technique sous les EMA 20/50 reste baissi\u00e8re.",
+          "risks": "Un rebond technique li\u00e9 \u00e0 des rachats \u00e0 bon compte sur le support cl\u00e9 des 55 000 $ ou un short squeeze d\u00fb au taux de financement positif.",
+          "price0": 58071.4,
+          "trade": {
+            "action": "SHORT",
+            "conviction": 65,
+            "reason": "Profiter de la cassure du support pour viser un test des plus bas \u00e0 55 200 $. Le stop \u00e0 1,5x ATR prot\u00e8ge contre un bruit de march\u00e9 au-dessus de l'EMA20.",
+            "stop": 59651.9,
+            "target": 55200.0,
+            "maxHoldHours": 48,
+            "valid": true
+          },
+          "breakout4h": {
+            "side": "SHORT",
+            "level": 58200.1,
+            "decision": "GO",
+            "probTarget": 55,
+            "reason": "La rupture des 58 200 $ s'effectue avec un volume sup\u00e9rieur \u00e0 la moyenne. Bien que la zone des 55 000 $ offre un support solide, la dynamique baissi\u00e8re globale favorise une continuation.",
+            "ours": "rejected"
+          },
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 42,
+          "reason": "La baisse s'acc\u00e9l\u00e8re sous l'effet de sorties de capitaux continues sur les ETF Ethereum (287 M$ de retraits la semaine derni\u00e8re, 9e semaine cons\u00e9cutive de baisse). Bien que l'entreprise Bitmine continue d'accumuler de l'ETH (d\u00e9tenant 4,98 % de l'offre), la chute du cours d\u00e9grade la valeur de sa tr\u00e9sorerie, alimentant la morosit\u00e9. Technique sous les EMA 20/50.",
+          "risks": "Soutien acheteur r\u00e9silient sur le bas des 10 jours \u00e0 1536 $ ou diminution du rythme des sorties ETF.",
+          "price0": 1622.24,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position vendeuse est d\u00e9j\u00e0 ouverte sur cet actif."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 38,
+          "reason": "Le d\u00e9blocage mensuel massif d'un milliard de tokens XRP de l'entiercement (escrow) pr\u00e9vu le 1er d\u00e9cembre p\u00e8se sur la psychologie du march\u00e9. De plus, l'adoption de la stablecoin RLUSD de Ripple se fait majoritairement sur Ethereum (2,06 Md$) plut\u00f4t que sur le XRP Ledger (729 M$), d\u00e9cevant les attentes fondamentales. Death cross valid\u00e9 en unit\u00e9 de temps horaire.",
+          "risks": "Ripple peut d\u00e9cider de replacer une part importante des tokens d\u00e9bloqu\u00e9s sous s\u00e9questre, att\u00e9nuant la pression.",
+          "price0": 0.9238,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position vendeuse est d\u00e9j\u00e0 ouverte sur cet actif."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "BNB montre une relative r\u00e9silience face \u00e0 la correction globale du march\u00e9. Binance soutient l'\u00e9cosyst\u00e8me en lan\u00e7ant le trading de plus de 1000 actions de Hong Kong (bStocks) via USDC le 1er d\u00e9cembre, \u00e9largissant l'utilit\u00e9 des stablecoins. L'absence de tendance claire (oscillations autour des EMA 20/50) incite \u00e0 la neutralit\u00e9 technique \u00e0 court terme.",
+          "risks": "Une capitulation du march\u00e9 crypto entra\u00eenerait BNB sous le support des 540 $.",
+          "price0": 546.51,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de signal directionnel clair ou de breakout sur BNB, qui \u00e9volue sans tendance bien d\u00e9finie."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 47,
+          "reason": "Les fondamentaux de Solana restent solides avec une croissance de 96 % des transferts de stablecoins sur un an et la cr\u00e9ation de SBI Solana Global. N\u00e9anmoins, les flux institutionnels se d\u00e9gradent avec des sorties sur les ETF spot (-3,95 M$ la semaine derni\u00e8re) et le cours reste bloqu\u00e9 sous ses EMA 20/50/200, \u00e0 proximit\u00e9 du bas de son canal \u00e0 69 $.",
+          "risks": "Un rebond technique sur la borne basse \u00e0 69 $ ou \u00e0 l'inverse une rupture vers les 64,8 $ en cas de panique.",
+          "price0": 70.3,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "SOL consolide pr\u00e8s du bas de son canal sans signal de breakout valid\u00e9. Mieux vaut rester \u00e0 l'\u00e9cart."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "\"crypto news\" November 30 2026",
+        "macro calendar November 30 2026",
+        "Fed speakers Nov 30 2026 OR Dec 1 2026",
+        "BTC ETF flows November 30 2026",
+        "\"XRP\" \"news\" November 30 2026",
+        "\"BNB\" \"news\" November 30 2026",
+        "\"Solana\" \"news\" November 30 2026",
+        "\"Fear and Greed Index\" November 30 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4226,
+        "candidatesTokenCount": 1582,
+        "totalTokenCount": 11452
+      }
     }
   ],
   "attempts": {
-    "1796054400000": 1
+    "1796054400000": 1,
+    "1796068800000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -20237,9 +20375,9 @@
         "conviction": 65,
         "reason": "La tendance est baissi\u00e8re avec un death cross quotidien et le d\u00e9blocage d'un milliard de jetons le 1er d\u00e9cembre agissant comme un catalyseur baissier puissant. Cible proche du support de 0.86$.",
         "exitBy": 1796115600000,
-        "lastBar": 1796061600000,
-        "markR": -0.0514,
-        "markPrice": 0.9233
+        "lastBar": 1796065200000,
+        "markR": -0.0844,
+        "markPrice": 0.9251
       },
       {
         "id": "ETHUSDT-1795996800000",
@@ -20254,9 +20392,9 @@
         "conviction": 65,
         "reason": "Profiter de la faiblesse relative d'ETH et de la fuite massive des capitaux du r\u00e9seau Ethereum. Objectif proche du plus bas \u00e0 10 jours, stop au-dessus de l'EMA50 (2x ATR).",
         "exitBy": 1796173200000,
-        "lastBar": 1796061600000,
-        "markR": 0.6457,
-        "markPrice": 1622.96
+        "lastBar": 1796065200000,
+        "markR": 0.6398,
+        "markPrice": 1623.31
       }
     ],
     "trades": [
@@ -20911,19 +21049,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796067987160,
+  "generatedAt": 1796068947464,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 155,
-    "totalTokens": 1839608,
+    "analyses": 156,
+    "totalTokens": 1851060,
     "direction": {
-      "scored": 745,
-      "called": 428,
-      "neutral": 317,
-      "hits": 266,
-      "hitRate": 0.6215,
-      "brier": 0.2393,
+      "scored": 750,
+      "called": 429,
+      "neutral": 321,
+      "hits": 267,
+      "hitRate": 0.6224,
+      "brier": 0.2391,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -20942,7 +21080,7 @@
         "totalR": 11.7308
       },
       "rejected_GO": {
-        "count": 22,
+        "count": 23,
         "closed": 21,
         "wins": 11,
         "avgR": 3.7616,
@@ -20958,7 +21096,7 @@
     },
     "byDecision": {
       "GO": {
-        "count": 31,
+        "count": 32,
         "closed": 30,
         "wins": 15,
         "avgR": 3.4119,
@@ -20979,14 +21117,14 @@
       "avgR": 0.2238,
       "totalR": 8.0582,
       "open": 2,
-      "equityMarked": 542.038864,
-      "returnPct": 8.4078
+      "equityMarked": 541.828852,
+      "returnPct": 8.3658
     }
   },
   "lastRun": {
-    "at": 1796067987160,
-    "status": "waiting",
+    "at": 1796068947464,
+    "status": "ok",
     "error": null,
-    "barClose": 1796065200000
+    "barClose": 1796068800000
   }
 }
