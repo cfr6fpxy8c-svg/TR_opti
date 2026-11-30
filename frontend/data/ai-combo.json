@@ -18918,7 +18918,11 @@
             "reason": "Position de vente (SHORT) d\u00e9j\u00e0 ouverte sur l'actif dans notre portefeuille papier, emp\u00eachant toute nouvelle position."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 1.083,
+            "hit": null
+          }
         },
         "ETHUSDT": {
           "direction": "NEUTRAL",
@@ -18932,7 +18936,11 @@
             "reason": "Position courte (SHORT) d\u00e9j\u00e0 active dans le portefeuille papier."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 0.539,
+            "hit": null
+          }
         },
         "XRPUSDT": {
           "direction": "NEUTRAL",
@@ -18946,7 +18954,11 @@
             "reason": "Le march\u00e9 est consolid\u00e9 sans tendance claire sur XRP, et le sentiment macro-\u00e9conomique global n'offre pas de signal d'achat convaincant."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -0.074,
+            "hit": null
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -18960,7 +18972,11 @@
             "reason": "Position longue (LONG) d\u00e9j\u00e0 ouverte dans le portefeuille papier, qui expirera prochainement."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 0.538,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -18974,7 +18990,11 @@
             "reason": "Absence de signal directionnel clair et biais baissier sur les altcoins incitant \u00e0 rester \u00e0 l'\u00e9cart en l'absence de cassure technique."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 1.22,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -19728,10 +19748,121 @@
         "candidatesTokenCount": 1177,
         "totalTokenCount": 10745
       }
+    },
+    {
+      "barClose": 1795996800000,
+      "requestedAt": 1795996948473,
+      "analyzedAt": 1795996977031,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La Fed maintient les taux \u00e0 3,75-4%, mais les minutes d'octobre et une inflation PCE ferme pointent vers une hausse en d\u00e9cembre. Les rendements US \u00e0 10 ans avoisinent 5%, pesant sur les actifs risqu\u00e9s. Liquidit\u00e9s mondiales en contraction et volatilit\u00e9 accrue sur les actions am\u00e9ricaines.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 45,
+          "reason": "Le sentiment est verrouill\u00e9 en 'Extreme Fear' (11/100) depuis 17 jours. Les ETF Spot Bitcoin ont subi des sorties mensuelles record de 5,78 Mds$ en novembre. De plus, l'offre globale de stablecoins s'est contract\u00e9e de 20,7 Mds$ (dont 14,7 Mds$ en novembre), signalant une fuite massive de capitaux hors de l'\u00e9cosyst\u00e8me crypto plut\u00f4t qu'une rotation. R\u00e9sistance technique forte \u00e0 60k$.",
+          "risks": "Une hausse des taux de la Fed confirm\u00e9e en d\u00e9cembre et la poursuite des sorties massives d'ETF IBIT de BlackRock sous les 60k$.",
+          "price0": 59983.7,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de configuration de cassure claire. Le march\u00e9 est extr\u00eamement ind\u00e9cis autour du pivot de 60k$ dans un climat de panique et de contraction des liquidit\u00e9s."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Ethereum subit de plein fouet la contraction de liquidit\u00e9 : environ 90 % de la baisse mensuelle des stablecoins a eu lieu sur le r\u00e9seau Ethereum. Les ETF spot ETH enregistrent \u00e9galement des sorties record de 1,3 Md$ en novembre. Sous ses moyennes mobiles de court terme, l'actif montre une faiblesse structurelle marqu\u00e9e.",
+          "risks": "Corr\u00e9lations \u00e9lev\u00e9es avec BTC qui pourraient forcer un rebond technique \u00e0 court terme si les shorts sont liquid\u00e9s sauvagement.",
+          "price0": 1655.54,
+          "trade": {
+            "action": "SHORT",
+            "conviction": 65,
+            "reason": "Profiter de la faiblesse relative d'ETH et de la fuite massive des capitaux du r\u00e9seau Ethereum. Objectif proche du plus bas \u00e0 10 jours, stop au-dessus de l'EMA50 (2x ATR).",
+            "stop": 1720.6,
+            "target": 1536.0,
+            "maxHoldHours": 48,
+            "valid": true
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 43,
+          "reason": "Le ratio de d\u00e9p\u00f4ts d'XRP sur Binance a bondi \u00e0 91,4 %, indiquant une forte pression de vente potentielle. De plus, l'amendement XLS-96 (confidentialit\u00e9) peine \u00e0 obtenir la supermajorit\u00e9 requise des validateurs (62,8 % actuels contre 80 % requis), ce qui d\u00e9\u00e7oit la communaut\u00e9 alors que l'ann\u00e9e se termine.",
+          "risks": "Une r\u00e9action positive sur les espoirs d'une approbation de l'upgrade de pr\u00eat ou une baisse soudaine du dollar.",
+          "price0": 0.9389,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position vendeuse d\u00e9j\u00e0 ouverte et active dans le portefeuille papier."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 47,
+          "reason": "Malgr\u00e9 le piratage historique de 6,34 Mds$ subi par Binance fin octobre, l'actif BNB montre une r\u00e9silience surprenante car l'exchange a enti\u00e8rement couvert les pertes des utilisateurs via le fonds SAFU et sa tr\u00e9sorerie. Toutefois, le risque r\u00e9glementaire et de r\u00e9putation limite tout potentiel haussier imm\u00e9diat.",
+          "risks": "De nouvelles r\u00e9v\u00e9lations sur la faille de s\u00e9curit\u00e9 interne li\u00e9e \u00e0 l'IA ou de nouvelles sanctions contre la plateforme.",
+          "price0": 555.47,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La r\u00e9silience de BNB face au piratage de Binance complique les ventes, mais les risques de r\u00e9putation bloquent les achats. Neutralit\u00e9 recommand\u00e9e."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 46,
+          "reason": "SOL surperforme l\u00e9g\u00e8rement ETH mais souffre de la contraction g\u00e9n\u00e9rale des liquidit\u00e9s de l'\u00e9cosyst\u00e8me crypto. Les premiers ETF spot Solana (BSOL) connaissent un d\u00e9marrage timide dans ce climat d'aversion extr\u00eame pour le risque. Graphiquement, SOL oscille sans tendance claire au milieu de ses canaux.",
+          "risks": "Une capitulation g\u00e9n\u00e9ralis\u00e9e du march\u00e9 altcoin si BTC casse fermement ses supports.",
+          "price0": 71.36,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Absence d'un catalyseur fort et d'un signal technique clair sur Solana. Mieux vaut rester \u00e0 l'\u00e9cart dans cet environnement risqu\u00e9."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "\"november 2026\" FOMC fed OR \"interest rates\"",
+        "crypto market news november 30 2026",
+        "BTC spot ETF flows November 2026",
+        "crypto fear and greed index november 2026",
+        "\"security incident at Binance\" November 2026",
+        "Binance security OR hack OR incident November 2026",
+        "\"stablecoin\" supply contraction November 2026",
+        "\"XRP\" news November 28 OR 29 OR 30 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4111,
+        "candidatesTokenCount": 1265,
+        "totalTokenCount": 11680
+      }
     }
   ],
   "attempts": {
-    "1795982400000": 2
+    "1795982400000": 2,
+    "1795996800000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -19750,9 +19881,9 @@
         "conviction": 65,
         "reason": "La tendance est baissi\u00e8re avec un death cross quotidien et le d\u00e9blocage d'un milliard de jetons le 1er d\u00e9cembre agissant comme un catalyseur baissier puissant. Cible proche du support de 0.86$.",
         "exitBy": 1796115600000,
-        "lastBar": 1795989600000,
-        "markR": -0.3064,
-        "markPrice": 0.9372
+        "lastBar": 1795993200000,
+        "markR": -0.3193,
+        "markPrice": 0.9379
       }
     ],
     "trades": [
@@ -20407,19 +20538,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1795995980292,
+  "generatedAt": 1795996948473,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 150,
-    "totalTokens": 1781479,
+    "analyses": 151,
+    "totalTokens": 1793159,
     "direction": {
-      "scored": 720,
+      "scored": 725,
       "called": 417,
-      "neutral": 303,
+      "neutral": 308,
       "hits": 266,
       "hitRate": 0.6379,
-      "brier": 0.2375,
+      "brier": 0.2377,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -20475,14 +20606,14 @@
       "avgR": 0.2238,
       "totalR": 8.0582,
       "open": 1,
-      "equityMarked": 537.182434,
-      "returnPct": 7.4365
+      "equityMarked": 537.112766,
+      "returnPct": 7.4226
     }
   },
   "lastRun": {
-    "at": 1795995980292,
-    "status": "waiting",
+    "at": 1795996948473,
+    "status": "ok",
     "error": null,
-    "barClose": 1795993200000
+    "barClose": 1795996800000
   }
 }
