@@ -20133,7 +20133,11 @@
               "exitReason": "STOP"
             }
           },
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 4.406,
+            "hit": false
+          }
         },
         "ETHUSDT": {
           "direction": "DOWN",
@@ -20147,7 +20151,11 @@
             "reason": "Une position vendeuse est d\u00e9j\u00e0 ouverte sur cet actif."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 4.092,
+            "hit": false
+          }
         },
         "XRPUSDT": {
           "direction": "DOWN",
@@ -20161,7 +20169,11 @@
             "reason": "Une position vendeuse est d\u00e9j\u00e0 ouverte sur cet actif."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 3.68,
+            "hit": false
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -20175,7 +20187,11 @@
             "reason": "Pas de signal directionnel clair ou de breakout sur BNB, qui \u00e9volue sans tendance bien d\u00e9finie."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 3.015,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -20189,7 +20205,11 @@
             "reason": "SOL consolide pr\u00e8s du bas de son canal sans signal de breakout valid\u00e9. Mieux vaut rester \u00e0 l'\u00e9cart."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 4.78,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -20941,10 +20961,117 @@
         "candidatesTokenCount": 1650,
         "totalTokenCount": 13585
       }
+    },
+    {
+      "barClose": 1796155200000,
+      "requestedAt": 1796155350527,
+      "analyzedAt": 1796155381317,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La macro\u00e9conomie am\u00e9ricaine p\u00e8se sur le march\u00e9. L'inflation PCE de base d'octobre \u00e0 3,3% renforce la probabilit\u00e9 d'une hausse des taux de 25 pb de la Fed le 9 d\u00e9cembre. Les investisseurs attendent l'ISM et les JOLTS de ce jour, puis le rapport NFP capital du 4 d\u00e9cembre pour orienter la suite.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "UP",
+          "probUp": 53,
+          "reason": "Rebond technique au-dessus de 60k$ apr\u00e8s un mois de novembre tr\u00e8s difficile (-22%). Cependant, la pression institutionnelle reste n\u00e9gative avec des sorties records de 6,2 milliards de dollars sur les ETF spot Bitcoin en novembre, li\u00e9es aux anticipations hawkish de la Fed.",
+          "risks": "Risque de repli vers 55k$ si les donn\u00e9es de l'emploi NFP (4 d\u00e9c) restent solides, confortant la Fed dans sa position restrictive.",
+          "price0": 60630.1,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue de notre portefeuille papier est d\u00e9j\u00e0 en cours sur cet actif, interdisant toute nouvelle entr\u00e9e."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "Rebond technique \u00e0 1688$ apr\u00e8s une correction mensuelle de 26% en novembre. La sous-performance face au BTC persiste (ratio \u00e0 0,028) et l'activit\u00e9 on-chain reste trop timide pour stimuler le burn de jetons. De plus, les ETF Ethereum connaissent \u00e9galement des sorties nettes de capitaux.",
+          "risks": "Risque d'une cassure sous les 1600$ vers les 1500$ si le climat d'aversion au risque s'accentue avant le FOMC.",
+          "price0": 1688.62,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Tendance de fond baissi\u00e8re et absence de catalyseur fort de court terme avant les \u00e9v\u00e9nements macro\u00e9conomiques de cette semaine."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 49,
+          "reason": "Le cours oscille sous la r\u00e9sistance psychologique de 1$. Bien que la tokenisation progresse sur le XRP Ledger (3,2 milliards$ sous gestion), l'impact direct sur la demande d'XRP reste limit\u00e9. Les march\u00e9s de pr\u00e9diction \u00e0 court terme restent largement orient\u00e9s \u00e0 la baisse pour d\u00e9cembre.",
+          "risks": "Risque de vente li\u00e9 aux d\u00e9blocages programm\u00e9s d'escrow de d\u00e9but de mois et de rechute sous les 0,90$ si le support de 0,91$ c\u00e8de.",
+          "price0": 0.9578,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Le sentiment de march\u00e9 global reste en zone de peur extr\u00eame (Fear & Greed \u00e0 11) et l'actif bute sous la r\u00e9sistance imm\u00e9diate."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "BNB oscille \u00e0 562$ dans un march\u00e9 prudent. Malgr\u00e9 l'annonce de nouvelles fonctionnalit\u00e9s pour le Binance Web3 Wallet, le volume d'\u00e9change spot reste mod\u00e9r\u00e9 et l'int\u00e9r\u00eat ouvert d\u00e9cline. La tendance g\u00e9n\u00e9rale demeure baissi\u00e8re \u00e0 moyen terme avec un cours toujours bien inf\u00e9rieur \u00e0 sa MM200.",
+          "risks": "Retour de la pression baissi\u00e8re vers 534$ en cas de d\u00e9t\u00e9rioration g\u00e9n\u00e9rale du sentiment de march\u00e9 ou d'inqui\u00e9tudes r\u00e9glementaires.",
+          "price0": 562.99,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Structure technique neutre \u00e0 baissi\u00e8re, sans \u00e9lan suffisant pour justifier une prise de position risqu\u00e9e avant les NFP."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "UP",
+          "probUp": 52,
+          "reason": "SOL montre de la force relative avec un RSI \u00e0 61,2 et un cours proche de 73,6$. N\u00e9anmoins, la hausse se heurte \u00e0 des ventes sur les contrats \u00e0 terme qui limitent l'\u00e9lan acheteur observ\u00e9 sur le march\u00e9 spot. La barri\u00e8re technique cl\u00e9 reste \u00e0 78$.",
+          "risks": "Un \u00e9chec sous 78$ combin\u00e9 \u00e0 des sorties d'ETF mondiaux pourrait provoquer une rechute vers le support majeur de 65$.",
+          "price0": 73.66,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Le ratio risque/rendement sous la r\u00e9sistance de 78$ n'offre pas d'avantage statistique fiable pour une ouverture imm\u00e9diate."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "\"December 2026\" \"Bitcoin\" OR \"crypto\" news OR market",
+        "\"FOMC\" \"December 2026\" OR \"CPI\" \"December 2026\" OR macro news",
+        "Bitcoin spot ETF flows November December 2026",
+        "Fear and Greed Index crypto December 2026",
+        "\"ETH\" OR \"Ethereum\" price news OR analysis \"December 2026\"",
+        "\"Solana\" OR \"SOL\" news price OR analysis \"December 2026\"",
+        "\"XRP\" OR \"Ripple\" OR \"BNB\" news price OR analysis \"December 2026\"",
+        "\"BNB\" price news \"December 2026\" OR \"Binance coin\" OR \"BNBUSDT\""
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4111,
+        "candidatesTokenCount": 1216,
+        "totalTokenCount": 11677
+      }
     }
   ],
   "attempts": {
-    "1796140800000": 1
+    "1796140800000": 1,
+    "1796155200000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -20963,9 +21090,9 @@
         "conviction": 60,
         "reason": "Achat tactique suite \u00e0 la sortie d'un triangle sym\u00e9trique par le haut et balayage des shorts, visant un retest des r\u00e9sistances court terme.",
         "exitBy": 1796317200000,
-        "lastBar": 1796148000000,
-        "markR": -0.0014,
-        "markPrice": 60685.1
+        "lastBar": 1796151600000,
+        "markR": -0.1238,
+        "markPrice": 60522.7
       }
     ],
     "trades": [
@@ -21674,19 +21801,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796154382582,
+  "generatedAt": 1796155350527,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 161,
-    "totalTokens": 1914737,
+    "analyses": 162,
+    "totalTokens": 1926414,
     "direction": {
-      "scored": 775,
-      "called": 438,
-      "neutral": 337,
+      "scored": 780,
+      "called": 441,
+      "neutral": 339,
       "hits": 268,
-      "hitRate": 0.6119,
-      "brier": 0.2408,
+      "hitRate": 0.6077,
+      "brier": 0.2414,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -21742,14 +21869,14 @@
       "avgR": 0.1363,
       "totalR": 5.3176,
       "open": 1,
-      "equityMarked": 524.054911,
-      "returnPct": 4.811
+      "equityMarked": 523.413459,
+      "returnPct": 4.6827
     }
   },
   "lastRun": {
-    "at": 1796154382582,
-    "status": "waiting",
+    "at": 1796155350527,
+    "status": "ok",
     "error": null,
-    "barClose": 1796151600000
+    "barClose": 1796155200000
   }
 }

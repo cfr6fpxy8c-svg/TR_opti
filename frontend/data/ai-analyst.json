@@ -18155,6 +18155,10 @@
             "action": "NONE",
             "conviction": 75,
             "reason": "Une position short est d\u00e9j\u00e0 en cours dans le portefeuille papier, limitant l'ouverture d'une nouvelle position."
+          },
+          "outcome": {
+            "retPct": 4.406,
+            "hit": false
           }
         },
         "ETHUSDT": {
@@ -18173,6 +18177,10 @@
             "maxHoldHours": 48,
             "valid": true,
             "status": "opened"
+          },
+          "outcome": {
+            "retPct": 4.092,
+            "hit": false
           }
         },
         "XRPUSDT": {
@@ -18191,6 +18199,10 @@
             "maxHoldHours": 48,
             "valid": true,
             "status": "opened"
+          },
+          "outcome": {
+            "retPct": 3.68,
+            "hit": false
           }
         },
         "BNBUSDT": {
@@ -18204,6 +18216,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Bien que BNB montre une r\u00e9silience relative, la tendance baissi\u00e8re globale et le manque d'impulsion claire conseillent de rester \u00e0 l'\u00e9cart pour le moment."
+          },
+          "outcome": {
+            "retPct": 3.015,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -18217,6 +18233,10 @@
             "action": "NONE",
             "conviction": 70,
             "reason": "Une position courte est d\u00e9j\u00e0 ouverte dans notre portefeuille ind\u00e9pendant sur SOLUSDT, emp\u00eachant une nouvelle entr\u00e9e."
+          },
+          "outcome": {
+            "retPct": 4.78,
+            "hit": false
           }
         }
       },
@@ -18790,25 +18810,124 @@
         "candidatesTokenCount": 1468,
         "totalTokenCount": 12209
       }
+    },
+    {
+      "barClose": 1796155200000,
+      "requestedAt": 1796155302891,
+      "analyzedAt": 1796155336685,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Le march\u00e9 crypto rebondit (+3%) apr\u00e8s un mois de novembre historiquement baissier (-22% sur le BTC) plomb\u00e9 par des sorties records des ETF spot (6,2 Mds$). L'inflation PCE d'octobre \u00e0 3,3% renforce la quasi-certitude (99%) d'une hausse des taux de la Fed de 25 pb le 9 d\u00e9cembre.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 52,
+          "reason": "Rebond technique d\u00e9but d\u00e9cembre apr\u00e8s la chute de 22% en novembre. La dissipation de la panique li\u00e9e \u00e0 une pr\u00e9tendue menace de l'IA sur la cryptographie soulage le march\u00e9. Cependant, les sorties de fonds records des ETF spot et la perspective hawkish de la Fed le 9 d\u00e9cembre (99% de chances de hausse de taux) plafonnent la hausse sous la r\u00e9sistance cl\u00e9 des 61 500 $.",
+          "risks": "Sorties continues d'ETF, ton agressif de la Fed lors de la r\u00e9union de d\u00e9cembre, rupture du support \u00e0 57 600 $.",
+          "price0": 60630.1,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de signal clair. Le cours est dans un rebond technique de contre-tendance sous la moyenne mobile EMA 200 4H (66,8k $), avec une r\u00e9sistance majeure juste au-dessus."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "L'ETH suit le rebond mod\u00e9r\u00e9 du BTC mais reste faible. Le doublement r\u00e9cent des \u00e9quipes de s\u00e9curit\u00e9 de la Fondation Ethereum pour parer les risques d'IA et de quantique apporte un r\u00e9cit positif \u00e0 long terme, mais n'a pas d'impact \u00e0 court terme. La dynamique de march\u00e9 reste brid\u00e9e par l'environnement de taux d'int\u00e9r\u00eat \u00e9lev\u00e9s aux \u00c9tats-Unis et une sous-performance face au BTC.",
+          "risks": "Sous-performance face au BTC, rejet sous la r\u00e9sistance des 1 720 $, sentiment de march\u00e9 fragile.",
+          "price0": 1688.62,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Absence de tendance claire \u00e0 court terme. Le cours oscille autour de ses moyennes mobiles de court terme dans une dynamique globale neutre \u00e0 baissi\u00e8re."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "Rebond technique suite aux liquidations de shorts, mais XRP reste sous pression apr\u00e8s avoir cass\u00e9 le support cl\u00e9 \u00e0 0,99$ fin novembre. Le d\u00e9blocage d'un milliard de XRP le 1er d\u00e9cembre de l'escrow de Ripple (m\u00eame si ~70% sont re-s\u00e9questr\u00e9s) et la faiblesse g\u00e9n\u00e9rale des altcoins limitent le potentiel de hausse, malgr\u00e9 l'adoption de pr\u00eats en yens au Japon.",
+          "risks": "Pression de vente de l'escrow de Ripple, rejet d'un retour sous 0,99$, baisse vers les supports \u00e0 0,80$ et 0,64$.",
+          "price0": 0.9578,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 60,
+            "reason": "Une position de vente (SHORT) est d\u00e9j\u00e0 ouverte sur cet actif. Nous la maintenons pour viser la cible \u00e0 0,88$ avec un stop de protection \u00e0 0,99$."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 51,
+          "reason": "BNB montre de la r\u00e9silience gr\u00e2ce \u00e0 la croissance robuste de son \u00e9cosyst\u00e8me RWA (6,48 Mds$) et au lancement de la plateforme 'RWA Earn' par Binance Wallet. L'annonce du hard fork 'Jenner' pr\u00e9vu pour le 8 d\u00e9cembre soutient \u00e9galement le prix. N\u00e9anmoins, le d\u00e9part de la directrice de la croissance de BNB Chain et la fragilit\u00e9 macro\u00e9conomique globale brident la performance.",
+          "risks": "D\u00e9part de dirigeants cl\u00e9s, instabilit\u00e9 du march\u00e9 avant le hard fork Jenner, rejet sous la r\u00e9sistance des 569 $.",
+          "price0": 562.99,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Le prix est coinc\u00e9 dans un canal horizontal serr\u00e9 sans impulsion claire. Pas de configuration technique \u00e0 haute probabilit\u00e9 de succ\u00e8s."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 47,
+          "reason": "SOL consolide autour de 73$ apr\u00e8s avoir enregistr\u00e9 une baisse de 24% en novembre. La proposition de s\u00e9curit\u00e9 post-quantique d'Anatoly Yakovenko rassure \u00e0 long terme. Cependant, les march\u00e9s de pr\u00e9diction estiment \u00e0 34% la probabilit\u00e9 d'une chute \u00e0 60$ d'ici fin d\u00e9cembre, illustrant la prudence persistante des investisseurs face aux risques macro\u00e9conomiques.",
+          "risks": "Rejet sous la r\u00e9sistance de l'EMA 20 jours \u00e0 74,69$, baisse vers le support de 65$ voire 60$.",
+          "price0": 73.66,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 60,
+            "reason": "Une position de vente (SHORT) est d\u00e9j\u00e0 en cours sur SOL. Nous la conservons avec un stop serr\u00e9 \u00e0 75,2$ et une cible \u00e0 65,5$."
+          }
+        }
+      },
+      "queries": [
+        "bitcoin price november 2026",
+        "crypto news december 2026",
+        "federal reserve meeting december 2026",
+        "solana news december 2026",
+        "xrp news december 2026",
+        "bnb news december 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4020,
+        "candidatesTokenCount": 1319,
+        "totalTokenCount": 12993
+      }
     }
   ],
   "attempts": {
-    "1796126400000": 1,
-    "1796140800000": 1
+    "1796140800000": 1,
+    "1796155200000": 1
   },
-  "generatedAt": 1796154369804,
+  "generatedAt": 1796155302891,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 154,
-    "totalTokens": 1761579,
+    "analyses": 155,
+    "totalTokens": 1774572,
     "direction": {
-      "scored": 740,
-      "called": 370,
-      "neutral": 370,
+      "scored": 745,
+      "called": 374,
+      "neutral": 371,
       "hits": 211,
-      "hitRate": 0.5703,
-      "brier": 0.2447,
+      "hitRate": 0.5642,
+      "brier": 0.2454,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -18864,15 +18983,15 @@
       "avgR": 0.2126,
       "totalR": 8.7162,
       "open": 2,
-      "equityMarked": 539.859956,
-      "returnPct": 7.972
+      "equityMarked": 540.001748,
+      "returnPct": 8.0003
     }
   },
   "lastRun": {
-    "at": 1796154369804,
-    "status": "up-to-date",
+    "at": 1796155302891,
+    "status": "ok",
     "error": null,
-    "barClose": 1796140800000
+    "barClose": 1796155200000
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -18891,9 +19010,9 @@
         "conviction": 65,
         "reason": "Entr\u00e9e \u00e0 d\u00e9couvert sur ce rebond de short covering non soutenu par de nouveaux capitaux ni par l'offre de stablecoins, avec un stop plac\u00e9 de mani\u00e8re s\u00e9curis\u00e9e au-dessus du canal haut \u00e0 73,9 $.",
         "exitBy": 1796241600000,
-        "lastBar": 1796126400000,
-        "markR": -0.4881,
-        "markPrice": 73.69
+        "lastBar": 1796140800000,
+        "markR": -0.4915,
+        "markPrice": 73.7
       },
       {
         "id": "XRPUSDT-1796126400000",
@@ -18908,9 +19027,9 @@
         "conviction": 60,
         "reason": "Le solde de XRP sur les exchanges atteint un plus haut de 5,05 milliards d'unit\u00e9s, signalant des ventes imminentes. Combin\u00e9 \u00e0 la lib\u00e9ration de 1 milliard de XRP d'escrow aujourd'hui, le risque de baisse sous 1,00$ est fort.",
         "exitBy": 1796313600000,
-        "lastBar": 1796140799999,
-        "markR": -0.0651,
-        "markPrice": 0.9584
+        "lastBar": 1796140800000,
+        "markR": -0.0355,
+        "markPrice": 0.9574
       }
     ],
     "trades": [
