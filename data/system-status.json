@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1796151600000,
-    "executedAt": 1796151680722,
+    "scheduledAt": 1796152500000,
+    "executedAt": 1796152544962,
     "trigger": "schedule",
-    "jitterSeconds": 80.7,
-    "durationMs": 11301,
+    "jitterSeconds": 45.0,
+    "durationMs": 10907,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -39,13 +39,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1796151599999,
-      "ageSeconds": 80.7
+      "newestCandleCloseMs": 1796152499999,
+      "ageSeconds": 45.0
     },
-    "activeSignals": 1
+    "activeSignals": 0
   },
-  "lastSuccessfulScan": 1796151680722,
-  "nextExpectedScanAt": 1796152500000,
+  "lastSuccessfulScan": 1796152544962,
+  "nextExpectedScanAt": 1796153400000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1796107550274,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1796107500000 actual=1796107550266 (jitter 50.3s)"
-    },
-    {
-      "ts": 1796107561154,
-      "level": "info",
-      "msg": "derivatives: funding rates for 961 symbols"
-    },
-    {
-      "ts": 1796107561341,
-      "level": "info",
-      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
-    },
-    {
-      "ts": 1796107561341,
-      "level": "info",
-      "msg": "no qualifying setups this scan -- zero signals generated"
-    },
     {
       "ts": 1796108486967,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1796151692000,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1796152544969,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1796152500000 actual=1796152544962 (jitter 45.0s)"
+    },
+    {
+      "ts": 1796152555578,
+      "level": "info",
+      "msg": "derivatives: funding rates for 961 symbols"
+    },
+    {
+      "ts": 1796152555826,
+      "level": "info",
+      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
+    },
+    {
+      "ts": 1796152555826,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
