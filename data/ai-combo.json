@@ -20408,7 +20408,11 @@
             "reason": "Pas de signal de breakout valide et environnement de tendance de fond baissi\u00e8re sous l'EMA200 4H (67k$)."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -1.168,
+            "hit": null
+          }
         },
         "ETHUSDT": {
           "direction": "DOWN",
@@ -20429,7 +20433,11 @@
             "reason": "Le breakout haussier sur 4H \u00e0 1705,57$ va \u00e0 l'encontre de la tendance g\u00e9n\u00e9rale baissi\u00e8re. Le manque de soutien institutionnel (ETF) limite la probabilit\u00e9 d'atteindre +2R.",
             "ours": "rejected"
           },
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.416,
+            "hit": true
+          }
         },
         "XRPUSDT": {
           "direction": "NEUTRAL",
@@ -20450,7 +20458,11 @@
             "reason": "Breakout tr\u00e8s marginal \u00e0 0,9566$ (niveau cass\u00e9 \u00e0 0,9556) avec un volume relatif modeste (1,35). Risques \u00e9lev\u00e9s de faux breakout dans un march\u00e9 globalement baissier.",
             "ours": "rejected"
           },
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -1.16,
+            "hit": null
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -20471,7 +20483,11 @@
             "reason": "Rebond technique temporaire qui d\u00e9clenche un breakout 4H, mais la force acheteuse reste insuffisante face \u00e0 la tendance globale baissi\u00e8re et l'approche du FOMC.",
             "ours": "rejected"
           },
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -0.109,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -20492,7 +20508,11 @@
             "reason": "Bien que SOL affiche d'excellents fondamentaux, un trade LONG pr\u00e9sente un risque \u00e9lev\u00e9 en raison de la tendance macro baissi\u00e8re globale men\u00e9e par le BTC.",
             "ours": "rejected"
           },
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.016,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -21350,7 +21370,8 @@
     }
   ],
   "attempts": {
-    "1796169600000": 1
+    "1796169600000": 1,
+    "1796184000000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -21369,9 +21390,9 @@
         "conviction": 60,
         "reason": "Achat tactique suite \u00e0 la sortie d'un triangle sym\u00e9trique par le haut et balayage des shorts, visant un retest des r\u00e9sistances court terme.",
         "exitBy": 1796317200000,
-        "lastBar": 1796176800000,
-        "markR": -0.7096,
-        "markPrice": 59745.3
+        "lastBar": 1796180400000,
+        "markR": -0.6677,
+        "markPrice": 59800.9
       },
       {
         "id": "BNBUSDT-1796169600000",
@@ -21386,9 +21407,9 @@
         "conviction": 60,
         "reason": "Achat sur force relative et dynamique positive avant le hard fork Jenner du 8 d\u00e9cembre. Stop plac\u00e9 de fa\u00e7on s\u00e9curis\u00e9e sous les EMA20/50.",
         "exitBy": 1796346000000,
-        "lastBar": 1796176800000,
-        "markR": -0.0828,
-        "markPrice": 565.28
+        "lastBar": 1796180400000,
+        "markR": -0.0886,
+        "markPrice": 565.15
       }
     ],
     "trades": [
@@ -22097,18 +22118,18 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796183186658,
+  "generatedAt": 1796184144967,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
     "analyses": 164,
     "totalTokens": 1952025,
     "direction": {
-      "scored": 785,
-      "called": 442,
-      "neutral": 343,
-      "hits": 268,
-      "hitRate": 0.6063,
+      "scored": 790,
+      "called": 443,
+      "neutral": 347,
+      "hits": 269,
+      "hitRate": 0.6072,
       "brier": 0.2415,
       "brierRandom": 0.25
     },
@@ -22165,14 +22186,14 @@
       "avgR": 0.1363,
       "totalR": 5.3176,
       "open": 2,
-      "equityMarked": 519.909579,
-      "returnPct": 3.9819
+      "equityMarked": 520.098766,
+      "returnPct": 4.0198
     }
   },
   "lastRun": {
-    "at": 1796183186658,
-    "status": "waiting",
-    "error": null,
-    "barClose": 1796180400000
+    "at": 1796184144967,
+    "status": "error",
+    "error": "unparseable JSON: Expecting ',' delimiter",
+    "barClose": 1796184000000
   }
 }

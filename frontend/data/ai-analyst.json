@@ -18346,6 +18346,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Aucun signal de cassure technique sur BTC. Le march\u00e9 manque de catalyseur haussier \u00e0 court terme et la tendance de fond reste baissi\u00e8re sous l'EMA 200."
+          },
+          "outcome": {
+            "retPct": -1.168,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -18366,6 +18370,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Contre-tendance dans un contexte macro\u00e9conomique risqu\u00e9 (NFP vendredi et r\u00e9union Fed proche). Prudence recommand\u00e9e, aucune position ouverte."
+          },
+          "outcome": {
+            "retPct": -2.416,
+            "hit": false
           }
         },
         "XRPUSDT": {
@@ -18386,6 +18394,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Nous \u00e9vitons de prendre une position acheteuse sur XRP alors que l'offre en circulation augmente avec l'escrow et que le march\u00e9 global reste sous pression."
+          },
+          "outcome": {
+            "retPct": -1.16,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -18406,6 +18418,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Pas de position ouverte. Nous privil\u00e9gions la neutralit\u00e9 avant la publication des donn\u00e9es sur l'emploi am\u00e9ricain et l'\u00e9volution du BTC."
+          },
+          "outcome": {
+            "retPct": -0.109,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -18426,6 +18442,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position vendeuse (SHORT) est d\u00e9j\u00e0 ouverte sur SOL. Conform\u00e9ment aux r\u00e8gles, aucun nouveau trade ne sera initi\u00e9."
+          },
+          "outcome": {
+            "retPct": -2.016,
+            "hit": false
           }
         }
       },
@@ -18910,7 +18930,8 @@
             "stop": 1725.0,
             "target": 1540.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "XRPUSDT": {
@@ -18940,7 +18961,8 @@
             "stop": 548.0,
             "target": 600.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "SOLUSDT": {
@@ -18985,22 +19007,22 @@
     }
   ],
   "attempts": {
-    "1796155200000": 1,
-    "1796169600000": 1
+    "1796169600000": 1,
+    "1796184000000": 1
   },
-  "generatedAt": 1796183172673,
+  "generatedAt": 1796184106904,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
     "analyses": 156,
     "totalTokens": 1786376,
     "direction": {
-      "scored": 750,
-      "called": 374,
-      "neutral": 376,
+      "scored": 755,
+      "called": 376,
+      "neutral": 379,
       "hits": 211,
-      "hitRate": 0.5642,
-      "brier": 0.2454,
+      "hitRate": 0.5612,
+      "brier": 0.2456,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -19055,16 +19077,16 @@
       "winRate": 0.561,
       "avgR": 0.2126,
       "totalR": 8.7162,
-      "open": 2,
-      "equityMarked": 544.979069,
-      "returnPct": 8.9958
+      "open": 4,
+      "equityMarked": 544.011809,
+      "returnPct": 8.8024
     }
   },
   "lastRun": {
-    "at": 1796183172673,
-    "status": "up-to-date",
-    "error": null,
-    "barClose": 1796169600000
+    "at": 1796184106904,
+    "status": "error",
+    "error": "unparseable JSON: Expecting ',' delimiter",
+    "barClose": 1796184000000
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -19083,9 +19105,9 @@
         "conviction": 65,
         "reason": "Entr\u00e9e \u00e0 d\u00e9couvert sur ce rebond de short covering non soutenu par de nouveaux capitaux ni par l'offre de stablecoins, avec un stop plac\u00e9 de mani\u00e8re s\u00e9curis\u00e9e au-dessus du canal haut \u00e0 73,9 $.",
         "exitBy": 1796241600000,
-        "lastBar": 1796155200000,
-        "markR": -0.0068,
-        "markPrice": 72.27
+        "lastBar": 1796169600000,
+        "markR": -0.078,
+        "markPrice": 72.48
       },
       {
         "id": "XRPUSDT-1796126400000",
@@ -19100,9 +19122,43 @@
         "conviction": 60,
         "reason": "Le solde de XRP sur les exchanges atteint un plus haut de 5,05 milliards d'unit\u00e9s, signalant des ventes imminentes. Combin\u00e9 \u00e0 la lib\u00e9ration de 1 milliard de XRP d'escrow aujourd'hui, le risque de baisse sous 1,00$ est fort.",
         "exitBy": 1796313600000,
-        "lastBar": 1796155200000,
-        "markR": 0.3846,
-        "markPrice": 0.9432
+        "lastBar": 1796169600000,
+        "markR": 0.2959,
+        "markPrice": 0.9462
+      },
+      {
+        "id": "ETHUSDT-1796169600000",
+        "symbol": "ETHUSDT",
+        "side": "SHORT",
+        "entryTime": 1796184000000,
+        "entryPrice": 1664.37,
+        "stop": 1725.0,
+        "target": 1540.0,
+        "risk": 60.63000000000011,
+        "stake": 5.429288,
+        "conviction": 60,
+        "reason": "La tendance de fond est fortement baissi\u00e8re avec des sorties massives d'ETF. Positionnement short pour viser le support \u00e0 1540$, avec un stop au-dessus du canal haut 4H (1725$).",
+        "exitBy": 1796356800000,
+        "lastBar": 1796183999999,
+        "markR": -0.0142,
+        "markPrice": 1665.23
+      },
+      {
+        "id": "BNBUSDT-1796169600000",
+        "symbol": "BNBUSDT",
+        "side": "LONG",
+        "entryTime": 1796184000000,
+        "entryPrice": 565.63,
+        "stop": 548.0,
+        "target": 600.0,
+        "risk": 17.629999999999995,
+        "stake": 5.429288,
+        "conviction": 60,
+        "reason": "Force relative solide port\u00e9e par le lancement des actions de HK sur Binance et la perspective du hard fork Jenner. Long avec stop sous l'EMA50 (548$).",
+        "exitBy": 1796356800000,
+        "lastBar": 1796183999999,
+        "markR": -0.0023,
+        "markPrice": 565.59
       }
     ],
     "trades": [
