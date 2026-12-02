@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1796229900000,
-    "executedAt": 1796229950371,
+    "scheduledAt": 1796230800000,
+    "executedAt": 1796230886264,
     "trigger": "schedule",
-    "jitterSeconds": 50.4,
-    "durationMs": 10351,
+    "jitterSeconds": 86.3,
+    "durationMs": 11392,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -39,13 +39,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1796229899999,
-      "ageSeconds": 50.4
+      "newestCandleCloseMs": 1796230799999,
+      "ageSeconds": 86.3
     },
     "activeSignals": 1
   },
-  "lastSuccessfulScan": 1796229950371,
-  "nextExpectedScanAt": 1796230800000,
+  "lastSuccessfulScan": 1796230886264,
+  "nextExpectedScanAt": 1796231700000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1796185861267,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1796185800000 actual=1796185861259 (jitter 61.3s)"
-    },
-    {
-      "ts": 1796185871956,
-      "level": "info",
-      "msg": "derivatives: funding rates for 961 symbols"
-    },
-    {
-      "ts": 1796185872137,
-      "level": "info",
-      "msg": "rejected 1x score_below_threshold (e.g. score 44.9 < 50)"
-    },
-    {
-      "ts": 1796185872137,
-      "level": "info",
-      "msg": "SIGNAL BTCUSDT LONG C score=60.8 trigger=60226.6584455852 TP=61294.5 SL=59528.9050780299 RR=1.5304"
-    },
     {
       "ts": 1796186750079,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1796229960688,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1796230886271,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1796230800000 actual=1796230886264 (jitter 86.3s)"
+    },
+    {
+      "ts": 1796230897388,
+      "level": "info",
+      "msg": "derivatives: funding rates for 961 symbols"
+    },
+    {
+      "ts": 1796230897614,
+      "level": "info",
+      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
+    },
+    {
+      "ts": 1796230897614,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
