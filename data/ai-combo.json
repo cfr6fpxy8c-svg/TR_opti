@@ -20762,7 +20762,11 @@
             "status": "opened"
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.175,
+            "hit": false
+          }
         },
         "ETHUSDT": {
           "direction": "NEUTRAL",
@@ -20776,7 +20780,11 @@
             "reason": "Sous-performance persistante face au BTC et sorties massives d'ETF spot. Pas de signal acheteur clair."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -1.852,
+            "hit": null
+          }
         },
         "XRPUSDT": {
           "direction": "UP",
@@ -20790,7 +20798,11 @@
             "reason": "Le prix reste sous la r\u00e9sistance majeure de 1.00$. Risque de pression li\u00e9e aux d\u00e9blocages d'escrow."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -2.165,
+            "hit": false
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -20804,7 +20816,11 @@
             "reason": "Incertitude suite au d\u00e9part de la directrice de croissance et absence de tendance forte."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -0.034,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "UP",
@@ -20818,7 +20834,11 @@
             "reason": "La tendance globale reste incertaine avant la Fed. Solana est robuste mais un achat imm\u00e9diat manque de marge de s\u00e9curit\u00e9."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -1.608,
+            "hit": false
+          }
         }
       },
       "queries": [
@@ -21652,10 +21672,117 @@
         "candidatesTokenCount": 1670,
         "totalTokenCount": 11593
       }
+    },
+    {
+      "barClose": 1796227200000,
+      "requestedAt": 1796227342305,
+      "analyzedAt": 1796227368572,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Prudence extreme avant le NFP (4 dec) et le FOMC (8-9 dec, Kevin Warsh attendu hawkish). Les rendements US a 10 ans > 5% et l'inflation persistante (PCE 3,3%) pesent sur le risque. Les ETF BTC ont subi des sorties records en novembre (6,2 Mds$). Sentiment general : Peur Extreme (index 11).",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 45,
+          "reason": "Le BTC s'echange sous les 60k$, affaibli par une decollecte historique de 6,2 Mds$ sur les ETF spot en novembre et une serie de 10 jours de sorties nettes. Les investisseurs craignent un ton hawkish de la Fed le 9 decembre (hausse de taux de 25-50 bps anticipee) et la persistance de l'inflation PCE a 3,3%. Le sentiment du marche est a l'extreme peur (index a 11), limitant les rebonds.",
+          "risks": "Volatilite accrue lors du NFP le 4 dec; risque de glissement sous le support des 57,8k$ vers les points bas annuels de novembre a 55k$.",
+          "price0": 59667.1,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de signal de breakout valide et l'incertitude macroeconomique majeure a court terme (chiffres de l'emploi NFP a venir) incite a rester a l'ecart."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 44,
+          "reason": "L'ETH subit la baisse globale de novembre (-26,2%) et reste sous toutes ses moyennes mobiles quotidiennes cles. Bien que ses flux d'ETF spot aient montre plus de resilience que le BTC (proches de l'equilibre le 1er dec), la tendance de fond demeure baissiere en raison de la hausse des rendements obligataires americains et d'un reseau redevenu legerement inflationniste.",
+          "risks": "Rupture du support psychologique cle de 1600$, qui exposerait a un retour vers le bas de novembre a 1540$; correlation elevee avec le BTC.",
+          "price0": 1666.99,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La tendance globale reste fortement baissiere, sans breakout ou structure de retournement claire pour justifier une prise de position."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 41,
+          "reason": "Malgre le re-lock habituel de 700M des 1B d'XRP debloques le 1er decembre, les vendeurs restent actifs. Santiment note des prises de benefices massives (plus haut de 5 semaines) sur chaque rebond, traduisant une faible conviction des acheteurs. Les ETF XRP ont egalement enregistre des sorties nettes en novembre (21,5 M$), renforcant la pression sous le plafond de 1,0$.",
+          "risks": "Risque accru de baisse sous 0,89-0,91$ vers la zone de support a 0,80$; resistance technique majeure vers 0,98-1,02$.",
+          "price0": 0.9356,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La pression vendeuse domine apres l'unlock d'escrow et les sorties d'ETF. Aucun catalyseur haussier a court terme, nous restons neutres."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Le BNB montre une resilience superieure aux autres actifs grace a son leadership dans les actifs reels tokenises (RWA US Treasury), depassant Ethereum avec 6,48 Mds$. L'annonce du hard fork Jenner (8 dec) apporte un soutien technique. Cependant, la demission de la directrice de la croissance et la morosite macroeconomique limitent le potentiel haussier immediat.",
+          "risks": "Baisse de l'interet global en cas de rechute du BTC; risque de retour vers notre stop de protection a 545$.",
+          "price0": 563.11,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est deja ouverte a 567.11 USD. Selon les regles du portefeuille, nous ne prenons pas de nouvelle position sur cet actif."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 43,
+          "reason": "Le SOL consolide pres de 72$ apres une baisse de 24% en novembre. Bien que les flux des ETF spot aient repris de legeres entrees (+1,5 M$), la saisonnalite historique de decembre est fortement defavorable pour SOL (cloture rouge 5 fois sur les 6 dernieres annees, mediane de -19,4%). Les cours restent limites sous la resistance des 74$ par manque de liquidite globale.",
+          "risks": "Cassure du support cle des 65$ pouvant declencher une chute rapide vers 48$; faible liquidite de fin d'annee.",
+          "price0": 72.22,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La saisonnalite historiquement baissiere en decembre et l'absence de cassure de resistance propre au-dela de 74$ militent pour l'abstention."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "macro economic calendar December 2026",
+        "crypto market news December 2 2026",
+        "BTC ETF flows December 2026",
+        "FOMC meeting December 2026 date",
+        "SOL news December 2026",
+        "XRP news December 2026",
+        "ETH news December 2026",
+        "BNB news December 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4108,
+        "candidatesTokenCount": 1428,
+        "totalTokenCount": 10315
+      }
     }
   ],
   "attempts": {
-    "1796212800000": 2
+    "1796212800000": 2,
+    "1796227200000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -21674,9 +21801,9 @@
         "conviction": 60,
         "reason": "Achat sur force relative et dynamique positive avant le hard fork Jenner du 8 d\u00e9cembre. Stop plac\u00e9 de fa\u00e7on s\u00e9curis\u00e9e sous les EMA20/50.",
         "exitBy": 1796346000000,
-        "lastBar": 1796220000000,
-        "markR": -0.2533,
-        "markPrice": 561.51
+        "lastBar": 1796223600000,
+        "markR": -0.1927,
+        "markPrice": 562.85
       }
     ],
     "trades": [
@@ -22403,19 +22530,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796226387627,
+  "generatedAt": 1796227342305,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 167,
-    "totalTokens": 1986217,
+    "analyses": 168,
+    "totalTokens": 1996532,
     "direction": {
-      "scored": 800,
-      "called": 443,
-      "neutral": 357,
+      "scored": 805,
+      "called": 446,
+      "neutral": 359,
       "hits": 269,
-      "hitRate": 0.6072,
-      "brier": 0.2417,
+      "hitRate": 0.6031,
+      "brier": 0.242,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -22471,14 +22598,14 @@
       "avgR": 0.1062,
       "totalR": 4.249,
       "open": 1,
-      "equityMarked": 517.134676,
-      "returnPct": 3.4269
+      "equityMarked": 517.452258,
+      "returnPct": 3.4905
     }
   },
   "lastRun": {
-    "at": 1796226387627,
-    "status": "waiting",
+    "at": 1796227342305,
+    "status": "ok",
     "error": null,
-    "barClose": 1796223600000
+    "barClose": 1796227200000
   }
 }
