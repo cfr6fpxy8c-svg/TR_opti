@@ -21280,7 +21280,11 @@
             "reason": "Une position acheteuse est d\u00e9j\u00e0 en cours dans notre portefeuille (entr\u00e9e \u00e0 60687.0). Nous maintenons la position sans ajouter de risque."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -0.805,
+            "hit": null
+          }
         },
         "ETHUSDT": {
           "direction": "NEUTRAL",
@@ -21294,7 +21298,11 @@
             "reason": "Aucun signal directionnel clair. ETH consolide dans un range \u00e9troit apr\u00e8s une forte baisse mensuelle. Nous restons \u00e0 l'\u00e9cart avant les chiffres de l'emploi US."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -0.083,
+            "hit": null
+          }
         },
         "XRPUSDT": {
           "direction": "NEUTRAL",
@@ -21308,7 +21316,11 @@
             "reason": "March\u00e9 sans tendance claire, oscillant autour de ses moyennes mobiles de court terme (EMA20/EMA50). Aucun avantage statistique \u00e0 l'achat ou \u00e0 la vente actuellement."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -1.608,
+            "hit": null
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -21322,7 +21334,11 @@
             "reason": "Une position longue est d\u00e9j\u00e0 ouverte dans notre portefeuille (entr\u00e9e \u00e0 567.11). Nous la laissons courir sans ouvrir de doublon."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -0.458,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -21336,7 +21352,11 @@
             "reason": "Le march\u00e9 consolide sans direction claire. Nous restons neutres en l'absence de cassure nette de la borne sup\u00e9rieure (74.2$) ou inf\u00e9rieure (69.0$) du canal."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -1.629,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -21997,10 +22017,166 @@
         "candidatesTokenCount": 1735,
         "totalTokenCount": 12110
       }
+    },
+    {
+      "barClose": 1796270400000,
+      "requestedAt": 1796270548718,
+      "analyzedAt": 1796270575094,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Le sentiment est \u00e0 la peur extr\u00eame (FGI \u00e0 11) suite \u00e0 la baisse de 20% en novembre et des sorties record d'ETF ($5.8B). L'inflation PCE \u00e9lev\u00e9e (3.3%) rend une hausse des taux le 9 d\u00e9cembre quasi certaine. L'attention se porte sur le rapport sur l'emploi am\u00e9ricain ce vendredi.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 45,
+          "reason": "Le BTC reste sous pression apr\u00e8s un record de sorties d'ETF en novembre (-5.8 milliards) et un d\u00e9but d\u00e9cembre \u00e9galement dans le rouge (-314M$ le 1er d\u00e9c). Techniquement, le prix \u00e9volue sous les moyennes mobiles cl\u00e9s (EMA20/50/200) dans un triangle de compression, maintenant une tendance baissi\u00e8re malgr\u00e9 un RSI quotidien proche de la zone de survente.",
+          "risks": "Rebond technique \u00e0 court terme d\u00fb \u00e0 la survente; rapport sur l'emploi am\u00e9ricain de vendredi.",
+          "price0": 59356.0,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Aucun signal de retournement technique et forte incertitude macro\u00e9conomique avant vendredi."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "L'ETH montre une relative r\u00e9silience par rapport au BTC, avec des flux d'ETF proches de l'\u00e9quilibre (-0.5M$ le 1er d\u00e9c). Le prix reste cependant brid\u00e9 sous ses EMA20 (1670) et EMA50 (1676) dans un march\u00e9 crypto globalement avers au risque avant les d\u00e9cisions de la Fed.",
+          "risks": "Contagion en cas de capitulation du BTC; hawkishness de la Fed le 9 d\u00e9cembre.",
+          "price0": 1662.99,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Absence de tendance claire et incertitudes macro\u00e9conomiques majeures \u00e0 court terme."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 47,
+          "reason": "Le d\u00e9ploiement de la version 3.5.0 du XRP Ledger pr\u00e9vu ce 3 d\u00e9cembre est une mise \u00e0 jour technique de routine pour corriger la lenteur des cl\u00f4tures. Malgr\u00e9 l'\u00e9mission de 139M$ de RLUSD par Ripple, la demande pour le jeton XRP reste tr\u00e8s faible. De plus, la nouvelle r\u00e9gulation sud-cor\u00e9enne sur les transferts transfrontaliers entre en vigueur aujourd'hui.",
+          "risks": "Pression r\u00e9glementaire accrue en Cor\u00e9e du Sud; apathie persistante des acheteurs spot.",
+          "price0": 0.9303,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La mise \u00e0 niveau technique et les flux RLUSD ne g\u00e9n\u00e8rent pas d'\u00e9lan acheteur significatif."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 49,
+          "reason": "BNB oscille autour de 563$, montrant une structure relativement stable au-dessus de sa EMA50 (557$). Le volume reste mod\u00e9r\u00e9. Une position longue est d\u00e9j\u00e0 en cours dans notre portefeuille, interdisant toute nouvelle entr\u00e9e.",
+          "risks": "Risque global de march\u00e9; baisse sous la EMA50 en cas de panique sur le BTC.",
+          "price0": 563.04,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position existante d\u00e9j\u00e0 ouverte sur cet actif."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Le rapport de BlackRock soulignant la sup\u00e9riorit\u00e9 technique de Solana est un catalyseur fondamental positif. Cependant, SOL fait face \u00e0 de fortes r\u00e9sistances techniques (EMA20 \u00e0 72.06) et subit des d\u00e9blocages importants de jetons dans son \u00e9cosyst\u00e8me en d\u00e9cembre. Polymarket montre une forte probabilit\u00e9 de stagnation dans la fourchette 70-80$.",
+          "risks": "Saisonnalit\u00e9 historiquement baissi\u00e8re en d\u00e9cembre; d\u00e9blocages de jetons de l'\u00e9cosyst\u00e8me.",
+          "price0": 71.24,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Malgr\u00e9 de bonnes nouvelles fondamentales, la tendance de march\u00e9 reste lourde et propice \u00e0 l'attentisme."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "\"December 2026\" crypto market trend",
+        "crypto news \"December 3, 2026\"",
+        "fed meeting december 2026 cpi jobs report",
+        "bitcoin etf flows december 2026",
+        "\"solana\" news \"december 3 2026\"",
+        "solana news \"december 2026\"",
+        "xrp news \"december 3 2026\""
+      ],
+      "sources": [
+        {
+          "title": "binance.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHu9sXJv0WSNEb38tEH18OaGHnFEXmwsVd6674fFPbVvPOd8t4eQ5gL0bzBDbBLUmpaoLbjeVWwCSavj6InpttTE-uSs17JnOvfLSFAid5LTa7OoSMsfpJnvPrLyoCy7ThzHNRqlFM_j-CM6qq9kq6PPFGlNg=="
+        },
+        {
+          "title": "cryptoslate.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWBtzVjNuIXNwzRure1HVkRKmODs5uOpwtOffYr9Ci1fjAn6NqglE79d8_ibbyK75YTKUi_X885DWkK7uU6CySe5aKDJrSetD-X77OryeLb4niYLXPZVVHs6mnprhFfGKAIAJlfL-TUbvHmOX5MKYGndYzTAkoXeiSk2kkb6IPH8yhzADgj7Q5kkUhqBUfWCBytEJPSu9F2E71X-fOu5bXf9QBx6-l3eClYGEbZlvYGzVO7Ry7"
+        },
+        {
+          "title": "cryptonews.net",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFV0apVCeJMI9x7qoGXraAk3JT3ZHFDFsBW2MZlf29OZxQD1fHo7VkjHFkIynd01DlYH84e9fik5gMYNBk5rekV89sD67hy8X_MzDE-nww7HlRk8LSNP1gEWh1u5_cbjqFc77U-ZsvrPg=="
+        },
+        {
+          "title": "delta.exchange",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHNlltn-rWnJF1-dLbFVz8AA2hcHHOAVb4EQVorUgwtooUMNB21TeS6hbQvscDIG0aDA8AZrwiYZJbs-8KR-MCn5EWJhVkVXxvOdLkUofR8YXfF_Lj2mkIR9L5931cTk8lgRvenJnyCy-6fUrRRq1uHlsGm"
+        },
+        {
+          "title": "chase.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG645NVTzQux3J4L-KZ9rjdGI8kpAm6yZKvMr6Lz2qCjoc95XTiVlpgHYcdCl6MRgSEh1jJ-fp-yhxi1a7f18no9zsZbhKEfhjsggGVFXRd2WDnRwRWDy7uRp0zkMzcTyCXiY4elcmxRHZCGT1YUcAF-dxe97tSEw6x1FUzAjx0QS4SmEulqarCx6pwI6HciOXVQV71nAALaqMPKCnog8TzrWDeBkF-uUuH0taSLtYZI76SaZ68AhKrC2leRXbPTvwD1iljhlU="
+        },
+        {
+          "title": "coinpaper.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGHz5C4-Yio0RtQ4riLcVvsKjkym0J64VJrEYHiLJM1tpa2Ee6FM2Qa3epO_zfs93tKc7ZIkRf6ezbKzKf8xGKVvRipwBAgvZ2Ni_xwf2qhjKIYFgY9aFIRH1rpaNER-OxZXM5Gawj5Qv0bXyLdvvpfc7BCvlgCiO8n3fAgW-goDFrTwtkWiNyn2JfS"
+        },
+        {
+          "title": "crypto.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGM0j-o431DyxtIyy5Kns_2AOLm6LAXpPPEpNGW4uoPoAdB4hzwTqlPsAarEfU1c82ZAtw75kVv_nZVh3t1EBxltCYVUO8blWIHOjPZCcowtRgRWh8xbrWVG6CYS8IOkS0FAduFo635cvwm4QkANwoCoHR0--aaLph5"
+        },
+        {
+          "title": "roboforex.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERHKAC8W-xlH9T1RXGI8ISW-wxQnqKihIQVOOyacBTevGTU6M2pFzipQHNvJpM-w1cerDU1udjv2kG72j9rkm1MbVoN2lJ5necA-m7eRbH7pnbIFn8k1nEQsz5wkpMHce8Dvx85JeO7NeIWKRMd-8jkLjK7J47yAIFw6ZfEVGlLM_SogIKVGu82G4VE39HwYqtMwESxi6JXOsjpE0buJOzigc8xjsDapw="
+        },
+        {
+          "title": "allaboutxrp.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfw-EZoM1og9VjaSnB9Kp0vars4sW99x_mkcY91p35VgpvteUxAw0saksBw2kJR7Bw6t5J5MjRR0-wsy7J7cJy1GteeNjXTbCNjKKKrlK2OH3hRtNr_D6RloDw-FCixI0Y2sqs01NjsgCjEq4tNRfkMsItvB7hrX42h4G706tmxA=="
+        },
+        {
+          "title": "mycryptoparadise.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-6sctjK-9vBZt-9zOzYaU9hHlC3bgKZqceTdHM4QfXwHxLJIC4a9glilQWWtkPx-11Ab1-XFOFQFKmUnDo0JDca-PZOyXhwPvICjp2ma7xGaY9wRHFRB-b9TiQQo7abyjeHkE5y6sXDg3ZkiwVZDuDK-haJNmQlGDm29UD0Gu8wp-ESA2xR90hlLcnt6LTz8="
+        },
+        {
+          "title": "crypto.news",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwQwW5C4lBfHQld5g7IuSKSOecMd9QBODYffHk9KlnH_5qdb3ZVBDN8_w5nUjrnvI39l9UByWg3k0AFx-LQ6kPFAhqo2rsl5Kdt-4i4m1UeL18Ehnwu9zMaGWdEBLoUIj9w1-sTDKFXL8Y9iTS0-5GmvLfWm5fbKHH2E3GYo9nvw=="
+        },
+        {
+          "title": "coinedition.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4ABTWc28NSrLka6FMlpQy13CcbpXn0dL0avXq5laBd3h_6jky0fn1UnMyVNQnemPRvrfkNQ_gQJ4RIJ_XlHuKQMpmmgXoOOzMb-asp_HIgj0B46gQAJH4D4xG6P_tiUS0YEraRJWnn6ciwFhrAiVYctVVfMXLKU7wVEtQ8v5r0UxMsWXyRV3yvbuVy_KbVa26D5568TNv5Cgp0b94deoiPzmU"
+        }
+      ],
+      "grounding": {
+        "keys": [
+          "groundingChunks",
+          "groundingSupports",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 15,
+        "supports": 18
+      },
+      "usage": {
+        "promptTokenCount": 4111,
+        "candidatesTokenCount": 1479,
+        "totalTokenCount": 11096
+      }
     }
   ],
   "attempts": {
-    "1796256000000": 1
+    "1796256000000": 1,
+    "1796270400000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -22019,9 +22195,9 @@
         "conviction": 60,
         "reason": "Achat sur force relative et dynamique positive avant le hard fork Jenner du 8 d\u00e9cembre. Stop plac\u00e9 de fa\u00e7on s\u00e9curis\u00e9e sous les EMA20/50.",
         "exitBy": 1796346000000,
-        "lastBar": 1796263200000,
-        "markR": -0.1918,
-        "markPrice": 562.87
+        "lastBar": 1796266800000,
+        "markR": -0.171,
+        "markPrice": 563.33
       }
     ],
     "trades": [
@@ -22748,16 +22924,16 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796269586039,
+  "generatedAt": 1796270548718,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 170,
-    "totalTokens": 2021630,
+    "analyses": 171,
+    "totalTokens": 2032726,
     "direction": {
-      "scored": 820,
+      "scored": 825,
       "called": 449,
-      "neutral": 371,
+      "neutral": 376,
       "hits": 269,
       "hitRate": 0.5991,
       "brier": 0.2423,
@@ -22816,14 +22992,14 @@
       "avgR": 0.1062,
       "totalR": 4.249,
       "open": 1,
-      "equityMarked": 517.456975,
-      "returnPct": 3.4914
+      "equityMarked": 517.56598,
+      "returnPct": 3.5132
     }
   },
   "lastRun": {
-    "at": 1796269586039,
-    "status": "waiting",
+    "at": 1796270548718,
+    "status": "ok",
     "error": null,
-    "barClose": 1796266800000
+    "barClose": 1796270400000
   }
 }
