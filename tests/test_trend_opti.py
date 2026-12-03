@@ -8,16 +8,19 @@ from test_trend_combo import FakeClient, NOW, h1, h4
 SYMS = ["AAAUSDT", "BBBUSDT", "CCCUSDT", "DDDUSDT"]
 
 
-def make_cfg(max_same=3):
+def make_cfg(max_same=3, h1_weight=None):
+    opti = {"enabled": True, "startCapital": 500.0, "risk4hPct": 2.0, "risk1hPct": 1.0,
+            "maxSameSide": max_same, "trendEma": 5, "h1ChannelBars": 5, "h1TrailBars": 3,
+            "h1StopAtr": 2.0, "h1KlineLimit": 1000}
+    if h1_weight is not None:
+        opti["h1SlotWeight"] = h1_weight
     return Config({
         "trend4h": {"enabled": True, "symbols": SYMS, "trendSymbol": "AAAUSDT", "channelBars": 5,
                     "trailBars": 3, "atrPeriod": 3, "stopAtr": 2.0, "trendEma": 200, "volumeLookback": 3,
                     "volumeMultiple": 2.0, "maxFundingRate": 0.0003, "riskPct": 1.0, "maxPositions": 5,
                     "maxLeverage": 5.0, "startCapital": 500.0, "takerFeePct": 0.05, "slippagePct": 0.025,
                     "klineLimit": 1000},
-        "trendOpti": {"enabled": True, "startCapital": 500.0, "risk4hPct": 2.0, "risk1hPct": 1.0,
-                      "maxSameSide": max_same, "trendEma": 5, "h1ChannelBars": 5, "h1TrailBars": 3,
-                      "h1StopAtr": 2.0, "h1KlineLimit": 1000},
+        "trendOpti": opti,
     })
 
 
@@ -54,6 +57,42 @@ def test_cap_counts_both_books_and_only_the_same_direction():
     assert gate(own, "X", "SHORT", 0) == []
 
 
+def _book(*sides):
+    return {"positions": [{"side": s} for s in sides], "pending": []}
+
+
+def test_reinforcement_uses_half_a_slot():
+    # Two 4H longs + two 1H longs = 3 slots: a third 4H long no longer fits, nor does another 1H.
+    gate4 = trend_opti.cap_gate(_book("LONG", "LONG"), 3, other_weight=0.5)
+    assert gate4(_book("LONG", "LONG"), "X", "LONG", 0) == [trend_opti.side_cap_reason(3)]
+    assert gate4(_book("LONG"), "X", "LONG", 0) == []          # 1 + 2 x 0.5 + 1 = 3
+    gate4_one = trend_opti.cap_gate(_book("LONG"), 3, other_weight=0.5)
+    assert gate4_one(_book("LONG", "LONG"), "X", "LONG", 0) == [trend_opti.side_cap_reason(3)]
+    assert trend_opti.cap_gate(_book(), 3, other_weight=0.5)(_book("LONG", "LONG"), "X", "LONG", 0) == []
+    gate1 = trend_opti.cap_gate(_book("LONG", "LONG"), 3, weight=0.5)
+    assert gate1(_book("LONG"), "X", "LONG", 0) == []           # 2 + 0.5 + 0.5 = 3
+    assert gate1(_book("LONG", "LONG"), "X", "LONG", 0) == [trend_opti.side_cap_reason(3)]
+    assert trend_opti.cap_gate(_book("LONG", "LONG", "LONG"), 3, weight=0.5)(_book(), "X", "LONG", 0) != []
+
+
+def test_combine_applies_the_half_slot_weight():
+    st = trend_opti.combine(None, make_cfg(1, 0.5), {"AAAUSDT": h4()}, {"AAAUSDT": h1()}, {}, NOW)
+    assert st["book1h"]["positions"] == [] and st["params"]["h1SlotWeight"] == 0.5
+    st = trend_opti.combine(None, make_cfg(2, 0.5), {"AAAUSDT": h4()}, {"AAAUSDT": h1()}, {}, NOW)
+    assert len(st["book1h"]["positions"]) == 1
+
+
+def test_new_slot_rules_restart_from_start_capital_and_keep_a_summary():
+    old = trend_opti.combine(None, make_cfg(3), {s: h4() for s in SYMS}, {}, {}, NOW)
+    old.pop("rules")  # state written before the slot rules existed
+    assert old["book4h"]["positions"]
+    new = trend_opti.combine(old, make_cfg(3, 0.5), {}, {}, {}, NOW + 1)
+    assert new["startedAt"] == NOW + 1 and new["equity"] == 500.0 and new["book4h"]["positions"] == []
+    assert new["previousRuns"][0]["rules"] == "positions-3" and new["previousRuns"][0]["endedAt"] == NOW + 1
+    again = trend_opti.combine(new, make_cfg(3, 0.5), {}, {}, {}, NOW + 2)
+    assert again["startedAt"] == NOW + 1 and len(again["previousRuns"]) == 1
+
+
 @pytest.fixture()
 def stores(tmp_path, monkeypatch):
     monkeypatch.setattr(persist, "data_dir", lambda: tmp_path / "data")
@@ -75,4 +114,8 @@ def test_opti_config_is_validated():
                      "trendOpti": {"enabled": True, "risk4hPct": 9, "maxSameSide": 0, "trendEma": 300}}).validate()
     assert any("risk4hPct" in e for e in errors) and any("maxSameSide" in e for e in errors)
     assert any("trendEma" in e for e in errors)
+    for bad in (0, 1.5, True):
+        errors = make_cfg(3, bad).validate()
+        assert any("h1SlotWeight" in e for e in errors)
     assert not [e for e in Config.load().validate() if "trendOpti" in e]
+    assert Config.load().get("trendOpti.h1SlotWeight") == 0.5

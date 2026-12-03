@@ -258,8 +258,14 @@ Portefeuille fictif indépendant (onglet « 4H + 1H optimisé »), démarré le 
 que le § 15, avec trois réglages issus de la recherche (choisis sur 2019 → 10/2024, vérifiés sur 11/2024 →) :
 
 - **Tendance BTC plus lente** : clôture 4H de BTC comparée à sa moyenne des 300 dernières bougies (au lieu de 200).
-- **Au plus 3 positions dans le même sens**, 4H et 1H comptées ensemble (les 5 cryptos sont très corrélées).
+- **Au plus 3 places dans le même sens**, 4H et 1H comptées ensemble (les 5 cryptos sont très corrélées) :
+  une position 4H occupe 1 place, un renfort 1H une demi-place (depuis l'étude du 2 décembre 2026 ; avant :
+  chaque position comptait pour 1). Ce changement redémarre le portefeuille à 500 € ; le résultat précédent
+  est conservé en résumé.
 - **Mise doublée** : 2 % du capital par trade 4H, 1 % par renfort 1H.
 - Capital commun de 500 €, mêmes coûts ; pas d'analyste IA.
 - Simulation 2019 → 11/2026 : 500 € → environ 549 000 € (pire baisse −39 %) contre 118 000 € (−41 %) pour le § 15 ;
   sur la seule période de vérification : 2 047 € contre 1 424 €.
+- Étude du 2 décembre 2026 (moteur d'audit, prix de règlement du financement, `research/results/opti-v2-2026-12-02`) :
+  règle de la demi-place 698 000 € (pire baisse −51 %) contre 521 000 € (−51 %) avec 1 place par renfort ;
+  vérification 11/2024 → 11/2026 : 2 374 € contre 1 867 €, et 1 797 € contre 1 443 € avec frais doublés.

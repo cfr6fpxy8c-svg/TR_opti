@@ -656,8 +656,12 @@ function renderOpti() {
   const errors = asList(c.lastRun?.errors);
   notice.textContent = errors.length ? `Dernier passage d\u00e9grad\u00e9 : ${errors.join(" \u00b7 ")}` : "";
   notice.classList.toggle("hidden", !errors.length);
+  const slotW = Number(p.h1SlotWeight ?? 1);
+  const slotTxt = slotW < 1
+    ? `${Number(p.maxSameSide)} places maximum dans le m\u00eame sens (renfort 1H = ${slotW === 0.5 ? "\u00bd" : slotW} place)`
+    : `${Number(p.maxSameSide)} positions maximum dans le m\u00eame sens`;
   $("op-subtitle").textContent = `Capital fictif de d\u00e9part ${fmtEur(c.startCapital)} \u00b7 risque ${Number(p.risk4hPct)} % par trade 4H`
-    + ` et ${Number(p.risk1hPct)} % par renfort 1H \u00b7 ${Number(p.maxSameSide)} positions maximum dans le m\u00eame sens`
+    + ` et ${Number(p.risk1hPct)} % par renfort 1H \u00b7 ${slotTxt}`
     + ` \u00b7 ind\u00e9pendant des deux autres \u00b7 aucun ordre r\u00e9el.`;
   const others = [["Tendance 4H", state.trend?.stats], ["4H + renfort 1H", combo.state?.stats]]
     .filter(([, x]) => x).map(([label, x]) => `${label} : ${fmtSigned(x.returnPct, 2, " %")}`).join(" \u00b7 ");
@@ -713,7 +717,9 @@ function renderOpti() {
   $("op-rules-list").innerHTML = [
     `M\u00eames r\u00e8gles que \u00ab 4H + renfort 1H \u00bb (canal 4H ${Number(bp.channelBars)}, sortie suiveuse ${Number(bp.trailBars)}, stop ${Number(bp.stopAtr)} \u00d7 ATR, volume &gt; ${Number(bp.volumeMultiple)}\u00d7, financement), avec 3 r\u00e9glages issus de la recherche :`,
     `<b>Tendance BTC plus lente</b> : on suit le sens de BTC par rapport \u00e0 sa moyenne des ${Number(p.trendEma)} derni\u00e8res bougies 4H (au lieu de 200), moins d\u2019allers-retours.`,
-    `<b>Pas plus de ${Number(p.maxSameSide)} positions dans le m\u00eame sens</b> (4H et 1H compt\u00e9es ensemble) : les 5 cryptos bougent ensemble, 5 achats en m\u00eame temps reviennent \u00e0 un seul gros pari.`,
+    slotW < 1
+      ? `<b>Pas plus de ${Number(p.maxSameSide)} places dans le m\u00eame sens</b> : une position 4H occupe 1 place, un renfort 1H ${slotW === 0.5 ? "une demi-place" : `${slotW} place`} (4H et 1H compt\u00e9s ensemble). Les 5 cryptos bougent ensemble, 5 achats en m\u00eame temps reviennent \u00e0 un seul gros pari.`
+      : `<b>Pas plus de ${Number(p.maxSameSide)} positions dans le m\u00eame sens</b> (4H et 1H compt\u00e9es ensemble) : les 5 cryptos bougent ensemble, 5 achats en m\u00eame temps reviennent \u00e0 un seul gros pari.`,
     `<b>Mise doubl\u00e9e</b> : ${Number(p.risk4hPct)} % du capital risqu\u00e9 par trade 4H et ${Number(p.risk1hPct)} % par renfort 1H, rendu possible par la limite ci-dessus.`,
     `Renfort 1H : cl\u00f4ture 1H au-del\u00e0 des ${Number(p.h1ChannelBars)} derni\u00e8res bougies 1H, uniquement pendant une position 4H ouverte dans le m\u00eame sens, stop ${Number(p.h1StopAtr)} \u00d7 ATR 1H, sortie suiveuse sur ${Number(p.h1TrailBars)} bougies 1H.`,
     `Capital commun de ${fmtEur(c.startCapital)}, gains r\u00e9investis ; m\u00eames frais, glissement et financement que les autres portefeuilles. Pas d\u2019analyste IA.`,

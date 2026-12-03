@@ -96,6 +96,7 @@ DEFAULTS: dict[str, Any] = {
     },
     "trendOpti": {
         "enabled": False, "startCapital": 500.0, "risk4hPct": 2.0, "risk1hPct": 1.0, "maxSameSide": 3,
+        "h1SlotWeight": 0.5,
         "trendEma": 300, "h1ChannelBars": 160, "h1TrailBars": 40, "h1StopAtr": 2.0, "h1KlineLimit": 1000,
     },
 }
@@ -210,6 +211,9 @@ class Config:
         for key in ("h1ChannelBars", "h1TrailBars", "maxSameSide", "trendEma"):
             if not isinstance(c.get(key), int) or c[key] < 1:
                 errors.append(f"trendOpti.{key} must be a positive integer")
+        weight = c.get("h1SlotWeight", 1.0)
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not 0 < weight <= 1:
+            errors.append("trendOpti.h1SlotWeight must be > 0 and <= 1")
         if isinstance(c.get("trendEma"), int) and c["trendEma"] + 50 > int(self.get("trend4h.klineLimit", 0)):
             errors.append("trendOpti.trendEma needs trend4h.klineLimit >= trendEma + 50")
         limit = c.get("h1KlineLimit")

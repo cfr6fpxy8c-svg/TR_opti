@@ -3,8 +3,9 @@
 Same two books as the 4H + renfort 1H portfolio, with three settings found in research (2019 -> 10/2024,
 checked on 11/2024 ->):
   * slower BTC trend filter: 4H close vs EMA ``trendEma`` (300 instead of 200);
-  * at most ``maxSameSide`` open positions in the same direction, both books counted together
-    (the 5 cryptos move together, so 5 longs are one big bet);
+  * at most ``maxSameSide`` slots in the same direction, both books counted together (the 5 cryptos
+    move together, so 5 longs are one big bet); a 4H position uses one slot, a 1H reinforcement
+    ``h1SlotWeight`` slot (0.5 since the 12/2026 research, research/results/opti-v2-2026-12-02);
   * doubled risk per trade (``risk4hPct`` / ``risk1hPct``).
 Unchanged engine helpers are imported from trend_combo (that module is never modified for this one).
 State lives in data/trend-opti-paper.json.
@@ -29,8 +30,12 @@ from .trend_combo import (GATE_REASON, H1_MS, H4_MS, MAX_CURVE_POINTS, MAX_EVALU
 FILE = "trend-opti-paper.json"
 
 
-def side_cap_reason(max_same: int) -> str:
-    return f"deja {max_same} positions ouvertes dans ce sens"
+def side_cap_reason(max_same: float) -> str:
+    return f"deja {max_same:g} places occupees dans ce sens"
+
+
+def rules_id(max_same: int, h1_weight: float) -> str:
+    return f"slots-{max_same}-h1-{h1_weight:g}"
 
 
 def _evaluate(st: dict, sym: str, d: dict, k: int, trend: dict, funding: dict, params: dict, gate=None) -> None:
@@ -145,15 +150,19 @@ def _same_side(book: dict | None, side: str) -> int:
     return sum(1 for p in book.get("positions", []) + book.get("pending", []) if p["side"] == side)
 
 
-def cap_gate(other: dict | None, max_same: int):
-    """Reject once ``max_same`` positions (both books together) already run in that direction."""
+def cap_gate(other: dict | None, max_same: int, weight: float = 1.0, other_weight: float = 1.0):
+    """Reject an entry (``weight`` slots) that would exceed ``max_same`` slots in that direction.
+
+    Positions and pending entries of both books count; each book's entries use its own slot weight.
+    """
     def gate(st: dict, sym: str, side: str, t: int) -> list[str]:
-        return [side_cap_reason(max_same)] if _same_side(st, side) + _same_side(other, side) >= max_same else []
+        used = weight * _same_side(st, side) + other_weight * _same_side(other, side)
+        return [side_cap_reason(max_same)] if used + weight > max_same + 1e-9 else []
     return gate
 
 
-def h1_gate(book4h: dict, max_same: int):
-    held, cap = gate_from(book4h), cap_gate(book4h, max_same)
+def h1_gate(book4h: dict, max_same: int, h1_weight: float = 1.0):
+    held, cap = gate_from(book4h), cap_gate(book4h, max_same, weight=h1_weight)
 
     def gate(st: dict, sym: str, side: str, t: int) -> list[str]:
         return ([] if held(sym, side, t) else [GATE_REASON]) + cap(st, sym, side, t)
@@ -164,16 +173,30 @@ def combine(state: dict | None, cfg: Config, candles4: dict, candles1: dict, fun
     p4, p1 = book_params(cfg)
     capital = float(cfg.get("trendOpti.startCapital"))
     max_same = int(cfg.get("trendOpti.maxSameSide"))
+    h1_weight = float(cfg.get("trendOpti.h1SlotWeight", 1.0))
+    rules = rules_id(max_same, h1_weight)
+    previous = None
+    if state and state.get("version") == STATE_VERSION and state.get("rules") != rules:
+        # New sizing rules: restart from startCapital, keep a summary of the closed run.
+        previous = [*state.get("previousRuns", []), {
+            "rules": state.get("rules", "positions-3"), "startedAt": state.get("startedAt"), "endedAt": now_ms,
+            "stats": state.get("stats")}][-5:]
+        state = None
     if not state or state.get("version") != STATE_VERSION:
         state = {"version": STATE_VERSION, "mode": "paper", "startedAt": now_ms, "startCapital": capital,
                  "book4h": None, "book1h": None, "equityCurve": [{"t": now_ms, "equity": capital}]}
+        if previous:
+            state["previousRuns"] = previous
     st = copy.deepcopy(state)
+    st["rules"] = rules
     cash = st["startCapital"] + _realized(st["book4h"]) + _realized(st["book1h"])
     st["book4h"] = step_book(st["book4h"], p4, candles4, funding, now_ms, cash, H4_MS,
-                             gate=cap_gate(st["book1h"], max_same), other_notional=_notional(st["book1h"]))
+                             gate=cap_gate(st["book1h"], max_same, other_weight=h1_weight),
+                             other_notional=_notional(st["book1h"]))
     cash = st["startCapital"] + _realized(st["book4h"]) + _realized(st["book1h"])
     st["book1h"] = step_book(st["book1h"], p1, candles1, funding, now_ms, cash, H1_MS,
-                             gate=h1_gate(st["book4h"], max_same), trend_candles=candles4.get(p4["trendSymbol"]),
+                             gate=h1_gate(st["book4h"], max_same, h1_weight),
+                             trend_candles=candles4.get(p4["trendSymbol"]),
                              other_notional=_notional(st["book4h"]))
     s4, s1 = st["book4h"]["stats"], st["book1h"]["stats"]
     realized = st["startCapital"] + s4["realizedPnl"] + s1["realizedPnl"]
@@ -194,7 +217,7 @@ def combine(state: dict | None, cfg: Config, candles4: dict, candles1: dict, fun
         "exposure": round((s4["notional"] + s1["notional"]) / realized, 4) if realized > 0 else None,
     }
     st["params"] = {"startCapital": capital, "risk4hPct": p4["riskPct"], "risk1hPct": p1["riskPct"],
-                    "trendEma": p4["trendEma"], "maxSameSide": max_same,
+                    "trendEma": p4["trendEma"], "maxSameSide": max_same, "h1SlotWeight": h1_weight,
                     "h1ChannelBars": p1["channelBars"], "h1TrailBars": p1["trailBars"], "h1StopAtr": p1["stopAtr"]}
     st["generatedAt"] = now_ms
     return st

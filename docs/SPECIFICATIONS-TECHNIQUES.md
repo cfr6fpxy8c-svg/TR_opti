@@ -236,9 +236,12 @@ de pertes), tout en brut et en net.
   `trend-combo-paper.json`). Réutilise les fonctions internes inchangées de `trend_combo` ; redéfinit
   `_evaluate` / `step_book` pour que le filtre d'entrée voie le livre et renvoie des motifs.
 - Réglages `trendOpti` : `trendEma` (300) remplace `trend4h.trendEma` pour les deux livres ; `risk4hPct` 2,
-  `risk1hPct` 1 ; `maxSameSide` 3 = positions + entrées en attente du même sens, deux livres comptés
-  ensemble (motif : « deja 3 positions ouvertes dans ce sens »). Le renfort 1H exige toujours une position
-  4H du même sens.
+  `risk1hPct` 1 ; `maxSameSide` 3 = nombre de places du même sens, positions + entrées en attente, deux livres
+  comptés ensemble ; une entrée 4H occupe 1 place, une entrée 1H `h1SlotWeight` place (0,5 ; validé dans ]0 ; 1]).
+  Une entrée est refusée si elle ferait dépasser `maxSameSide` (motif : « deja 3 places occupees dans ce sens »).
+  `rules` (`slots-<maxSameSide>-h1-<h1SlotWeight>`) identifie les règles de l'état : s'il diffère de la
+  configuration, l'état repart de `startCapital` et l'ancien passage est résumé dans `previousRuns`
+  (5 derniers). Le renfort 1H exige toujours une position 4H du même sens.
 
 ## 9. Replay / backtest (`scanner/replay.py`)
 
