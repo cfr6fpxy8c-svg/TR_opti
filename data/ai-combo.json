@@ -20183,7 +20183,11 @@
             "decision": "NO_GO",
             "probTarget": 44,
             "reason": "Rebond technique temporaire qui d\u00e9clenche un breakout 4H, mais la force acheteuse reste insuffisante face \u00e0 la tendance globale baissi\u00e8re et l'approche du FOMC.",
-            "ours": "rejected"
+            "ours": "rejected",
+            "result": {
+              "rNet": -1.0475,
+              "exitReason": "STOP"
+            }
           },
           "breakout1h": null,
           "outcome": {
@@ -21349,7 +21353,11 @@
             "reason": "Position longue d\u00e9j\u00e0 ouverte dans le portefeuille syst\u00e8me."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -6.673,
+            "hit": null
+          }
         },
         "ETHUSDT": {
           "direction": "DOWN",
@@ -21363,7 +21371,11 @@
             "reason": "Aucun signal technique clair de retournement ou de cassure. La tendance de fond reste fortement baissi\u00e8re."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -5.943,
+            "hit": true
+          }
         },
         "XRPUSDT": {
           "direction": "NEUTRAL",
@@ -21377,7 +21389,11 @@
             "reason": "La volatilit\u00e9 se resserre dans un canal \u00e9troit. Pas d'avantage statistique \u00e0 l'achat ou \u00e0 la vente imm\u00e9diate."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -4.959,
+            "hit": null
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -21391,7 +21407,11 @@
             "reason": "Une position longue est d\u00e9j\u00e0 active sur cet actif dans notre portefeuille."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -5.867,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "DOWN",
@@ -21405,7 +21425,11 @@
             "reason": "Le march\u00e9 est contr\u00f4l\u00e9 par les vendeurs sous les moyennes mobiles. Pas d'opportunit\u00e9 d'achat \u00e0 court terme."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -7.902,
+            "hit": true
+          }
         }
       },
       "queries": [
@@ -22342,7 +22366,8 @@
             "stop": 0.961,
             "target": 0.86,
             "maxHoldHours": 72,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           },
           "breakout4h": null,
           "breakout1h": null
@@ -22465,12 +22490,31 @@
   "attempts": {
     "1796270400000": 1,
     "1796277600000": 1,
-    "1796281200000": 1
+    "1796281200000": 1,
+    "1796284800000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
     "equity": 513.019875,
-    "positions": [],
+    "positions": [
+      {
+        "id": "XRPUSDT-1796281200000",
+        "symbol": "XRPUSDT",
+        "side": "SHORT",
+        "entryTime": 1796284800000,
+        "entryPrice": 0.8988,
+        "stop": 0.961,
+        "target": 0.86,
+        "risk": 0.06219999999999992,
+        "stake": 5.130199,
+        "conviction": 68,
+        "reason": "Le report inattendu du protocole de pr\u00eat XRPL et l'augmentation de l'offre en circulation offrent un excellent catalyseur fondamental de vente \u00e0 court terme.",
+        "exitBy": 1796544000000,
+        "lastBar": 1796284799999,
+        "markR": -0.0193,
+        "markPrice": 0.9
+      }
+    ],
     "trades": [
       {
         "id": "ETHUSDT-1793880000000",
@@ -23213,19 +23257,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796283979174,
+  "generatedAt": 1796284952795,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
     "analyses": 173,
     "totalTokens": 2061690,
     "direction": {
-      "scored": 825,
-      "called": 449,
-      "neutral": 376,
-      "hits": 269,
-      "hitRate": 0.5991,
-      "brier": 0.2423,
+      "scored": 830,
+      "called": 451,
+      "neutral": 379,
+      "hits": 271,
+      "hitRate": 0.6009,
+      "brier": 0.2422,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -23252,10 +23296,10 @@
       },
       "rejected_NO_GO": {
         "count": 25,
-        "closed": 20,
+        "closed": 21,
         "wins": 5,
-        "avgR": 0.9852,
-        "totalR": 19.7045
+        "avgR": 0.8884,
+        "totalR": 18.657
       }
     },
     "byDecision": {
@@ -23268,10 +23312,10 @@
       },
       "NO_GO": {
         "count": 28,
-        "closed": 23,
+        "closed": 24,
         "wins": 8,
-        "avgR": 1.3668,
-        "totalR": 31.4353
+        "avgR": 1.2662,
+        "totalR": 30.3878
       }
     },
     "portfolio": {
@@ -23280,15 +23324,15 @@
       "winRate": 0.4146,
       "avgR": 0.0783,
       "totalR": 3.2105,
-      "open": 0,
-      "equityMarked": 513.019875,
-      "returnPct": 2.604
+      "open": 1,
+      "equityMarked": 512.920862,
+      "returnPct": 2.5842
     }
   },
   "lastRun": {
-    "at": 1796283979174,
-    "status": "up-to-date",
-    "error": null,
-    "barClose": 1796281200000
+    "at": 1796284952795,
+    "status": "error",
+    "error": "unparseable JSON: Expecting ',' delimiter",
+    "barClose": 1796284800000
   }
 }

@@ -18278,7 +18278,11 @@
             "decision": "NO_GO",
             "probTarget": 42,
             "reason": "La surperformance de BNB est notable, mais une cassure haussi\u00e8re isol\u00e9e dans un march\u00e9 crypto baissier \u00e0 moyen terme a peu de chances d'aboutir \u00e0 une hausse durable.",
-            "ours": "rejected"
+            "ours": "rejected",
+            "result": {
+              "rNet": -1.0475,
+              "exitReason": "STOP"
+            }
           },
           "trade": {
             "action": "NONE",
@@ -19124,6 +19128,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Pas de configuration directionnelle claire \u00e0 court terme. Le BTC consolide autour des 60k$ dans un triangle descendant. Il est pr\u00e9f\u00e9rable d'attendre les chiffres du NFP de vendredi et la d\u00e9cision de la Fed."
+          },
+          "outcome": {
+            "retPct": -6.673,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -19137,6 +19145,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position vendeuse d\u00e9j\u00e0 ouverte sur l'actif. Nous conservons le trade avec un stop \u00e0 1725$ et un objectif \u00e0 1540$ en attendant la r\u00e9solution."
+          },
+          "outcome": {
+            "retPct": -5.943,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -19150,6 +19162,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position vendeuse d\u00e9j\u00e0 ouverte sur l'actif. Nous maintenons la position courte initi\u00e9e \u00e0 0,9562$ visant 0,88$ avec un stop \u00e0 0,99$."
+          },
+          "outcome": {
+            "retPct": -4.959,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -19163,6 +19179,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position longue d\u00e9j\u00e0 ouverte. Nous conservons notre position acheteuse initi\u00e9e \u00e0 565,63$ ciblant les 600$ avec un stop de protection \u00e0 548$."
+          },
+          "outcome": {
+            "retPct": -5.867,
+            "hit": false
           }
         },
         "SOLUSDT": {
@@ -19176,6 +19196,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position vendeuse d\u00e9j\u00e0 ouverte sur l'actif. Nous maintenons le short initi\u00e9 \u00e0 72,25$ en visant 65,5$ avec un stop serr\u00e9 \u00e0 75,2$ avant l'expiration ce soir."
+          },
+          "outcome": {
+            "retPct": -7.902,
+            "hit": null
           }
         }
       },
@@ -19712,22 +19736,22 @@
     }
   ],
   "attempts": {
-    "1796256000000": 1,
-    "1796270400000": 1
+    "1796270400000": 1,
+    "1796284800000": 1
   },
-  "generatedAt": 1796283965938,
+  "generatedAt": 1796284906992,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
     "analyses": 163,
     "totalTokens": 1867919,
     "direction": {
-      "scored": 785,
-      "called": 386,
-      "neutral": 399,
+      "scored": 790,
+      "called": 387,
+      "neutral": 403,
       "hits": 216,
-      "hitRate": 0.5596,
-      "brier": 0.2455,
+      "hitRate": 0.5581,
+      "brier": 0.2454,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -19754,10 +19778,10 @@
       },
       "rejected_NO_GO": {
         "count": 11,
-        "closed": 10,
+        "closed": 11,
         "wins": 0,
-        "avgR": -0.9989,
-        "totalR": -9.9892
+        "avgR": -1.0033,
+        "totalR": -11.0367
       }
     },
     "byDecision": {
@@ -19770,32 +19794,32 @@
       },
       "NO_GO": {
         "count": 13,
-        "closed": 12,
+        "closed": 13,
         "wins": 0,
-        "avgR": -1.0038,
-        "totalR": -12.0459
+        "avgR": -1.0072,
+        "totalR": -13.0934
       }
     },
     "portfolio": {
-      "trades": 42,
+      "trades": 43,
       "wins": 23,
-      "winRate": 0.5476,
-      "avgR": 0.2029,
-      "totalR": 8.5201,
-      "open": 5,
-      "equityMarked": 573.459084,
-      "returnPct": 14.6918
+      "winRate": 0.5349,
+      "avgR": 0.1738,
+      "totalR": 7.472,
+      "open": 4,
+      "equityMarked": 576.174812,
+      "returnPct": 15.235
     }
   },
   "lastRun": {
-    "at": 1796283965938,
-    "status": "up-to-date",
-    "error": null,
-    "barClose": 1796270400000
+    "at": 1796284906992,
+    "status": "error",
+    "error": "unparseable JSON: Expecting ',' delimiter",
+    "barClose": 1796284800000
   },
   "portfolio": {
     "startCapital": 500.0,
-    "equity": 541.83808,
+    "equity": 536.147507,
     "positions": [
       {
         "id": "XRPUSDT-1796126400000",
@@ -19810,9 +19834,9 @@
         "conviction": 60,
         "reason": "Le solde de XRP sur les exchanges atteint un plus haut de 5,05 milliards d'unit\u00e9s, signalant des ventes imminentes. Combin\u00e9 \u00e0 la lib\u00e9ration de 1 milliard de XRP d'escrow aujourd'hui, le risque de baisse sous 1,00$ est fort.",
         "exitBy": 1796313600000,
-        "lastBar": 1796256000000,
-        "markR": 1.7722,
-        "markPrice": 0.8963
+        "lastBar": 1796270400000,
+        "markR": 1.6864,
+        "markPrice": 0.8992
       },
       {
         "id": "ETHUSDT-1796169600000",
@@ -19827,26 +19851,9 @@
         "conviction": 60,
         "reason": "La tendance de fond est fortement baissi\u00e8re avec des sorties massives d'ETF. Positionnement short pour viser le support \u00e0 1540$, avec un stop au-dessus du canal haut 4H (1725$).",
         "exitBy": 1796356800000,
-        "lastBar": 1796256000000,
-        "markR": 1.4186,
-        "markPrice": 1578.36
-      },
-      {
-        "id": "BNBUSDT-1796169600000",
-        "symbol": "BNBUSDT",
-        "side": "LONG",
-        "entryTime": 1796184000000,
-        "entryPrice": 565.63,
-        "stop": 548.0,
-        "target": 600.0,
-        "risk": 17.629999999999995,
-        "stake": 5.429288,
-        "conviction": 60,
-        "reason": "Force relative solide port\u00e9e par le lancement des actions de HK sur Binance et la perspective du hard fork Jenner. Long avec stop sous l'EMA50 (548$).",
-        "exitBy": 1796356800000,
-        "lastBar": 1796256000000,
-        "markR": -1.6126,
-        "markPrice": 537.2
+        "lastBar": 1796270400000,
+        "markR": 1.4524,
+        "markPrice": 1576.31
       },
       {
         "id": "BTCUSDT-1796256000000",
@@ -19861,9 +19868,9 @@
         "conviction": 65,
         "reason": "Position courte initi\u00e9e pour accompagner la baisse avant le rapport NFP du 4 d\u00e9cembre. Les flux massifs d'ETF sortants et d'exchanges entrants soutiennent un test des supports \u00e0 54k-55k$.",
         "exitBy": 1796443200000,
-        "lastBar": 1796270399999,
-        "markR": 1.9892,
-        "markPrice": 56284.6
+        "lastBar": 1796270400000,
+        "markR": 2.0483,
+        "markPrice": 56193.5
       },
       {
         "id": "SOLUSDT-1796256000000",
@@ -19878,9 +19885,9 @@
         "conviction": 65,
         "reason": "Faiblesse saisonni\u00e8re de d\u00e9cembre et pressions vendeuses institutionnelles persistantes. La rupture du support psychologique de 70$ nous offre un excellent point d'entr\u00e9e pour viser 65$.",
         "exitBy": 1796443200000,
-        "lastBar": 1796270399999,
-        "markR": 2.2653,
-        "markPrice": 66.8
+        "lastBar": 1796270400000,
+        "markR": 2.1939,
+        "markPrice": 66.94
       }
     ],
     "trades": [
@@ -20639,6 +20646,24 @@
         "rNet": -0.1961,
         "pnl": -1.090714,
         "equityAfter": 541.83808
+      },
+      {
+        "id": "BNBUSDT-1796169600000",
+        "symbol": "BNBUSDT",
+        "side": "LONG",
+        "entryTime": 1796184000000,
+        "entryPrice": 565.63,
+        "stop": 548.0,
+        "target": 600.0,
+        "stake": 5.429288,
+        "conviction": 60,
+        "reason": "Force relative solide port\u00e9e par le lancement des actions de HK sur Binance et la perspective du hard fork Jenner. Long avec stop sous l'EMA50 (548$).",
+        "exitTime": 1796284800000,
+        "exitPrice": 548.0,
+        "exitReason": "STOP",
+        "rNet": -1.0481,
+        "pnl": -5.690573,
+        "equityAfter": 536.147507
       }
     ],
     "entryAfterAnalysisSince": 1794345059480
