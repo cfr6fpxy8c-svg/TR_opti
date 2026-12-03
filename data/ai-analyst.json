@@ -19317,6 +19317,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Le prix consolide au-dessus d'un support majeur de long terme dans une zone de peur extr\u00eame. Le ratio risque/r\u00e9compense pour un short est m\u00e9diocre \u00e0 ce niveau."
+          },
+          "outcome": {
+            "retPct": -14.135,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -19330,6 +19334,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position vendeuse d\u00e9j\u00e0 ouverte sur l'actif, en attente du d\u00e9nouement avant les \u00e9ch\u00e9ances macro\u00e9conomiques majeures de la fin de semaine."
+          },
+          "outcome": {
+            "retPct": -6.41,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -19343,6 +19351,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position vendeuse d\u00e9j\u00e0 ouverte, en baisse vers l'objectif de 0,88$. Gestion rigoureuse avant les annonces macro \u00e0 venir."
+          },
+          "outcome": {
+            "retPct": -10.174,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -19356,6 +19368,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position acheteuse existante bien orient\u00e9e au-dessus de l'EMA20, conserv\u00e9e pour viser l'objectif \u00e0 600$."
+          },
+          "outcome": {
+            "retPct": -11.053,
+            "hit": false
           }
         },
         "SOLUSDT": {
@@ -19369,6 +19385,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "La saisonnalit\u00e9 baissi\u00e8re de d\u00e9cembre et les vents contraires macro\u00e9conomiques incitent \u00e0 la prudence, mais la consolidation actuelle ne fournit pas de signal clair."
+          },
+          "outcome": {
+            "retPct": -8.608,
+            "hit": null
           }
         }
       },
@@ -19871,7 +19891,8 @@
             "stop": 50600.0,
             "target": 58500.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "ETHUSDT": {
@@ -19888,7 +19909,8 @@
             "stop": 1460.0,
             "target": 1710.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "XRPUSDT": {
@@ -19905,7 +19927,8 @@
             "stop": 0.845,
             "target": 0.945,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "cancelled-gap"
           }
         },
         "BNBUSDT": {
@@ -19922,7 +19945,8 @@
             "stop": 495.0,
             "target": 560.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "SOLUSDT": {
@@ -19939,7 +19963,8 @@
             "stop": 61.5,
             "target": 73.5,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         }
       },
@@ -19968,25 +19993,128 @@
         "candidatesTokenCount": 1226,
         "totalTokenCount": 12323
       }
+    },
+    {
+      "barClose": 1796328000000,
+      "requestedAt": 1796328108898,
+      "analyzedAt": 1796328141286,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Chute brutale du march\u00e9 (-14% pour BTC, sous 2T$ de cap., 2,2Md$ de liquidations) apr\u00e8s l'alerte de la NSA et de g\u00e9ants de la tech (OpenAI, Google) pressant une migration vers la cryptographie post-quantique face aux avanc\u00e9es de l'IA. Les risques r\u00e9els restent \u00e0 moyen terme.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Bitcoin a plong\u00e9 de 14% pour tester la zone des 50 800$, son plus bas depuis fin 2024. Le sell-off a \u00e9t\u00e9 catalys\u00e9 par les craintes de rupture de la cryptographie ECDSA par l'IA et l'informatique quantique suite aux avertissements de la NSA et de Big Tech. Plus de 2 milliards de dollars de positions longues \u00e0 levier ont \u00e9t\u00e9 liquid\u00e9es, exacerbant la spirale baissi\u00e8re malgr\u00e9 les propos rassurants de ",
+          "risks": "Nouvelles cascades de liquidations si le support des 50k$ c\u00e8de; incertitude persistante sur la s\u00e9curit\u00e9.",
+          "price0": 51332.2,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est d\u00e9j\u00e0 ouverte dans notre portefeuille fictif pour cet actif (entr\u00e9e \u00e0 51332.1, stop \u00e0 50600, cible \u00e0 58500). Nous la conservons."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 42,
+          "reason": "ETH subit de plein fouet la correction globale, chutant \u00e0 1569$, sous ses moyennes mobiles cl\u00e9s (EMA20/50). L'\u00e9cosyst\u00e8me Ethereum, bien qu'ayant une feuille de route pour une mise \u00e0 jour post-quantique d'ici 2028-2029, souffre du sentiment de panique g\u00e9n\u00e9ralis\u00e9. Le volume \u00e9lev\u00e9 lors de la bougie de baisse t\u00e9moigne de sorties de capitaux importantes vers les stablecoins (USDT/USDC).",
+          "risks": "Pression baissi\u00e8re continue si BTC casse les 50k$; manque de catalyseurs propres \u00e0 court terme.",
+          "price0": 1569.67,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est d\u00e9j\u00e0 ouverte dans notre portefeuille fictif pour cet actif (entr\u00e9e \u00e0 1569.67, stop \u00e0 1460, cible \u00e0 1710). Nous la conservons."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 45,
+          "reason": "XRP a cass\u00e9 son support des 0,90$ pour descendre \u00e0 0,84$, touchant son plus bas annuel. Au climat de panique quantique s'ajoute un probl\u00e8me propre : Ripple a retir\u00e9 ses votes de validation pour l'impl\u00e9mentation du protocole de pr\u00eat sur XRPL apr\u00e8s la d\u00e9couverte de failles de code lors de l'audit final de s\u00e9curit\u00e9, repoussant le lancement sine die.",
+          "risks": "Retard prolong\u00e9 de la mise \u00e0 jour de pr\u00eat sur XRPL; rupture du support des 0,80$ en cas de nouvelle vague de panique.",
+          "price0": 0.8449,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 60,
+            "reason": "Le RSI de XRP est tr\u00e8s survendu \u00e0 25.5 et le cours est proche du support majeur des 0,80$. Ouvrir un short ici est extr\u00eamement risqu\u00e9, tout comme un long face \u00e0 la dynamique fortement baissi\u00e8re et au report du protocole de pr\u00eat sur le XRPL."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "BNB chute lourdement sous l'EMA20 et l'EMA50, s'\u00e9tablissant \u00e0 504$ apr\u00e8s avoir fr\u00f4l\u00e9 le support psychologique de 500$ (bas de 10 jours \u00e0 500,23$). Les propos rassurants de Richard Teng (Binance) \u00e0 Abou Dabi, minimisant la menace quantique imm\u00e9diate pour le secteur au profit de la finance traditionnelle, n'ont pas suffi \u00e0 endiguer la panique et les liquidations de levier.",
+          "risks": "Perte du support cl\u00e9 des 500$, ouvrant la voie \u00e0 une correction accrue vers 450$.",
+          "price0": 504.14,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est d\u00e9j\u00e0 ouverte dans notre portefeuille fictif pour cet actif (entr\u00e9e \u00e0 504.15, stop \u00e0 495, cible \u00e0 560). Nous la conservons."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "DOWN",
+          "probUp": 43,
+          "reason": "Solana a chut\u00e9 vers 66$, touchant un bas de 10 jours \u00e0 62,29$. Bien que la volatilit\u00e9 de 30 jours reste tr\u00e8s \u00e9lev\u00e9e, la baisse s'explique par un d\u00e9bouclage massif des leviers sur le march\u00e9 crypto. Le r\u00e9seau fait face, comme les autres, au d\u00e9fi de la migration post-quantique, et p\u00e2tit de son image d'actif hautement sp\u00e9culatif dans les p\u00e9riodes de capitulation.",
+          "risks": "Volatilit\u00e9 exacerb\u00e9e; cassure du support des 60$ si BTC poursuit son repli.",
+          "price0": 66.46,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est d\u00e9j\u00e0 ouverte dans notre portefeuille fictif pour cet actif (entr\u00e9e \u00e0 66.46, stop \u00e0 61.5, cible \u00e0 73.5). Nous la conservons."
+          }
+        }
+      },
+      "queries": [
+        "crypto market news March 2025",
+        "FOMC meeting March 2025",
+        "\"cryptography\" \"December 2026\" \"quantum\" OR \"encryption\"",
+        "\"Bitcoin\" \"December 3, 2026\" \"cryptography\"",
+        "\"Richard Teng\" \"Abu Dhabi\" \"cryptography\" OR \"encryption\"",
+        "US technology companies stronger cryptography December 3 2026",
+        "\"XRP\" December 2026 news",
+        "XRP price December 3 2026",
+        "SEC Ripple December 2026",
+        "XRP quantum resistant"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4167,
+        "candidatesTokenCount": 1412,
+        "totalTokenCount": 12451
+      }
     }
   ],
   "attempts": {
-    "1796299200000": 1,
-    "1796313600000": 1
+    "1796313600000": 1,
+    "1796328000000": 1
   },
-  "generatedAt": 1796327171624,
+  "generatedAt": 1796328108898,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 166,
-    "totalTokens": 1904752,
+    "analyses": 167,
+    "totalTokens": 1917203,
     "direction": {
-      "scored": 800,
-      "called": 388,
-      "neutral": 412,
+      "scored": 805,
+      "called": 389,
+      "neutral": 416,
       "hits": 217,
-      "hitRate": 0.5593,
-      "brier": 0.2452,
+      "hitRate": 0.5578,
+      "brier": 0.2451,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -20041,21 +20169,90 @@
       "winRate": 0.5833,
       "avgR": 0.3758,
       "totalR": 18.0398,
-      "open": 0,
-      "equityMarked": 593.519464,
-      "returnPct": 18.7039
+      "open": 4,
+      "equityMarked": 594.41924,
+      "returnPct": 18.8838
     }
   },
   "lastRun": {
-    "at": 1796327171624,
-    "status": "up-to-date",
+    "at": 1796328108898,
+    "status": "ok",
     "error": null,
-    "barClose": 1796313600000
+    "barClose": 1796328000000
   },
   "portfolio": {
     "startCapital": 500.0,
     "equity": 593.519464,
-    "positions": [],
+    "positions": [
+      {
+        "id": "BTCUSDT-1796313600000",
+        "symbol": "BTCUSDT",
+        "side": "LONG",
+        "entryTime": 1796328000000,
+        "entryPrice": 51332.1,
+        "stop": 50600.0,
+        "target": 58500.0,
+        "risk": 732.0999999999985,
+        "stake": 5.935195,
+        "conviction": 75,
+        "reason": "Positionnement long sur exc\u00e8s baissier majeur apr\u00e8s le marteau d'absorption sur la zone critique des 50k$. Le stop est plac\u00e9 sous le plus bas de la m\u00e8che de capitulation.",
+        "exitBy": 1796500800000,
+        "lastBar": 1796327999999,
+        "markR": 0.0582,
+        "markPrice": 51374.7
+      },
+      {
+        "id": "ETHUSDT-1796313600000",
+        "symbol": "ETHUSDT",
+        "side": "LONG",
+        "entryTime": 1796328000000,
+        "entryPrice": 1569.67,
+        "stop": 1460.0,
+        "target": 1710.0,
+        "risk": 109.67000000000007,
+        "stake": 5.935195,
+        "conviction": 70,
+        "reason": "Achat sur support apr\u00e8s le nettoyage complet des leviers tardifs. Le rebond massif montre la pr\u00e9sence d'acheteurs institutionnels sur ces niveaux de d\u00e9cote.",
+        "exitBy": 1796500800000,
+        "lastBar": 1796327999999,
+        "markR": 0.0308,
+        "markPrice": 1573.05
+      },
+      {
+        "id": "BNBUSDT-1796313600000",
+        "symbol": "BNBUSDT",
+        "side": "LONG",
+        "entryTime": 1796328000000,
+        "entryPrice": 504.15,
+        "stop": 495.0,
+        "target": 560.0,
+        "risk": 9.149999999999977,
+        "stake": 5.935195,
+        "conviction": 70,
+        "reason": "Rebond initi\u00e9 sur le support critique des 500$. Les d\u00e9clarations rassurantes de Binance renforcent la probabilit\u00e9 d'un retour vers les moyennes mobiles 4H.",
+        "exitBy": 1796500800000,
+        "lastBar": 1796327999999,
+        "markR": 0.0404,
+        "markPrice": 504.52
+      },
+      {
+        "id": "SOLUSDT-1796313600000",
+        "symbol": "SOLUSDT",
+        "side": "LONG",
+        "entryTime": 1796328000000,
+        "entryPrice": 66.46,
+        "stop": 61.5,
+        "target": 73.5,
+        "risk": 4.959999999999994,
+        "stake": 5.935195,
+        "conviction": 75,
+        "reason": "La r\u00e9activit\u00e9 technique et fondamentale de Solana en fait l'un des actifs les plus attractifs pour jouer ce rebond de capitulation.",
+        "exitBy": 1796500800000,
+        "lastBar": 1796327999999,
+        "markR": 0.0222,
+        "markPrice": 66.57
+      }
+    ],
     "trades": [
       {
         "id": "SOLUSDT-1793851200000",
