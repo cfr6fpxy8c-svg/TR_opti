@@ -22104,7 +22104,11 @@
             "decision": "NO_GO",
             "probTarget": 45,
             "reason": "Le livre 4H ne d\u00e9tient pas de position courte (la cl\u00f4ture 4H \u00e0 1 662,99 USD est sup\u00e9rieure au support du canal \u00e0 1 617,09 USD), invalidant ce renforcement 1H.",
-            "ours": "rejected"
+            "ours": "rejected",
+            "result": {
+              "rNet": -1.0643,
+              "exitReason": "STOP"
+            }
           }
         },
         "XRPUSDT": {
@@ -22652,7 +22656,11 @@
             "decision": "GO",
             "probTarget": 65,
             "reason": "La rupture de 55832 s'effectue avec un volume relatif de 8.08. Les flux sortants massifs d'ETF et les incertitudes macro soutiennent fortement la poursuite baissi\u00e8re.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": -1.0441,
+              "exitReason": "STOP"
+            }
           }
         },
         "ETHUSDT": {
@@ -23062,7 +23070,6 @@
     }
   ],
   "attempts": {
-    "1796299200000": 1,
     "1796313600000": 1
   },
   "portfolio": {
@@ -23082,9 +23089,9 @@
         "conviction": 65,
         "reason": "La capitulation des entreprises et des investisseurs institutionnels sur ETH, combin\u00e9e \u00e0 la rupture de la zone de support \u00e0 1600$, favorise un retour vers les 1450$.",
         "exitBy": 1796461200000,
-        "lastBar": 1796310000000,
-        "markR": -0.7496,
-        "markPrice": 1616.87
+        "lastBar": 1796313600000,
+        "markR": -0.7094,
+        "markPrice": 1614.3
       },
       {
         "id": "SOLUSDT-1796284800000",
@@ -23099,9 +23106,9 @@
         "conviction": 68,
         "reason": "Sous-performance claire de SOL, saisonnalit\u00e9 n\u00e9gative en d\u00e9cembre et cassure de support propre \u00e0 69.68$. Objectif fix\u00e9 \u00e0 62$, le plus bas annuel.",
         "exitBy": 1796461200000,
-        "lastBar": 1796310000000,
-        "markR": -0.6704,
-        "markPrice": 68.69
+        "lastBar": 1796313600000,
+        "markR": -0.5963,
+        "markPrice": 68.49
       }
     ],
     "trades": [
@@ -23918,7 +23925,7 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796316384662,
+  "generatedAt": 1796317324121,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
@@ -23936,10 +23943,10 @@
     "breakouts": {
       "taken_GO": {
         "count": 18,
-        "closed": 10,
+        "closed": 11,
         "wins": 4,
-        "avgR": 2.2318,
-        "totalR": 22.3176
+        "avgR": 1.934,
+        "totalR": 21.2735
       },
       "taken_NO_GO": {
         "count": 4,
@@ -23957,26 +23964,26 @@
       },
       "rejected_NO_GO": {
         "count": 25,
-        "closed": 21,
+        "closed": 22,
         "wins": 5,
-        "avgR": 0.8884,
-        "totalR": 18.657
+        "avgR": 0.7997,
+        "totalR": 17.5927
       }
     },
     "byDecision": {
       "GO": {
         "count": 42,
-        "closed": 33,
+        "closed": 34,
         "wins": 15,
-        "avgR": 3.0068,
-        "totalR": 99.2259
+        "avgR": 2.8877,
+        "totalR": 98.1818
       },
       "NO_GO": {
         "count": 29,
-        "closed": 25,
+        "closed": 26,
         "wins": 8,
-        "avgR": 1.1737,
-        "totalR": 29.3415
+        "avgR": 1.0876,
+        "totalR": 28.2772
       }
     },
     "portfolio": {
@@ -23986,14 +23993,14 @@
       "avgR": 0.1605,
       "totalR": 7.2237,
       "open": 2,
-      "equityMarked": 526.340338,
-      "returnPct": 5.2681
+      "equityMarked": 526.92672,
+      "returnPct": 5.3853
     }
   },
   "lastRun": {
-    "at": 1796316384662,
-    "status": "up-to-date",
+    "at": 1796317324121,
+    "status": "waiting",
     "error": null,
-    "barClose": 1796313600000
+    "barClose": 1796317200000
   }
 }
