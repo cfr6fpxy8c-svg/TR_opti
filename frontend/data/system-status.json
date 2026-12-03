@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1796274900000,
-    "executedAt": 1796274945462,
+    "scheduledAt": 1796275800000,
+    "executedAt": 1796275872081,
     "trigger": "schedule",
-    "jitterSeconds": 45.5,
-    "durationMs": 11164,
+    "jitterSeconds": 72.1,
+    "durationMs": 10257,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -16,15 +16,15 @@
     "symbolsValid": 1,
     "dataFailures": 0,
     "failedSymbols": [],
-    "candidates": 2,
-    "signalsGenerated": 1,
+    "candidates": 0,
+    "signalsGenerated": 0,
     "rejects": {
-      "score_below_threshold": 1
+      "duplicate_active": 2
     },
     "rejectFunnel": [
       {
-        "stage": "score_below_threshold",
-        "rejected": 1
+        "stage": "duplicate_active",
+        "rejected": 2
       }
     ],
     "apiStats": {
@@ -39,13 +39,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1796274899999,
-      "ageSeconds": 45.5
+      "newestCandleCloseMs": 1796275799999,
+      "ageSeconds": 72.1
     },
     "activeSignals": 1
   },
-  "lastSuccessfulScan": 1796274945462,
-  "nextExpectedScanAt": 1796275800000,
+  "lastSuccessfulScan": 1796275872081,
+  "nextExpectedScanAt": 1796276700000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1796230886271,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1796230800000 actual=1796230886264 (jitter 86.3s)"
-    },
-    {
-      "ts": 1796230897388,
-      "level": "info",
-      "msg": "derivatives: funding rates for 961 symbols"
-    },
-    {
-      "ts": 1796230897614,
-      "level": "info",
-      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
-    },
-    {
-      "ts": 1796230897614,
-      "level": "info",
-      "msg": "no qualifying setups this scan -- zero signals generated"
-    },
     {
       "ts": 1796231747846,
       "level": "info",
@@ -1052,6 +1032,26 @@
       "ts": 1796274956601,
       "level": "info",
       "msg": "SIGNAL BTCUSDT SHORT B score=79.5 trigger=58455.7096512145 TP=57232.2887240819 SL=59067.4201147807 RR=2.0"
+    },
+    {
+      "ts": 1796275872087,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1796275800000 actual=1796275872081 (jitter 72.1s)"
+    },
+    {
+      "ts": 1796275882177,
+      "level": "info",
+      "msg": "derivatives: funding rates for 964 symbols"
+    },
+    {
+      "ts": 1796275882310,
+      "level": "info",
+      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
+    },
+    {
+      "ts": 1796275882310,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
     }
   ]
 }
