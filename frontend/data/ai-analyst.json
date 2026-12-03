@@ -19192,6 +19192,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Pas d'avantage clair avant la publication de l'ADP aujourd'hui. L'extr\u00eame peur invite \u00e0 la prudence face \u00e0 d'\u00e9ventuels short squeezes."
+          },
+          "outcome": {
+            "retPct": -12.526,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -19205,6 +19209,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Une position vendeuse est d\u00e9j\u00e0 en cours sur ETH, aucun nouveau trade n'est ouvert."
+          },
+          "outcome": {
+            "retPct": -9.511,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -19218,6 +19226,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Une position vendeuse est d\u00e9j\u00e0 ouverte sur cet actif."
+          },
+          "outcome": {
+            "retPct": -7.623,
+            "hit": true
           }
         },
         "BNBUSDT": {
@@ -19231,6 +19243,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Une position acheteuse est d\u00e9j\u00e0 en cours sur BNB."
+          },
+          "outcome": {
+            "retPct": -9.559,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -19244,6 +19260,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Une position courte est d\u00e9j\u00e0 ouverte sur SOL."
+          },
+          "outcome": {
+            "retPct": -11.54,
+            "hit": null
           }
         }
       },
@@ -19767,7 +19787,8 @@
             "stop": 556.0,
             "target": 505.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "SOLUSDT": {
@@ -19818,25 +19839,126 @@
         "candidatesTokenCount": 1699,
         "totalTokenCount": 13781
       }
+    },
+    {
+      "barClose": 1796299200000,
+      "requestedAt": 1796299309635,
+      "analyzedAt": 1796299338575,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Rendements US 10 ans au plus haut \u00e0 5,08% et DXY proche de 105 face \u00e0 une \u00e9conomie r\u00e9siliente et une Fed attendue hawkish (hausse de 25 pb le 9/12). L'attention se tourne vers le rapport NFP de demain (consensus ~90k). Prudence sur les march\u00e9s d'actions apr\u00e8s le repli de la tech (testimony de Nvidia",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Chute brutale provoqu\u00e9e par l'alerte de la NSA sur des vuln\u00e9rabilit\u00e9s cryptographiques d\u00e9couvertes par l'IA, appuy\u00e9e par 8 g\u00e9ants de la Tech. Bien que les experts qualifient l'impact imm\u00e9diat de faible (l'ECDSA de Bitcoin reste intact), la panique a d\u00e9clench\u00e9 1,6 Md$ de liquidations de longs. Les baleines ont r\u00e9duit leur exposition alors que le BTC teste sa zone de realized price autour de 53k$.",
+          "risks": "Rapport NFP demain pouvant accentuer la pression macro. Poursuite des liquidations forc\u00e9es sous 52k$. Cl\u00f4ture de l'enqu\u00eate du S\u00e9nat sur Nvidia.",
+          "price0": 52491.1,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "RSI \u00e0 20 et volume historique de capitulation pr\u00e8s du support cl\u00e9 du realized price \u00e0 53k$. Vendre ici est trop tardif (risque de squeeze) et acheter est trop risqu\u00e9 avant le NFP de demain."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "L'Ethereum subit la chute du march\u00e9 crypto initi\u00e9e par les craintes de rupture de cryptographie par l'IA. Bien que les flux d'ETF spot se soient stabilis\u00e9s r\u00e9cemment, la faiblesse de la demande spot et la liquidation massive de positions de levier amplifient la baisse. L'ETH teste la zone de support psychologique majeure autour des 1500$, sur fond de hausse des rendements obligataires US.",
+          "risks": "Rupture des 1500$ ouvrant la voie \u00e0 une correction plus profonde vers les 1400$. Volatilit\u00e9 accrue li\u00e9e au NFP et \u00e0 la Fed.",
+          "price0": 1521.2,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Le prix est extr\u00eamement survendu (RSI \u00e0 26) et s'approche d'un support critique \u00e0 1500$. Pas d'avantage statistique clair pour initier un short ou un long maintenant."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Le XRP recule nettement sous l'effet de la panique globale li\u00e9e \u00e0 la s\u00e9curit\u00e9 quantique, s'affranchissant de sa dynamique pr\u00e9c\u00e9dente. L'absence de catalyseur propre et la hausse g\u00e9n\u00e9ralis\u00e9e du dollar (DXY \u00e0 105) p\u00e8sent sur l'actif. Techniquement, le RSI passe en territoire de survente extr\u00eame (23) alors que le cours s'approche du support cl\u00e9 \u00e0 0,85$.",
+          "risks": "Poursuite de la baisse si le support des 0,86$ c\u00e8de sous la pression des liquidations de longs. R\u00e9solution hawkish de la Fed.",
+          "price0": 0.8701,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Survente extr\u00eame sur le graphique 4H (RSI \u00e0 23). Le ratio risque/rendement pour un short est m\u00e9diocre pr\u00e8s du support majeur \u00e0 0,85-0,86$, tandis qu'un long est pr\u00e9matur\u00e9."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Le BNB chute de plus de 9% en 24h, p\u00e9nalis\u00e9 par le vent de panique global sur la cryptographie et les liquidations en cascade. Le support des 510$ est activement test\u00e9. Le maintien d'un taux de financement l\u00e9g\u00e8rement positif indique que le nettoyage des positions \u00e0 effet de levier pourrait n\u00e9cessiter un peu plus de temps pour se stabiliser compl\u00e8tement.",
+          "risks": "P\u00e9n\u00e9tration durable sous les 510$ menant vers le niveau psychologique des 500$. NFP de demain pouvant impacter l'app\u00e9tit pour le risque.",
+          "price0": 511.5,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 70,
+            "reason": "Une position short est d\u00e9j\u00e0 ouverte \u00e0 511,51$, actuellement proche de l'\u00e9quilibre. Pas de nouvelle position ouverte sur cet actif conform\u00e9ment aux r\u00e8gles."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Solana subit un repli marqu\u00e9 de 11,5% en 24h, l'incertitude sur la s\u00e9curit\u00e9 des blockchains de couche 1 \u00e0 haut d\u00e9bit alimentant les retraits. Le support critique \u00e0 64$ (bas des 10 jours) est sous pression imm\u00e9diate. Le positionnement \u00e0 fort effet de levier sur SOL a subi de lourdes liquidations lors de cette bougie de capitulation.",
+          "risks": "Cassure du support \u00e0 64$ ouvrant la voie vers les 60$. Volatilit\u00e9 des march\u00e9s d'actions US et t\u00e9moignage du CEO de Nvidia.",
+          "price0": 64.16,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "RSI en survente (24) apr\u00e8s une baisse verticale. Le prix repose directement sur le support critique des 64,04$. Le risque d'un rebond technique violent interdit le short tardif."
+          }
+        }
+      },
+      "queries": [
+        "\"bitcoin\" crash december 2026 OR \"november 2026\" OR \"december 3 2026\"",
+        "crypto news December 3 2026",
+        "bitcoin price December 3 2026",
+        "why is crypto down december 2026",
+        "\"NFP\" \"december 2026\" OR \"december 4 2026\" jobs report forecast",
+        "\"Fed\" OR \"FOMC\" \"december 2026\" interest rate forecast 25 or 50 basis points",
+        "US dollar index DXY yields december 3 2026",
+        "US equities S&P 500 december 3 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 3966,
+        "candidatesTokenCount": 1403,
+        "totalTokenCount": 10729
+      }
     }
   ],
   "attempts": {
-    "1796270400000": 1,
-    "1796284800000": 3
+    "1796284800000": 3,
+    "1796299200000": 1
   },
-  "generatedAt": 1796298367631,
+  "generatedAt": 1796299309635,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 164,
-    "totalTokens": 1881700,
+    "analyses": 165,
+    "totalTokens": 1892429,
     "direction": {
-      "scored": 790,
-      "called": 387,
-      "neutral": 403,
-      "hits": 216,
-      "hitRate": 0.5581,
-      "brier": 0.2454,
+      "scored": 795,
+      "called": 388,
+      "neutral": 407,
+      "hits": 217,
+      "hitRate": 0.5593,
+      "brier": 0.2453,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -19886,93 +20008,42 @@
       }
     },
     "portfolio": {
-      "trades": 43,
-      "wins": 23,
-      "winRate": 0.5349,
-      "avgR": 0.1738,
-      "totalR": 7.472,
-      "open": 4,
-      "equityMarked": 602.025387,
-      "returnPct": 20.4051
+      "trades": 47,
+      "wins": 27,
+      "winRate": 0.5745,
+      "avgR": 0.3811,
+      "totalR": 17.9107,
+      "open": 1,
+      "equityMarked": 592.960619,
+      "returnPct": 18.5921
     }
   },
   "lastRun": {
-    "at": 1796298367631,
-    "status": "up-to-date",
+    "at": 1796299309635,
+    "status": "ok",
     "error": null,
-    "barClose": 1796284800000
+    "barClose": 1796299200000
   },
   "portfolio": {
     "startCapital": 500.0,
-    "equity": 536.147507,
+    "equity": 592.754341,
     "positions": [
       {
-        "id": "XRPUSDT-1796126400000",
-        "symbol": "XRPUSDT",
+        "id": "BNBUSDT-1796284800000",
+        "symbol": "BNBUSDT",
         "side": "SHORT",
-        "entryTime": 1796140800000,
-        "entryPrice": 0.9562,
-        "stop": 0.99,
-        "target": 0.88,
-        "risk": 0.03379999999999994,
-        "stake": 5.429288,
-        "conviction": 60,
-        "reason": "Le solde de XRP sur les exchanges atteint un plus haut de 5,05 milliards d'unit\u00e9s, signalant des ventes imminentes. Combin\u00e9 \u00e0 la lib\u00e9ration de 1 milliard de XRP d'escrow aujourd'hui, le risque de baisse sous 1,00$ est fort.",
-        "exitBy": 1796313600000,
-        "lastBar": 1796270400000,
-        "markR": 2.4172,
-        "markPrice": 0.8745
-      },
-      {
-        "id": "ETHUSDT-1796169600000",
-        "symbol": "ETHUSDT",
-        "side": "SHORT",
-        "entryTime": 1796184000000,
-        "entryPrice": 1664.37,
-        "stop": 1725.0,
-        "target": 1540.0,
-        "risk": 60.63000000000011,
-        "stake": 5.429288,
-        "conviction": 60,
-        "reason": "La tendance de fond est fortement baissi\u00e8re avec des sorties massives d'ETF. Positionnement short pour viser le support \u00e0 1540$, avec un stop au-dessus du canal haut 4H (1725$).",
-        "exitBy": 1796356800000,
-        "lastBar": 1796270400000,
-        "markR": 2.2139,
-        "markPrice": 1530.14
-      },
-      {
-        "id": "BTCUSDT-1796256000000",
-        "symbol": "BTCUSDT",
-        "side": "SHORT",
-        "entryTime": 1796270400000,
-        "entryPrice": 59356.0,
-        "stop": 60900.0,
-        "target": 54500.0,
-        "risk": 1544.0,
-        "stake": 5.418381,
-        "conviction": 65,
-        "reason": "Position courte initi\u00e9e pour accompagner la baisse avant le rapport NFP du 4 d\u00e9cembre. Les flux massifs d'ETF sortants et d'exchanges entrants soutiennent un test des supports \u00e0 54k-55k$.",
-        "exitBy": 1796443200000,
-        "lastBar": 1796270400000,
-        "markR": 4.1505,
-        "markPrice": 52947.7
-      },
-      {
-        "id": "SOLUSDT-1796256000000",
-        "symbol": "SOLUSDT",
-        "side": "SHORT",
-        "entryTime": 1796270400000,
-        "entryPrice": 71.24,
-        "stop": 73.2,
-        "target": 65.0,
-        "risk": 1.960000000000008,
-        "stake": 5.418381,
-        "conviction": 65,
-        "reason": "Faiblesse saisonni\u00e8re de d\u00e9cembre et pressions vendeuses institutionnelles persistantes. La rupture du support psychologique de 70$ nous offre un excellent point d'entr\u00e9e pour viser 65$.",
-        "exitBy": 1796443200000,
-        "lastBar": 1796270400000,
-        "markR": 3.3673,
-        "markPrice": 64.64
+        "entryTime": 1796299200000,
+        "entryPrice": 511.51,
+        "stop": 556.0,
+        "target": 505.0,
+        "risk": 44.49000000000001,
+        "stake": 5.927543,
+        "conviction": 75,
+        "reason": "Rupture majeure de support technique apr\u00e8s une p\u00e9riode d'incertitude li\u00e9e au piratage de Binance. L'Extreme Fear ambiant de 13 et les volumes de vente \u00e9lev\u00e9s confirment un potentiel baissier important vers les 505 USD.",
+        "exitBy": 1796472000000,
+        "lastBar": 1796299199999,
+        "markR": 0.0348,
+        "markPrice": 509.96
       }
     ],
     "trades": [
@@ -20749,6 +20820,78 @@
         "rNet": -1.0481,
         "pnl": -5.690573,
         "equityAfter": 536.147507
+      },
+      {
+        "id": "XRPUSDT-1796126400000",
+        "symbol": "XRPUSDT",
+        "side": "SHORT",
+        "entryTime": 1796140800000,
+        "entryPrice": 0.9562,
+        "stop": 0.99,
+        "target": 0.88,
+        "stake": 5.429288,
+        "conviction": 60,
+        "reason": "Le solde de XRP sur les exchanges atteint un plus haut de 5,05 milliards d'unit\u00e9s, signalant des ventes imminentes. Combin\u00e9 \u00e0 la lib\u00e9ration de 1 milliard de XRP d'escrow aujourd'hui, le risque de baisse sous 1,00$ est fort.",
+        "exitTime": 1796299200000,
+        "exitPrice": 0.88,
+        "exitReason": "TARGET",
+        "rNet": 2.212,
+        "pnl": 12.009601,
+        "equityAfter": 548.157108
+      },
+      {
+        "id": "ETHUSDT-1796169600000",
+        "symbol": "ETHUSDT",
+        "side": "SHORT",
+        "entryTime": 1796184000000,
+        "entryPrice": 1664.37,
+        "stop": 1725.0,
+        "target": 1540.0,
+        "stake": 5.429288,
+        "conviction": 60,
+        "reason": "La tendance de fond est fortement baissi\u00e8re avec des sorties massives d'ETF. Positionnement short pour viser le support \u00e0 1540$, avec un stop au-dessus du canal haut 4H (1725$).",
+        "exitTime": 1796299200000,
+        "exitPrice": 1540.0,
+        "exitReason": "TARGET",
+        "rNet": 2.0101,
+        "pnl": 10.913509,
+        "equityAfter": 559.070617
+      },
+      {
+        "id": "BTCUSDT-1796256000000",
+        "symbol": "BTCUSDT",
+        "side": "SHORT",
+        "entryTime": 1796270400000,
+        "entryPrice": 59356.0,
+        "stop": 60900.0,
+        "target": 54500.0,
+        "stake": 5.418381,
+        "conviction": 65,
+        "reason": "Position courte initi\u00e9e pour accompagner la baisse avant le rapport NFP du 4 d\u00e9cembre. Les flux massifs d'ETF sortants et d'exchanges entrants soutiennent un test des supports \u00e0 54k-55k$.",
+        "exitTime": 1796299200000,
+        "exitPrice": 54500.0,
+        "exitReason": "TARGET",
+        "rNet": 3.0874,
+        "pnl": 16.728781,
+        "equityAfter": 575.799398
+      },
+      {
+        "id": "SOLUSDT-1796256000000",
+        "symbol": "SOLUSDT",
+        "side": "SHORT",
+        "entryTime": 1796270400000,
+        "entryPrice": 71.24,
+        "stop": 73.2,
+        "target": 65.0,
+        "stake": 5.418381,
+        "conviction": 65,
+        "reason": "Faiblesse saisonni\u00e8re de d\u00e9cembre et pressions vendeuses institutionnelles persistantes. La rupture du support psychologique de 70$ nous offre un excellent point d'entr\u00e9e pour viser 65$.",
+        "exitTime": 1796299200000,
+        "exitPrice": 65.0,
+        "exitReason": "TARGET",
+        "rNet": 3.1292,
+        "pnl": 16.954943,
+        "equityAfter": 592.754341
       }
     ],
     "entryAfterAnalysisSince": 1794345059480

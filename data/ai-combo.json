@@ -21471,7 +21471,11 @@
             "reason": "Une position LONG est d\u00e9j\u00e0 ouverte (entr\u00e9e 60 687 $, stop 59 360 $). Aucun nouveau trade n'est initi\u00e9 selon les r\u00e8gles de notre portefeuille de trading."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -12.526,
+            "hit": null
+          }
         },
         "ETHUSDT": {
           "direction": "NEUTRAL",
@@ -21485,7 +21489,11 @@
             "reason": "Absence de signal technique de cassure et risque \u00e9lev\u00e9 de bull-trap li\u00e9 au positionnement long extr\u00eamement surcharg\u00e9."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -9.511,
+            "hit": null
+          }
         },
         "XRPUSDT": {
           "direction": "NEUTRAL",
@@ -21499,7 +21507,11 @@
             "reason": "Prises de b\u00e9n\u00e9fices massives pr\u00e8s de 0,95 $ et incertitudes sur les amendements du XRP Ledger."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -7.623,
+            "hit": null
+          }
         },
         "BNBUSDT": {
           "direction": "UP",
@@ -21513,7 +21525,11 @@
             "reason": "Une position LONG est d\u00e9j\u00e0 ouverte (entr\u00e9e 567,11 $, stop 545,0 $). Aucun nouveau trade n'est autoris\u00e9 sur cet actif."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -9.559,
+            "hit": false
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -21527,7 +21543,11 @@
             "reason": "La saisonnalit\u00e9 historiquement baissi\u00e8re de SOL en d\u00e9cembre et les d\u00e9blocages massifs pr\u00e9vus d\u00e9conseillent toute entr\u00e9e."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -11.54,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -22882,12 +22902,147 @@
         "candidatesTokenCount": 1748,
         "totalTokenCount": 13304
       }
+    },
+    {
+      "barClose": 1796299200000,
+      "requestedAt": 1796299352339,
+      "analyzedAt": 1796299377227,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La macro est fortement baissi\u00e8re : l'inflation PCE persistante et les taux \u00e9lev\u00e9s alimentent les craintes d'une hausse des taux de la Fed le 8-9 d\u00e9cembre. Le dollar se renforce avant les Nonfarm Payrolls du 4 d\u00e9cembre, pesant lourdement sur les actifs risqu\u00e9s.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "Chute de 12% sous les 53k$ (plus bas depuis f\u00e9v 2024) provoqu\u00e9e par des craintes quantiques (avertissement de la NSA et g\u00e9ants tech sur la transition crypto) et le r\u00e9veil de portefeuilles de l'\u00e8re Satoshi. Liquidation massive de longs (1,16 Md$ sur BTC). Demande spot ETF tr\u00e8s faible (sorties de 6 Mds$ en novembre).",
+          "risks": "Risque de rebond technique \u00e0 court terme d\u00fb \u00e0 un RSI extr\u00eamement survendu (20.2) et une possible stabilisation psychologique autour de la zone des 50k$.",
+          "price0": 52491.1,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short existante toujours active."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 38,
+          "reason": "Chute de pr\u00e8s de 10% sous les 1530$, niveau in\u00e9dit depuis six mois. Le sentiment est plomb\u00e9 par la capitulation g\u00e9n\u00e9rale du march\u00e9 crypto (340 M$ de liquidations de longs sur ETH) et la faiblesse de la demande spot. La faiblesse technique est marqu\u00e9e par le rejet sous les EMA 20/50.",
+          "risks": "Rebond technique court terme possible sur le support psychologique majeur des 1500$, soutenu par un RSI survendu (26.4).",
+          "price0": 1521.2,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short existante toujours active."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "XRP baisse de 7.6% \u00e0 0.87$, brisant les supports techniques dans le sillage de l'effondrement du BTC. Environ 19 M$ de liquidations de longs sur XRP. Les taux de financement restent neutres mais l'absence de catalyseur propre et la corr\u00e9lation n\u00e9gative avec le dollar fort p\u00e8sent.",
+          "risks": "Forte volatilit\u00e9 inh\u00e9rente et risque de sursaut technique si le BTC tente de stabiliser sa chute.",
+          "price0": 0.8701,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short existante toujours active."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "DOWN",
+          "probUp": 38,
+          "reason": "BNB plonge de 9.5% \u00e0 511.5$, fr\u00f4lant le bas du canal \u00e0 510.3$. La baisse est amplifi\u00e9e par la capitulation du march\u00e9 et le deleveraging g\u00e9n\u00e9ralis\u00e9. Les indicateurs de tendance EMA20/50 sont fortement orient\u00e9s \u00e0 la baisse et le volume est \u00e9lev\u00e9 (relVolume de 4.6), confirmant la pression.",
+          "risks": "Zone de support cl\u00e9 autour de 500-510$ qui pourrait provoquer un rebond technique en raison du RSI survendu (24.6).",
+          "price0": 511.5,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short existante toujours active."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "DOWN",
+          "probUp": 35,
+          "reason": "SOL abandonne 11.5% \u00e0 64.16$, flirtant avec son plus bas de 10 jours \u00e0 64.04$. Le deleveraging a entra\u00een\u00e9 46 M$ de liquidations forc\u00e9es de longs sur SOL. Le taux de financement n\u00e9gatif refl\u00e8te un sentiment tr\u00e8s baissier. Les moyennes mobiles sont largement au-dessus du prix actuel.",
+          "risks": "Forte r\u00e9activit\u00e9 aux moindres signes de stabilisation de Bitcoin et RSI tr\u00e8s survendu \u00e0 24.2.",
+          "price0": 64.16,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short existante toujours active."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "BTC price \"December 3 2026\"",
+        "bitcoin news december 2026",
+        "\"December 3, 2026\" macro events FOMC CPI"
+      ],
+      "sources": [
+        {
+          "title": "coingabbar.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGIFEGkA1M2sHch8Mmfj-U-NDamCP3eJuB8fGHRVAVoYqK8wx2N0Dfj1dFmy2TNlSl0HLADAiGUyXmoxj2yjV5wHGlWuRHNROFJubZB_gOZp50shEVURD-wsUeuMT9nyMKXKUXvK-AXHmw8MJdCXhbY-Lo8g04VduEWekU47A=="
+        },
+        {
+          "title": "tradingkey.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdv7R3bnQc9Fv92Rq18-x-plFLP0m1rCqzADPY48K6YTckdwUUlSxcsh2HsPJplmFiT-hngyYGq89N6nL5xqasYV-aC_QJFx6MHvlbAeU2n36-rLjMivzuI5NVGzQbVZPDu20jKv0lcwpj8gOcsarvlSzGyXtw8eIf_V7xdgIMH-rA-7GAdYGBfwUa-3Ciz2f1QGGzfa-sFjcfA0ff3z1lUzknXI14eW-oSi9VJWQMqRZY"
+        },
+        {
+          "title": "xtb.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFX5zJtMr0EiPK-3CZFgTc7aQISzAaUNm2e_Mfzb28_c6q4r6W9ekgzdIKcw1uz6tZuZpJvmZva5lElDGFfnktrHeFSJrkJXF35COuTmCnzcS09PGe-ds7AOHyT9C8zfptCs3OJizfHLPnrES6qladoaIJr"
+        },
+        {
+          "title": "binance.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE_pEWCDNnuMrQIxwYucIWEhpVhFxzOzLbbCvovc_7SjgSsVOGEUR0E_7H099lU-otCWF5X7ckfxLCUtDlQX29oasR9cNe_v6-c_nsu9FlJZG3peiGcb48cwU8BNZLT7bYeTltcSL-LfYJGLtRT60MrPg=="
+        },
+        {
+          "title": "beincrypto.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJhtfu871wMF24iZBy4yIt7_l7m4VmbGEOMJ6JJgg_EIQoGlQPSU-haOCG9_sLwlKFBoRBG-vGs7tVXYJ1rQolpcWoYvf9ux_RmzXvu1j2tfWTJjhkHG_32cHaNlzrKr0RBxj2fJIu3AeOpgO_ShV8OvvaC6vATA=="
+        },
+        {
+          "title": "cryptotimes.io",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHaQ-InzHpBikRPlvDZh406JxUl__DS-cN85Dy5Z_PSuIQwlwMsYvpqvpZd_URECTkgvRLj-gY7UlowtAh8gtds7laqSXxLdQ9rFleN9ilq7kc7D9HCNP5auNRKtqrfbq2-8Kfkeq8MXdzmafAXNOwU-FWXdzszjBd5WTAoqXkoWXK2XUmJDTv5kwFtiZ9oH_WGMVHJHw=="
+        },
+        {
+          "title": "pluang.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFX0UBl2jZBmmvk6QuEaJJ5VDP4P9kqgStfWZsxifHW_jp3tzru8gSg9ZjNSSU9_Q7-sq53GLfiQ3eB3GZ3baABcJJilW2iwcdEl9FYgWB_TH7VWPo8M9N1zAqaQBnfbR6K09OxwP6RXNFlIIw64W8l23FUJuEJBdRxLEu9T5sBdrVmZerQ1Cp3CGXU0wh0H3huAMew8U0="
+        },
+        {
+          "title": "mlq.ai",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENoRIBW76fj-9OoM1zZV-xUXY0Vr7dudv1ub8uU7Mywse3CClp_gnTs7IwhhYonOk6Z5mQLiSp6dqB7nhBF5C4amSrcxIMAsVlHw7KRqDdYE4IL7ic-QnF8VbFwjFi04yyC7-WIRxt9WmNwGCCb3kfkyHXLR5TcDdH7sql6uKPDK72r-MRxbcSxD6wIdf6AA=="
+        }
+      ],
+      "grounding": {
+        "keys": [
+          "groundingChunks",
+          "groundingSupports",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 8,
+        "supports": 12
+      },
+      "usage": {
+        "promptTokenCount": 4381,
+        "candidatesTokenCount": 1241,
+        "totalTokenCount": 10650
+      }
     }
   ],
   "attempts": {
-    "1796281200000": 1,
     "1796284800000": 2,
-    "1796292000000": 3
+    "1796292000000": 3,
+    "1796299200000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -22906,9 +23061,9 @@
         "conviction": 68,
         "reason": "Le report inattendu du protocole de pr\u00eat XRPL et l'augmentation de l'offre en circulation offrent un excellent catalyseur fondamental de vente \u00e0 court terme.",
         "exitBy": 1796544000000,
-        "lastBar": 1796292000000,
-        "markR": 0.3923,
-        "markPrice": 0.8744
+        "lastBar": 1796295600000,
+        "markR": 0.4807,
+        "markPrice": 0.8689
       },
       {
         "id": "ETHUSDT-1796284800000",
@@ -22923,9 +23078,9 @@
         "conviction": 65,
         "reason": "La capitulation des entreprises et des investisseurs institutionnels sur ETH, combin\u00e9e \u00e0 la rupture de la zone de support \u00e0 1600$, favorise un retour vers les 1450$.",
         "exitBy": 1796461200000,
-        "lastBar": 1796292000000,
-        "markR": 0.6303,
-        "markPrice": 1528.68
+        "lastBar": 1796295600000,
+        "markR": 0.7604,
+        "markPrice": 1520.36
       },
       {
         "id": "BNBUSDT-1796284800000",
@@ -22940,9 +23095,9 @@
         "conviction": 60,
         "reason": "Alignement baissier fort avec cassures 1H/4H valid\u00e9es par le volume. Cible sur le bas de novembre \u00e0 506$.",
         "exitBy": 1796461200000,
-        "lastBar": 1796292000000,
-        "markR": 1.3106,
-        "markPrice": 514.51
+        "lastBar": 1796295600000,
+        "markR": 1.5574,
+        "markPrice": 510.64
       },
       {
         "id": "SOLUSDT-1796284800000",
@@ -22957,9 +23112,9 @@
         "conviction": 68,
         "reason": "Sous-performance claire de SOL, saisonnalit\u00e9 n\u00e9gative en d\u00e9cembre et cassure de support propre \u00e0 69.68$. Objectif fix\u00e9 \u00e0 62$, le plus bas annuel.",
         "exitBy": 1796461200000,
-        "lastBar": 1796292000000,
-        "markR": 0.8481,
-        "markPrice": 64.59
+        "lastBar": 1796295600000,
+        "markR": 1.037,
+        "markPrice": 64.08
       },
       {
         "id": "BTCUSDT-1796292000000",
@@ -22974,9 +23129,9 @@
         "conviction": 75,
         "reason": "Breakout 1H propre, soutenu par des flux d'investisseurs institutionnels tr\u00e8s n\u00e9gatifs et un momentum macro\u00e9conomique baissier \u00e0 l'approche de la Fed.",
         "exitBy": 1796468400000,
-        "lastBar": 1796295599999,
-        "markR": -0.003,
-        "markPrice": 52912.9
+        "lastBar": 1796295600000,
+        "markR": 0.0701,
+        "markPrice": 52503.0
       }
     ],
     "trades": [
@@ -23739,19 +23894,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796298379779,
+  "generatedAt": 1796299352339,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 175,
-    "totalTokens": 2086926,
+    "analyses": 176,
+    "totalTokens": 2097576,
     "direction": {
-      "scored": 830,
-      "called": 451,
-      "neutral": 379,
+      "scored": 835,
+      "called": 452,
+      "neutral": 383,
       "hits": 271,
-      "hitRate": 0.6009,
-      "brier": 0.2422,
+      "hitRate": 0.5996,
+      "brier": 0.2421,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -23807,14 +23962,14 @@
       "avgR": 0.1092,
       "totalR": 4.5846,
       "open": 5,
-      "equityMarked": 536.374257,
-      "returnPct": 7.2749
+      "equityMarked": 540.110604,
+      "returnPct": 8.0221
     }
   },
   "lastRun": {
-    "at": 1796298379779,
-    "status": "waiting",
+    "at": 1796299352339,
+    "status": "ok",
     "error": null,
-    "barClose": 1796295600000
+    "barClose": 1796299200000
   }
 }
