@@ -21590,7 +21590,11 @@
             "reason": "Pas de signal de breakout valide et l'incertitude macroeconomique majeure a court terme (chiffres de l'emploi NFP a venir) incite a rester a l'ecart."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -8.416,
+            "hit": null
+          }
         },
         "ETHUSDT": {
           "direction": "NEUTRAL",
@@ -21604,7 +21608,11 @@
             "reason": "La tendance globale reste fortement baissiere, sans breakout ou structure de retournement claire pour justifier une prise de position."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -3.395,
+            "hit": null
+          }
         },
         "XRPUSDT": {
           "direction": "DOWN",
@@ -21618,7 +21626,11 @@
             "reason": "La pression vendeuse domine apres l'unlock d'escrow et les sorties d'ETF. Aucun catalyseur haussier a court terme, nous restons neutres."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -4.917,
+            "hit": true
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -21632,7 +21644,11 @@
             "reason": "Une position longue est deja ouverte a 567.11 USD. Selon les regles du portefeuille, nous ne prenons pas de nouvelle position sur cet actif."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -6.635,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -21646,7 +21662,11 @@
             "reason": "La saisonnalite historiquement baissiere en decembre et l'absence de cassure de resistance propre au-dela de 74$ militent pour l'abstention."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": -5.691,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -22770,7 +22790,11 @@
             "decision": "NO_GO",
             "probTarget": 48,
             "reason": "La recherche de BlackRock cr\u00e9e un signal fondamental positif fort, augmentant les risques de faux breakout baissier et de rebond \u00e0 court terme.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": -1.0463,
+              "exitReason": "STOP"
+            }
           }
         }
       },
@@ -22984,10 +23008,119 @@
         "candidatesTokenCount": 1241,
         "totalTokenCount": 10650
       }
+    },
+    {
+      "barClose": 1796313600000,
+      "requestedAt": 1796313754100,
+      "analyzedAt": 1796313794612,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La macro est dominee par la reunion de la Fed le 9 dec, avec une hausse de taux de 25 pb quasi actee (probabilite 94%). Des chiffres de l'emploi (NFP) attendus vendredi (consensus 90k) pourraient alimenter la piste hawkish. Le dollar (DXY a 105) et les taux US a 10 ans (5,03%) restent eleves.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 45,
+          "reason": "Le marche a subi sa plus forte baisse journaliere depuis FTX suite a une alerte de la NSA et des geants de l'IA (Google, Apple, OpenAI) sur les risques de la superintelligence contre la cryptographie. Plus de 1,8 Md$ de longs ont ete liquides. Malgre le rebond sur le support des 51k$ (meche basse), la panique structurelle et les sorties d'ETF limitent la reprise immediate.",
+          "risks": "La publication du NFP US demain et la reunion de la Fed le 9 dec maintiennent une forte incertitude macro. De nouvelles rumeurs sur la securite du reseau pourraient enfoncer le support a 51k$.",
+          "price0": 54645.5,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "La volatilite extreme suite au flash crash et la meche de capitulation rendent tout trade risque a court terme. Une phase de consolidation est a prevoir avant le NFP US."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 45,
+          "reason": "ETH a plonge sous les 1500$ suite au vent de panique sur la cryptographie avant de rebondir vers 1610$ sur un volume d'achat massif. Les taux de financement ont ete remis a plat. Les sorties d'ETF Ethereum et la perte des moyennes mobiles cles (EMA20/50) maintiennent la tendance globale fortement baissiere, malgre la reaction acheteuse de court terme.",
+          "risks": "Le franchissement de la resistance a 1632$ menacerait notre stop short, tandis qu'un nouvel acces de panique viserait le support psychologique de capitulation a 1478$.",
+          "price0": 1610.4,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position de vente (SHORT) deja ouverte. Aucun nouveau trade n'est initie selon les regles de gestion de portefeuille tant que la position existante est active."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 45,
+          "reason": "XRP a suivi le mouvement de panique global, touchant un point bas a 0,85$ avant de remonter vers 0,89$. Le RSI a 34 montre un etat de survente prononce. Les taux de financement se sont stabilises proches de zero. Neanmoins, l'absence de catalyseur propre et la tendance baissiere globale imposent la prudence.",
+          "risks": "Sensibilite aux fluctuations du BTC et au climat de panique sur l'infrastructure crypto. Risque d'acceleration baissiere sous 0,85$ en cas de deception macro.",
+          "price0": 0.8896,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "L'absence de signal technique clair apres le flash crash et l'incertitude macroeconomique a l'approche du rapport sur l'emploi US justifient de rester a l'ecart."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 45,
+          "reason": "BNB a chute jusqu'a 500$ (support psychologique majeur) avant de regagner les 525$. Le volume de la derniere bougie est de 5,18 fois la moyenne, temoignant d'une forte capitulation suivie de rachat. Cependant, la mefiance globale liee au piratage passe de Binance et a la macro pese lourdement sur l'actif, limitant un rebond durable.",
+          "risks": "Un retour sous le support psychologique des 500$ declencherait une nouvelle vague de liquidations. Risque de pression regulatoire ou de flux sortants persistants.",
+          "price0": 525.75,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "La volatilite induite par le flash crash impose d'attendre une stabilisation du marche et un signal directionnel plus fiable avant de s'engager."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "SOL a montre une resilience relative en rebondissant vigoureusement de son plus bas a 62,29$ jusqu'a 68,11$. Les taux de financement negatifs (-0,000128) indiquent un positionnement short encombre a court terme, ce qui pourrait alimenter un short squeeze technique si le sentiment se stabilise temporairement.",
+          "risks": "La tendance de fond reste baissiere sous l'EMA20 (70,6$). Un depassement des 69,5$ invaliderait notre position vendeuse en declenchant notre stop.",
+          "price0": 68.11,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position de vente (SHORT) deja en cours. Nous conservons la position selon notre plan et n'ouvrons aucun nouveau trade sur cet actif."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "\"bitcoin\" \"december 3 2026\"",
+        "crypto market crash \"december 3 2026\"",
+        "\"december 3 2026\" finance news",
+        "bitcoin price crash \"december 2026\"",
+        "\"FOMC\" \"December 2026\"",
+        "\"Fed\" interest rate \"December 2026\"",
+        "\"December 2026\" CPI release date",
+        "US jobs report \"December 2026\"",
+        "\"fear and greed\" crypto \"december 2026\"",
+        "crypto fear and greed \"december 3 2026\""
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4173,
+        "candidatesTokenCount": 1397,
+        "totalTokenCount": 13019
+      }
     }
   ],
   "attempts": {
-    "1796299200000": 1
+    "1796299200000": 1,
+    "1796313600000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -23006,9 +23139,9 @@
         "conviction": 65,
         "reason": "La capitulation des entreprises et des investisseurs institutionnels sur ETH, combin\u00e9e \u00e0 la rupture de la zone de support \u00e0 1600$, favorise un retour vers les 1450$.",
         "exitBy": 1796461200000,
-        "lastBar": 1796306400000,
-        "markR": -0.4894,
-        "markPrice": 1600.24
+        "lastBar": 1796310000000,
+        "markR": -0.7489,
+        "markPrice": 1616.82
       },
       {
         "id": "SOLUSDT-1796284800000",
@@ -23023,9 +23156,9 @@
         "conviction": 68,
         "reason": "Sous-performance claire de SOL, saisonnalit\u00e9 n\u00e9gative en d\u00e9cembre et cassure de support propre \u00e0 69.68$. Objectif fix\u00e9 \u00e0 62$, le plus bas annuel.",
         "exitBy": 1796461200000,
-        "lastBar": 1796306400000,
-        "markR": -0.1926,
-        "markPrice": 67.4
+        "lastBar": 1796310000000,
+        "markR": -0.6815,
+        "markPrice": 68.72
       }
     ],
     "trades": [
@@ -23842,19 +23975,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796312791250,
+  "generatedAt": 1796313754100,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 176,
-    "totalTokens": 2097576,
+    "analyses": 177,
+    "totalTokens": 2110595,
     "direction": {
-      "scored": 835,
-      "called": 452,
-      "neutral": 383,
-      "hits": 271,
-      "hitRate": 0.5996,
-      "brier": 0.2421,
+      "scored": 840,
+      "called": 453,
+      "neutral": 387,
+      "hits": 272,
+      "hitRate": 0.6004,
+      "brier": 0.2418,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -23867,10 +24000,10 @@
       },
       "taken_NO_GO": {
         "count": 4,
-        "closed": 3,
+        "closed": 4,
         "wins": 3,
-        "avgR": 3.9103,
-        "totalR": 11.7308
+        "avgR": 2.6711,
+        "totalR": 10.6845
       },
       "rejected_GO": {
         "count": 24,
@@ -23897,10 +24030,10 @@
       },
       "NO_GO": {
         "count": 29,
-        "closed": 24,
+        "closed": 25,
         "wins": 8,
-        "avgR": 1.2662,
-        "totalR": 30.3878
+        "avgR": 1.1737,
+        "totalR": 29.3415
       }
     },
     "portfolio": {
@@ -23910,14 +24043,14 @@
       "avgR": 0.1605,
       "totalR": 7.2237,
       "open": 2,
-      "equityMarked": 530.126425,
-      "returnPct": 6.0253
+      "equityMarked": 526.286984,
+      "returnPct": 5.2574
     }
   },
   "lastRun": {
-    "at": 1796312791250,
-    "status": "waiting",
+    "at": 1796313754100,
+    "status": "ok",
     "error": null,
-    "barClose": 1796310000000
+    "barClose": 1796313600000
   }
 }
