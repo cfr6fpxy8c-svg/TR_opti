@@ -23560,7 +23560,8 @@
             "stop": 54415.8,
             "target": 44000.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           },
           "breakout4h": null,
           "breakout1h": {
@@ -23599,7 +23600,8 @@
             "stop": 0.892,
             "target": 0.72,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           },
           "breakout4h": null,
           "breakout1h": null
@@ -23711,13 +23713,47 @@
     }
   ],
   "attempts": {
-    "1796356800000": 1,
     "1796371200000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
     "equity": 522.985292,
-    "positions": [],
+    "positions": [
+      {
+        "id": "BTCUSDT-1796371200000",
+        "symbol": "BTCUSDT",
+        "side": "SHORT",
+        "entryTime": 1796374800000,
+        "entryPrice": 51157.2,
+        "stop": 54415.8,
+        "target": 44000.0,
+        "risk": 3258.600000000006,
+        "stake": 5.229853,
+        "conviction": 65,
+        "reason": "Suivi de tendance baissi\u00e8re post-breakout 1H. Les craintes quantiques et les capitulations massives de positions longues alimentent la dynamique baissi\u00e8re.",
+        "exitBy": 1796547600000,
+        "lastBar": 1796374799999,
+        "markR": 0.0406,
+        "markPrice": 51024.8
+      },
+      {
+        "id": "XRPUSDT-1796371200000",
+        "symbol": "XRPUSDT",
+        "side": "SHORT",
+        "entryTime": 1796374800000,
+        "entryPrice": 0.8249,
+        "stop": 0.892,
+        "target": 0.72,
+        "risk": 0.06710000000000005,
+        "stake": 5.229853,
+        "conviction": 60,
+        "reason": "Le report des lancements DeFi du XRPL et la cassure des supports cl\u00e9s justifient d'accompagner la tendance baissi\u00e8re avec un objectif sous les 0,80$.",
+        "exitBy": 1796547600000,
+        "lastBar": 1796374799999,
+        "markR": 0.006,
+        "markPrice": 0.8245
+      }
+    ],
     "trades": [
       {
         "id": "ETHUSDT-1793880000000",
@@ -24568,7 +24604,7 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796373985305,
+  "generatedAt": 1796374921166,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
@@ -24635,15 +24671,15 @@
       "winRate": 0.4468,
       "avgR": 0.1096,
       "totalR": 5.1497,
-      "open": 0,
-      "equityMarked": 522.985292,
-      "returnPct": 4.5971
+      "open": 2,
+      "equityMarked": 523.229003,
+      "returnPct": 4.6458
     }
   },
   "lastRun": {
-    "at": 1796373985305,
-    "status": "up-to-date",
+    "at": 1796374921166,
+    "status": "waiting",
     "error": null,
-    "barClose": 1796371200000
+    "barClose": 1796374800000
   }
 }
