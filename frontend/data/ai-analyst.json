@@ -19433,6 +19433,10 @@
             "maxHoldHours": 48,
             "valid": true,
             "status": "opened"
+          },
+          "outcome": {
+            "retPct": -10.314,
+            "hit": true
           }
         },
         "ETHUSDT": {
@@ -19446,6 +19450,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position vendeuse est d\u00e9j\u00e0 ouverte sur ETH, aucune nouvelle transaction n'est initi\u00e9e."
+          },
+          "outcome": {
+            "retPct": -1.962,
+            "hit": true
           }
         },
         "XRPUSDT": {
@@ -19459,6 +19467,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position vendeuse est d\u00e9j\u00e0 ouverte sur XRP, aucune nouvelle transaction n'est initi\u00e9e."
+          },
+          "outcome": {
+            "retPct": -8.245,
+            "hit": true
           }
         },
         "BNBUSDT": {
@@ -19472,6 +19484,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position acheteuse est d\u00e9j\u00e0 ouverte sur BNB, aucune nouvelle transaction n'est initi\u00e9e."
+          },
+          "outcome": {
+            "retPct": -7.068,
+            "hit": true
           }
         },
         "SOLUSDT": {
@@ -19490,6 +19506,10 @@
             "maxHoldHours": 48,
             "valid": true,
             "status": "opened"
+          },
+          "outcome": {
+            "retPct": -2.496,
+            "hit": true
           }
         }
       },
@@ -19655,7 +19675,11 @@
             "decision": "GO",
             "probTarget": 63,
             "reason": "Volume solide (3.97) et forte tendance baissi\u00e8re align\u00e9e. Les vents contraires macro et sectoriels favorisent la baisse.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": -1.0317,
+              "exitReason": "STOP"
+            }
           },
           "trade": {
             "action": "NONE",
@@ -19720,7 +19744,11 @@
             "decision": "GO",
             "probTarget": 64,
             "reason": "La cassure violente de 69.68 est valid\u00e9e par un volume massif de 4.42, confirmant la dynamique vendeuse.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": -1.0295,
+              "exitReason": "STOP"
+            }
           },
           "trade": {
             "action": "NONE",
@@ -20086,34 +20114,134 @@
         "candidatesTokenCount": 1412,
         "totalTokenCount": 12451
       }
+    },
+    {
+      "barClose": 1796342400000,
+      "requestedAt": 1796342510871,
+      "analyzedAt": 1796342537155,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La macro\u00e9conomie am\u00e9ricaine est tendue avant le rapport sur l'emploi (NFP) attendu ce vendredi (consensus 90k, ch\u00f4mage 4,1%), dernier indicateur cl\u00e9 avant la d\u00e9cision de la Fed du 9 d\u00e9cembre (hausse de 25 pb probable apr\u00e8s les forts indices PMI et JOLTS). Le dollar et les taux restent fermes.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Chute de 10% caus\u00e9e par une panique li\u00e9e aux alertes de la NSA et des g\u00e9ants de la tech sur les progr\u00e8s de l'IA mena\u00e7ant la cryptographie classique, d\u00e9clenchant 2,7 Mds $ de liquidations forc\u00e9es. Le BTC teste la zone psychologique des 50k-53k $ o\u00f9 un support d'accumulation long terme commence \u00e0 se dessiner.",
+          "risks": "La publication imminente du NFP am\u00e9ricain et la pression persistante des ventes forc\u00e9es sous les 50k $.",
+          "price0": 52825.0,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG existante d\u00e9j\u00e0 ouverte, limitant toute nouvelle action selon les r\u00e8gles de gestion du portefeuille."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "ETH a suivi le repli g\u00e9n\u00e9ral du march\u00e9 pour bri\u00e8vement casser le support cl\u00e9 des 1500 $. Bien que les d\u00e9veloppeurs pr\u00e9parent la mise \u00e0 niveau Glamsterdam de mi-d\u00e9cembre, les flux sortants des ETF spot et la contagion du panic-selling maintiennent l'actif sous forte pression vendeuse \u00e0 court terme.",
+          "risks": "Rupture confirm\u00e9e des 1500 $ ouvrant la voie vers le seuil psychologique des 1000 $ en cas de panique prolong\u00e9e.",
+          "price0": 1613.95,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG existante d\u00e9j\u00e0 ouverte, gestion passive requise."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 45,
+          "reason": "En plus de la panique sur la cryptographie, Ripple a d\u00fb reporter l'activation de deux amendements DeFi cl\u00e9s (Lending Protocol) suite \u00e0 des bugs identifi\u00e9s tardivement. Les march\u00e9s de pr\u00e9diction (Polymarket) anticipent d\u00e9sormais \u00e0 plus de 75% un test des 0,80 $, malgr\u00e9 l'annonce d'une acc\u00e9l\u00e9ration du plan post-quantum pour 2028.",
+          "risks": "Survente extr\u00eame (RSI \u00e0 27,7) pouvant provoquer un violent short-squeeze de soulagement \u00e0 tout moment.",
+          "price0": 0.8502,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Absence d'avantage directionnel clair : trop risqu\u00e9 d'acheter un couteau qui tombe avec la suspension de la DeFi sur la XRPL, et trop tard pour shorter pr\u00e8s du bas du canal."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "BNB capitule vers le support cl\u00e9 des 500 $ dans un contexte de panique globale. Le volume \u00e9lev\u00e9 sur la derni\u00e8re bougie et le taux de financement neutre indiquent que les liquidations de positions \u00e0 effet de levier ont nettoy\u00e9 une partie du positionnement acheteur excessif.",
+          "risks": "Casse d\u00e9finitive du support des 500 $ entra\u00eenant une acc\u00e9l\u00e9ration baissi\u00e8re.",
+          "price0": 519.63,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG existante d\u00e9j\u00e0 ouverte, en attente de r\u00e9solution selon les r\u00e8gles."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Solana a corrig\u00e9 de concert avec le march\u00e9 mais montre une r\u00e9silience relative en tenant au-dessus des 62-64 $. La pression sur l'\u00e9cosyst\u00e8me pourrait toutefois s'accentuer en raison de d\u00e9verrouillages importants de jetons (unlocks de WET et PUMP) et du d\u00e9bouclage g\u00e9n\u00e9ralis\u00e9 du levier.",
+          "risks": "Pression suppl\u00e9mentaire li\u00e9e aux d\u00e9blocages de tokens et \u00e0 la d\u00e9gradation g\u00e9n\u00e9rale du sentiment macro.",
+          "price0": 68.74,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG existante d\u00e9j\u00e0 ouverte, pas de nouvelle entr\u00e9e possible."
+          }
+        }
+      },
+      "queries": [
+        "bitcoin crypto news december 3 2026",
+        "bitcoin crypto news december 4 2026",
+        "macro economic calendar december 3 4 2026",
+        "fed fmcg jobs report december 2026",
+        "\"XRP\" news december 3 2026",
+        "\"XRP\" news december 4 2026",
+        "XRP post quantum cryptography december 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4167,
+        "candidatesTokenCount": 1297,
+        "totalTokenCount": 10990
+      }
     }
   ],
   "attempts": {
-    "1796313600000": 1,
-    "1796328000000": 1
+    "1796328000000": 1,
+    "1796342400000": 1
   },
-  "generatedAt": 1796341568415,
+  "generatedAt": 1796342510871,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 167,
-    "totalTokens": 1917203,
+    "analyses": 168,
+    "totalTokens": 1928193,
     "direction": {
-      "scored": 805,
-      "called": 389,
+      "scored": 810,
+      "called": 394,
       "neutral": 416,
-      "hits": 217,
-      "hitRate": 0.5578,
-      "brier": 0.2451,
+      "hits": 222,
+      "hitRate": 0.5635,
+      "brier": 0.2444,
       "brierRandom": 0.25
     },
     "breakouts": {
       "taken_GO": {
         "count": 11,
-        "closed": 6,
+        "closed": 8,
         "wins": 4,
-        "avgR": 2.5742,
-        "totalR": 15.4451
+        "avgR": 1.673,
+        "totalR": 13.3839
       },
       "taken_NO_GO": {
         "count": 2,
@@ -20140,10 +20268,10 @@
     "byDecision": {
       "GO": {
         "count": 22,
-        "closed": 17,
+        "closed": 19,
         "wins": 8,
-        "avgR": 1.5462,
-        "totalR": 26.285
+        "avgR": 1.2749,
+        "totalR": 24.2238
       },
       "NO_GO": {
         "count": 13,
@@ -20160,15 +20288,15 @@
       "avgR": 0.3758,
       "totalR": 18.0398,
       "open": 4,
-      "equityMarked": 622.994236,
-      "returnPct": 24.5988
+      "equityMarked": 621.973976,
+      "returnPct": 24.3948
     }
   },
   "lastRun": {
-    "at": 1796341568415,
-    "status": "up-to-date",
+    "at": 1796342510871,
+    "status": "ok",
     "error": null,
-    "barClose": 1796328000000
+    "barClose": 1796342400000
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -20187,9 +20315,9 @@
         "conviction": 75,
         "reason": "Positionnement long sur exc\u00e8s baissier majeur apr\u00e8s le marteau d'absorption sur la zone critique des 50k$. Le stop est plac\u00e9 sous le plus bas de la m\u00e8che de capitulation.",
         "exitBy": 1796500800000,
-        "lastBar": 1796327999999,
-        "markR": 2.2039,
-        "markPrice": 52945.6
+        "lastBar": 1796328000000,
+        "markR": 2.1676,
+        "markPrice": 52919.0
       },
       {
         "id": "ETHUSDT-1796313600000",
@@ -20204,9 +20332,9 @@
         "conviction": 70,
         "reason": "Achat sur support apr\u00e8s le nettoyage complet des leviers tardifs. Le rebond massif montre la pr\u00e9sence d'acheteurs institutionnels sur ces niveaux de d\u00e9cote.",
         "exitBy": 1796500800000,
-        "lastBar": 1796327999999,
-        "markR": 0.4356,
-        "markPrice": 1617.44
+        "lastBar": 1796328000000,
+        "markR": 0.4154,
+        "markPrice": 1615.23
       },
       {
         "id": "BNBUSDT-1796313600000",
@@ -20221,9 +20349,9 @@
         "conviction": 70,
         "reason": "Rebond initi\u00e9 sur le support critique des 500$. Les d\u00e9clarations rassurantes de Binance renforcent la probabilit\u00e9 d'un retour vers les moyennes mobiles 4H.",
         "exitBy": 1796500800000,
-        "lastBar": 1796327999999,
-        "markR": 1.8306,
-        "markPrice": 520.9
+        "lastBar": 1796328000000,
+        "markR": 1.7213,
+        "markPrice": 519.9
       },
       {
         "id": "SOLUSDT-1796313600000",
@@ -20238,9 +20366,9 @@
         "conviction": 75,
         "reason": "La r\u00e9activit\u00e9 technique et fondamentale de Solana en fait l'un des actifs les plus attractifs pour jouer ce rebond de capitulation.",
         "exitBy": 1796500800000,
-        "lastBar": 1796327999999,
-        "markR": 0.496,
-        "markPrice": 68.92
+        "lastBar": 1796328000000,
+        "markR": 0.4899,
+        "markPrice": 68.89
       }
     ],
     "trades": [
