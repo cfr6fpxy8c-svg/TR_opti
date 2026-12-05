@@ -24674,7 +24674,8 @@
             "stop": 40500.0,
             "target": 51300.0,
             "maxHoldHours": 72,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           },
           "breakout4h": null,
           "breakout1h": null
@@ -24692,7 +24693,8 @@
             "stop": 1293.0,
             "target": 1581.0,
             "maxHoldHours": 72,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           },
           "breakout4h": null,
           "breakout1h": null
@@ -24710,7 +24712,8 @@
             "stop": 0.633,
             "target": 0.891,
             "maxHoldHours": 72,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           },
           "breakout4h": null,
           "breakout1h": null
@@ -24813,13 +24816,64 @@
     }
   ],
   "attempts": {
-    "1796428800000": 3,
     "1796443200000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
     "equity": 561.762877,
-    "positions": [],
+    "positions": [
+      {
+        "id": "BTCUSDT-1796443200000",
+        "symbol": "BTCUSDT",
+        "side": "LONG",
+        "entryTime": 1796446800000,
+        "entryPrice": 44538.8,
+        "stop": 40500.0,
+        "target": 51300.0,
+        "risk": 4038.800000000003,
+        "stake": 5.617629,
+        "conviction": 75,
+        "reason": "Rebond technique anticip\u00e9 apr\u00e8s une capitulation historique et des liquidations de leviers massives. Stop plac\u00e9 sous le plus bas de la m\u00e8che de krach.",
+        "exitBy": 1796706000000,
+        "lastBar": 1796446799999,
+        "markR": 0.0598,
+        "markPrice": 44780.4
+      },
+      {
+        "id": "ETHUSDT-1796443200000",
+        "symbol": "ETHUSDT",
+        "side": "LONG",
+        "entryTime": 1796446800000,
+        "entryPrice": 1401.3,
+        "stop": 1293.0,
+        "target": 1581.0,
+        "risk": 108.29999999999995,
+        "stake": 5.617629,
+        "conviction": 70,
+        "reason": "Achat sur support majeur apr\u00e8s capitulation. Le lancement imminent du testnet quantique le 8 d\u00e9cembre offre un catalyseur haussier \u00e0 court terme.",
+        "exitBy": 1796706000000,
+        "lastBar": 1796446799999,
+        "markR": 0.0564,
+        "markPrice": 1407.41
+      },
+      {
+        "id": "XRPUSDT-1796443200000",
+        "symbol": "XRPUSDT",
+        "side": "LONG",
+        "entryTime": 1796446800000,
+        "entryPrice": 0.7338,
+        "stop": 0.633,
+        "target": 0.891,
+        "risk": 0.1008,
+        "stake": 5.617629,
+        "conviction": 80,
+        "reason": "Levier fondamental unique : XRPL a d\u00e9j\u00e0 test\u00e9 ses signatures r\u00e9sistantes au quantique sur testnet. RSI de 13,5 indiquant une survente extr\u00eame propice au rebond.",
+        "exitBy": 1796706000000,
+        "lastBar": 1796446799999,
+        "markR": 0.0397,
+        "markPrice": 0.7378
+      }
+    ],
     "trades": [
       {
         "id": "ETHUSDT-1793880000000",
@@ -25760,7 +25814,7 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796445978394,
+  "generatedAt": 1796446916557,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
@@ -25827,15 +25881,15 @@
       "winRate": 0.5,
       "avgR": 0.2416,
       "totalR": 12.5645,
-      "open": 0,
-      "equityMarked": 561.762877,
-      "returnPct": 12.3526
+      "open": 3,
+      "equityMarked": 562.638665,
+      "returnPct": 12.5277
     }
   },
   "lastRun": {
-    "at": 1796445978394,
-    "status": "up-to-date",
+    "at": 1796446916557,
+    "status": "waiting",
     "error": null,
-    "barClose": 1796443200000
+    "barClose": 1796446800000
   }
 }
