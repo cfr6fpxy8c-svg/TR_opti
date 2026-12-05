@@ -20557,6 +20557,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Aucun avantage net entre l'extr\u00eame survente \u00e0 court terme (support \u00e0 $50k) et la tendance macro/technique lourdement baissi\u00e8re."
+          },
+          "outcome": {
+            "retPct": -17.36,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -20570,6 +20574,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position longue d\u00e9j\u00e0 ouverte. Pas de nouvelle entr\u00e9e."
+          },
+          "outcome": {
+            "retPct": -17.299,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -20583,6 +20591,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Le RSI extr\u00eamement bas \u00e0 20 rend les shorts risqu\u00e9s, tandis que la rupture des supports et les bugs XRPL interdisent les longs."
+          },
+          "outcome": {
+            "retPct": -11.532,
+            "hit": true
           }
         },
         "BNBUSDT": {
@@ -20596,6 +20608,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "La proximit\u00e9 du support critique \u00e0 $500 et la mise \u00e0 niveau imminente conseillent la neutralit\u00e9."
+          },
+          "outcome": {
+            "retPct": -16.991,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -20609,6 +20625,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position longue d\u00e9j\u00e0 ouverte. Pas de nouvelle entr\u00e9e."
+          },
+          "outcome": {
+            "retPct": -15.819,
+            "hit": true
           }
         }
       },
@@ -21084,7 +21104,8 @@
             "stop": 41200.0,
             "target": 48500.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "ETHUSDT": {
@@ -21101,7 +21122,8 @@
             "stop": 1300.0,
             "target": 1520.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "cancelled-gap"
           }
         },
         "XRPUSDT": {
@@ -21144,7 +21166,8 @@
             "stop": 51.0,
             "target": 64.0,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         }
       },
@@ -21181,25 +21204,126 @@
         "candidatesTokenCount": 1340,
         "totalTokenCount": 15713
       }
+    },
+    {
+      "barClose": 1796486400000,
+      "requestedAt": 1796486501564,
+      "analyzedAt": 1796486524922,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La macro US est mitig\u00e9e : les cr\u00e9ations d'emplois (NFP) ont chut\u00e9 de -6k en novembre (vs +90k attendus) avec r\u00e9visions baissi\u00e8res de -78k, mais le ch\u00f4mage baisse \u00e0 4%. La Fed (FOMC 9 d\u00e9c) devrait n\u00e9anmoins augmenter ses taux de 25 pb \u00e0 cause d'une inflation PCE persistante \u00e0 3,3%.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 55,
+          "reason": "Panique historique suite aux craintes sur la s\u00e9curit\u00e9 quantique (fausse rumeur OpenAI) et aux rumeurs de d\u00e9faut (margin call de Trump Media sur Blockchain.com). $3,9B de liquidations en 48h. Fear & Greed \u00e0 un niveau record de 2. Graphiquement tr\u00e8s survendu (RSI 20) sugg\u00e9rant un rebond imminent.",
+          "risks": "Poursuite des sorties d'ETF spot, hawkishness de la Fed le 9 d\u00e9cembre, baisse vers $37k si la panique persiste.",
+          "price0": 42245.7,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG d\u00e9j\u00e0 ouverte dans le portefeuille facts. Gestion de risque stricte interdisant une nouvelle exposition sur le m\u00eame actif."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 54,
+          "reason": "Chute massive sous l'effet du FUD quantique affectant la cryptographie d'Ethereum et de rumeurs non fond\u00e9es. RSI extr\u00eamement bas \u00e0 23.2 avec de forts volumes de capitulation \u00e0 l'achat pr\u00e8s du support des $1242. Rebond attendu.",
+          "risks": "Nouvelles ventes forc\u00e9es de stETH et poursuite de la capitulation si le sentiment g\u00e9n\u00e9ral reste d\u00e9grad\u00e9.",
+          "price0": 1287.32,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 55,
+            "reason": "Aucun trade ouvert. Malgr\u00e9 un fort potentiel de rebond technique sur le RSI 23, l'exposition existante via nos positions BTC et SOL LONG conseille la prudence et l'absence de corr\u00e9lation additionnelle."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 52,
+          "reason": "Capitulation g\u00e9n\u00e9rale. XRP a touch\u00e9 un plus bas \u00e0 $0.699 avec un RSI \u00e0 20.2. Le march\u00e9 montre des signes d'\u00e9puisement de la vente suite \u00e0 des liquidations massives de leviers.",
+          "risks": "Absence de catalyseur propre et vuln\u00e9rabilit\u00e9 continue face \u00e0 la baisse du BTC.",
+          "price0": 0.7096,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de trade. Risque de corr\u00e9lation trop \u00e9lev\u00e9 avec nos positions ouvertes sur BTC/SOL. Nous restons \u00e0 l'\u00e9cart en attendant une stabilisation du march\u00e9."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "DOWN",
+          "probUp": 53,
+          "reason": "Fortement corr\u00e9l\u00e9 \u00e0 la chute du march\u00e9 (-17%). Le jeton teste le support majeur des $398-$400 avec un volume d'\u00e9change \u00e9lev\u00e9 (1.9x). RSI \u00e0 21 sugg\u00e8re que le mouvement baissier est sur\u00e9tendu \u00e0 court terme.",
+          "risks": "Pression r\u00e9glementaire continue sur Binance et rupture du support psychologique des $400.",
+          "price0": 413.85,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de trade. Priorit\u00e9 \u00e0 la gestion globale du risque du portefeuille qui est d\u00e9j\u00e0 expos\u00e9 au rebond via BTC et SOL."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "DOWN",
+          "probUp": 53,
+          "reason": "Emport\u00e9 par la capitulation g\u00e9n\u00e9rale du march\u00e9 li\u00e9e au FUD quantique. Le RSI \u00e0 24 montre un \u00e9puisement des vendeurs \u00e0 court terme apr\u00e8s un drop de 15%. Cl\u00f4ture proche du support cl\u00e9 de $51,7. Un rebond technique de soulagement est probable si le BTC se stabilise.",
+          "risks": "Faiblesse inh\u00e9rente aux altcoins dans un march\u00e9 domin\u00e9 par la fuite vers la liquidit\u00e9, baisse sous le support de $51.",
+          "price0": 54.12,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG d\u00e9j\u00e0 ouverte dans le portefeuille facts. Pas de nouvelle entr\u00e9e pour respecter la limite d'exposition."
+          }
+        }
+      },
+      "queries": [
+        "\"bitcoin\" \"december 2026\"",
+        "crypto market december 5 2026",
+        "bitcoin crash december 2026",
+        "bitcoin 42000 december 2026",
+        "\"nonfarm payrolls\" \"december 2026\"",
+        "FOMC meeting \"december 2026\"",
+        "\"jobs report\" \"december 2026\"",
+        "\"cpi\" \"december 2026\""
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4031,
+        "candidatesTokenCount": 1290,
+        "totalTokenCount": 11172
+      }
     }
   ],
   "attempts": {
-    "1796457600000": 1,
-    "1796472000000": 1
+    "1796472000000": 1,
+    "1796486400000": 1
   },
-  "generatedAt": 1796485565296,
+  "generatedAt": 1796486501564,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 177,
-    "totalTokens": 2036113,
+    "analyses": 178,
+    "totalTokens": 2047285,
     "direction": {
-      "scored": 855,
-      "called": 429,
-      "neutral": 426,
-      "hits": 250,
-      "hitRate": 0.5828,
-      "brier": 0.2434,
+      "scored": 860,
+      "called": 431,
+      "neutral": 429,
+      "hits": 252,
+      "hitRate": 0.5847,
+      "brier": 0.2431,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -21254,21 +21378,56 @@
       "winRate": 0.5385,
       "avgR": 0.2656,
       "totalR": 13.8104,
-      "open": 0,
-      "equityMarked": 568.417212,
-      "returnPct": 13.6834
+      "open": 2,
+      "equityMarked": 569.256764,
+      "returnPct": 13.8514
     }
   },
   "lastRun": {
-    "at": 1796485565296,
-    "status": "up-to-date",
+    "at": 1796486501564,
+    "status": "ok",
     "error": null,
-    "barClose": 1796472000000
+    "barClose": 1796486400000
   },
   "portfolio": {
     "startCapital": 500.0,
     "equity": 568.417212,
-    "positions": [],
+    "positions": [
+      {
+        "id": "BTCUSDT-1796472000000",
+        "symbol": "BTCUSDT",
+        "side": "LONG",
+        "entryTime": 1796486400000,
+        "entryPrice": 42245.6,
+        "stop": 41200.0,
+        "target": 48500.0,
+        "risk": 1045.5999999999985,
+        "stake": 5.684172,
+        "conviction": 75,
+        "reason": "Achat tactique de capitulation. Le ratio R/R est tr\u00e8s favorable avec un stop plac\u00e9 juste sous le point bas du flash crash (41,6k$) et un objectif de rebond \u00e0 48,5k$.",
+        "exitBy": 1796659200000,
+        "lastBar": 1796486399999,
+        "markR": 0.0998,
+        "markPrice": 42350.0
+      },
+      {
+        "id": "SOLUSDT-1796472000000",
+        "symbol": "SOLUSDT",
+        "side": "LONG",
+        "entryTime": 1796486400000,
+        "entryPrice": 54.13,
+        "stop": 51.0,
+        "target": 64.0,
+        "risk": 3.1300000000000026,
+        "stake": 5.684172,
+        "conviction": 72,
+        "reason": "Achat de survente sur un actif leader \u00e0 fort b\u00eata. Stop serr\u00e9 sous le plus bas r\u00e9cent (51,7$) et cible de rebond \u00e0 64$ pour viser l'EMA20 de court terme.",
+        "exitBy": 1796659200000,
+        "lastBar": 1796486399999,
+        "markR": 0.0479,
+        "markPrice": 54.28
+      }
+    ],
     "trades": [
       {
         "id": "SOLUSDT-1793851200000",
