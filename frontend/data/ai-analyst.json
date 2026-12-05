@@ -20369,6 +20369,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Pas d'opportunit\u00e9 claire : le march\u00e9 est extr\u00eamement survendu (RSI 28,7) mais la tendance de fond est fortement baissi\u00e8re (sous l'EMA200) et l'incertitude macro (NFP imminente) incite \u00e0 rester \u00e0 l'\u00e9cart."
+          },
+          "outcome": {
+            "retPct": -11.393,
+            "hit": true
           }
         },
         "ETHUSDT": {
@@ -20382,6 +20386,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position LONG d\u00e9j\u00e0 ouverte \u00e0 1569.67. Pas de nouvelle entr\u00e9e pour respecter la gestion des risques."
+          },
+          "outcome": {
+            "retPct": -8.885,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -20395,6 +20403,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Le march\u00e9 anticipe un test des 0,80$. XRP est survendu (RSI 24,5) mais la tendance reste baissi\u00e8re avec des catalyseurs DeFi retard\u00e9s. Nous \u00e9vitons de prendre position avant le NFP."
+          },
+          "outcome": {
+            "retPct": -9.976,
+            "hit": true
           }
         },
         "BNBUSDT": {
@@ -20408,6 +20420,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position LONG d\u00e9j\u00e0 ouverte \u00e0 504.15. Aucune nouvelle transaction n'est initi\u00e9e sur cet actif."
+          },
+          "outcome": {
+            "retPct": -11.873,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -20421,6 +20437,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position LONG d\u00e9j\u00e0 ouverte \u00e0 66.46. Gestion de l'exposition globale du portefeuille sans ajout."
+          },
+          "outcome": {
+            "retPct": -13.806,
+            "hit": null
           }
         }
       },
@@ -20971,25 +20991,126 @@
         "candidatesTokenCount": 1526,
         "totalTokenCount": 11398
       }
+    },
+    {
+      "barClose": 1796457600000,
+      "requestedAt": 1796457714910,
+      "analyzedAt": 1796457757359,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Panique crypto liee a l'alerte de la NSA/CISA sur les risques quantiques (IA). Les NFP US de novembre sont catastrophiques (-6k vs +86k attendus), mais la Fed devrait encore monter ses taux de 25pb le 9 decembre. Le dollar est au plus haut (DXY), pesant lourdement sur les actifs risques.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "UP",
+          "probUp": 58,
+          "reason": "Capitulation record avec 4 Mds$ de pertes realisees le 3 dec. et 3,6 Mds$ de liquidations forcees. Le Fear & Greed Index a un plus bas historique de 4 indique une panique extreme. Techniquement, le RSI 4H a 23,5 est ultra-survendu. Bien que les flux d'ETF soient tres negatifs (-715M$ le 3 dec.), un rebond technique de soulagement est probable a court terme apres ce vidage massif des leviers.",
+          "risks": "Nouveaux flux sortants massifs des ETF, rumeurs quantiques, decision de la Fed le 9 decembre.",
+          "price0": 44825.9,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La volatilite extreme (ATR > 5%) et l'incertitude macroeconomique incitent a la prudence. Tenter d'attraper le couteau qui tombe presente un risque de perte en capital eleve malgre le rebond technique attendu."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "UP",
+          "probUp": 55,
+          "reason": "ETH suit le BTC dans sa chute avec d'importantes sorties sur les ETF spot (-155M$). Le RSI 4H a 30,6 signale des conditions de survente prononcees. Les liquidations de positions longues ont nettoye le marche a court terme, ouvrant la voie a une stabilisation ou un leger rebond technique de correlation.",
+          "risks": "Faiblesse persistante face au BTC, ventes institutionnelles continues, baisse globale de l'activite DeFi.",
+          "price0": 1409.1,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de configuration claire. La tendance generale reste fortement baissiere sous toutes les moyennes mobiles cles, rendant les positions longues risquees."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "UP",
+          "probUp": 55,
+          "reason": "XRP a chute lourdement sous 0,75$ face aux craintes quantiques. Le PDG de Ripple a cherche a rassurer sur la transition rapide vers la securite post-quantique. Avec un RSI 4H extremement bas a 24,3 et des taux de financement negatifs, un rebond de survente est envisage a court terme.",
+          "risks": "Declarations reglementaires negatives, amplification des craintes sur la securite specifique de son registre.",
+          "price0": 0.7472,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Absence d'avantage statistique clair. Bien que survendu, XRP subit une pression vendeuse importante et la volatilite reste trop elevee pour un trade de conviction."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "UP",
+          "probUp": 55,
+          "reason": "BNB a touche un plus bas a 398,55$ avant de rebondir vers 443$. La survente est marquee avec un RSI 4H a 25,9. Les volumes importants sur la derniere bougie montrent un interet acheteur sur ces niveaux de support cles. Un rebond technique correle au reste du marche est probable.",
+          "risks": "Ralentissement des volumes sur Binance, liquidation de gros porteurs utilisant BNB comme collateral.",
+          "price0": 443.51,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Risque systemique eleve sur l'ecosysteme BSC si le BTC venait a casser de nouveau les 42k$. Mieux vaut rester a l'ecart en attendant une vraie phase d'accumulation."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "UP",
+          "probUp": 55,
+          "reason": "SOL a chute de pres de 14% sur 24h, testant le support des 51,74$. Le RSI 4H a 28,8 montre une survente evidente. Apres l'elimination massive des positions a effet de levier, une phase de consolidation haussiere a tres court terme se dessine.",
+          "risks": "Flux nuls sur les ETF SOL recents, congestion potentielle du reseau, forte sensibilite au sentiment risque.",
+          "price0": 57.75,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La tendance de fond est fortement degradee. Prendre un long maintenant s'apparente a du trading de contre-tendance a haut risque sans signal de retournement valide."
+          }
+        }
+      },
+      "queries": [
+        "\"BTC\" \"44825\" OR \"41689\" OR \"ETH\" \"1409\" OR \"1322\"",
+        "SOL 57.75 BNB 443.51 XRP 0.7472",
+        "BTC crashed December 4 2021 OR March 2020 OR May 2021 OR June 2022",
+        "BTC \"41689.5\" OR ETH \"1322.17\" OR SOL \"51.74\" OR BNB \"398.55\"",
+        "\"Bitcoin\" \"December 2026\" OR \"Dec 2026\" crash OR drop OR reason OR cause",
+        "\"December 5, 2026\" crypto OR bitcoin OR macro OR \"interest rates\" OR \"Federal Reserve\" OR \"ETF\"",
+        "\"December 4, 2026\" \"outflows\" OR \"ETF\" OR \"liquidation\" OR \"Coinglass\"",
+        "Fear and Greed index December 2026 crypto OR bitcoin"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 3903,
+        "candidatesTokenCount": 1413,
+        "totalTokenCount": 12577
+      }
     }
   ],
   "attempts": {
-    "1796428800000": 1,
-    "1796443200000": 1
+    "1796443200000": 1,
+    "1796457600000": 1
   },
-  "generatedAt": 1796456765790,
+  "generatedAt": 1796457714910,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 175,
-    "totalTokens": 2007823,
+    "analyses": 176,
+    "totalTokens": 2020400,
     "direction": {
-      "scored": 845,
-      "called": 424,
-      "neutral": 421,
-      "hits": 245,
-      "hitRate": 0.5778,
-      "brier": 0.2436,
+      "scored": 850,
+      "called": 426,
+      "neutral": 424,
+      "hits": 247,
+      "hitRate": 0.5798,
+      "brier": 0.2435,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -21050,10 +21171,10 @@
     }
   },
   "lastRun": {
-    "at": 1796456765790,
-    "status": "up-to-date",
+    "at": 1796457714910,
+    "status": "ok",
     "error": null,
-    "barClose": 1796443200000
+    "barClose": 1796457600000
   },
   "portfolio": {
     "startCapital": 500.0,
