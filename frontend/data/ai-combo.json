@@ -24329,7 +24329,11 @@
             "decision": "NO_GO",
             "probTarget": 35,
             "reason": "Le prix actuel de 62.10$ est bien sup\u00e9rieur au niveau de cassure 1H de 56.48$. Entrer SHORT maintenant apr\u00e8s un tel rebond intraday et un march\u00e9 global capitul\u00e9 (F&G \u00e0 4) est trop risqu\u00e9.",
-            "ours": "rejected"
+            "ours": "rejected",
+            "result": {
+              "rNet": -1.0223,
+              "exitReason": "STOP"
+            }
           },
           "outcome": {
             "retPct": -9.549,
@@ -25096,7 +25100,11 @@
             "reason": "Une position longue est d\u00e9j\u00e0 ouverte, nous la laissons courir vers notre objectif de rebond \u00e0 51 300 USD."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 6.942,
+            "hit": true
+          }
         },
         "ETHUSDT": {
           "direction": "UP",
@@ -25121,6 +25129,10 @@
               "rNet": -1.022,
               "exitReason": "STOP"
             }
+          },
+          "outcome": {
+            "retPct": 4.109,
+            "hit": true
           }
         },
         "XRPUSDT": {
@@ -25135,7 +25147,11 @@
             "reason": "Une position longue est d\u00e9j\u00e0 ouverte \u00e0 0,7338 USD. Nous la conservons en visant un rebond \u00e0 0,891 USD."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 5.536,
+            "hit": true
+          }
         },
         "BNBUSDT": {
           "direction": "UP",
@@ -25149,7 +25165,11 @@
             "reason": "La volatilit\u00e9 induite par le flash crash rend le placement de stops difficile. Nous pr\u00e9f\u00e9rons rester \u00e0 l'\u00e9cart en attendant une stabilisation post-crash."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 5.676,
+            "hit": true
+          }
         },
         "SOLUSDT": {
           "direction": "UP",
@@ -25163,7 +25183,11 @@
             "reason": "Nous attendons une consolidation plus claire au-dessus des 55 USD avant d'envisager une entr\u00e9e longue."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 8.954,
+            "hit": true
+          }
         }
       },
       "queries": [
@@ -26065,12 +26089,11 @@
     }
   ],
   "attempts": {
-    "1796544000000": 1,
     "1796558400000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
-    "equity": 556.036218,
+    "equity": 561.783225,
     "positions": [
       {
         "id": "BTCUSDT-1796443200000",
@@ -26085,9 +26108,9 @@
         "conviction": 75,
         "reason": "Rebond technique anticip\u00e9 apr\u00e8s une capitulation historique et des liquidations de leviers massives. Stop plac\u00e9 sous le plus bas de la m\u00e8che de krach.",
         "exitBy": 1796706000000,
-        "lastBar": 1796554800000,
-        "markR": 0.6057,
-        "markPrice": 46984.9
+        "lastBar": 1796558400000,
+        "markR": 0.4302,
+        "markPrice": 46276.2
       },
       {
         "id": "XRPUSDT-1796443200000",
@@ -26102,9 +26125,9 @@
         "conviction": 80,
         "reason": "Levier fondamental unique : XRPL a d\u00e9j\u00e0 test\u00e9 ses signatures r\u00e9sistantes au quantique sur testnet. RSI de 13,5 indiquant une survente extr\u00eame propice au rebond.",
         "exitBy": 1796706000000,
-        "lastBar": 1796554800000,
-        "markR": 0.4236,
-        "markPrice": 0.7765
+        "lastBar": 1796558400000,
+        "markR": 0.3859,
+        "markPrice": 0.7727
       },
       {
         "id": "ETHUSDT-1796500800000",
@@ -26119,9 +26142,9 @@
         "conviction": 65,
         "reason": "Achat sur capitulation extr\u00eame avec un stop \u00e0 1.5x ATR sous la cl\u00f4ture (1207$), prot\u00e9geant sous le creux r\u00e9cent \u00e0 1242$. Objectif de rebond \u00e0 court terme fix\u00e9 \u00e0 1480$.",
         "exitBy": 1796677200000,
-        "lastBar": 1796554800000,
-        "markR": 1.1459,
-        "markPrice": 1447.9
+        "lastBar": 1796558400000,
+        "markR": 0.9716,
+        "markPrice": 1428.33
       },
       {
         "id": "BNBUSDT-1796500800000",
@@ -26136,26 +26159,9 @@
         "conviction": 65,
         "reason": "Entr\u00e9e longue suite \u00e0 un exc\u00e8s baissier marqu\u00e9. Le stop de protection \u00e0 392.4$ (1.5x ATR) se situe sous le r\u00e9cent point bas majeur \u00e0 398.5$. Objectif de rebond \u00e0 465.0$.",
         "exitBy": 1796677200000,
-        "lastBar": 1796554800000,
-        "markR": 1.1342,
-        "markPrice": 461.42
-      },
-      {
-        "id": "SOLUSDT-1796500800000",
-        "symbol": "SOLUSDT",
-        "side": "LONG",
-        "entryTime": 1796504400000,
-        "entryPrice": 56.52,
-        "stop": 51.3,
-        "target": 62.0,
-        "risk": 5.220000000000006,
-        "stake": 5.560362,
-        "conviction": 65,
-        "reason": "Position longue initi\u00e9e sur exc\u00e8s baissier majeur. Le stop \u00e0 51.3$ (1.6x ATR) prot\u00e8ge juste sous le creux de capitulation \u00e0 51.74$. Objectif de rebond r\u00e9aliste \u00e0 62.0$ (proche de l'EMA20).",
-        "exitBy": 1796677200000,
-        "lastBar": 1796554800000,
-        "markR": 0.9885,
-        "markPrice": 61.68
+        "lastBar": 1796558400000,
+        "markR": 0.9638,
+        "markPrice": 455.91
       }
     ],
     "trades": [
@@ -27112,23 +27118,41 @@
         "rNet": -1.0194,
         "pnl": -5.726659,
         "equityAfter": 556.036218
+      },
+      {
+        "id": "SOLUSDT-1796500800000",
+        "symbol": "SOLUSDT",
+        "side": "LONG",
+        "entryTime": 1796504400000,
+        "entryPrice": 56.52,
+        "stop": 51.3,
+        "target": 62.0,
+        "stake": 5.560362,
+        "conviction": 65,
+        "reason": "Position longue initi\u00e9e sur exc\u00e8s baissier majeur. Le stop \u00e0 51.3$ (1.6x ATR) prot\u00e8ge juste sous le creux de capitulation \u00e0 51.74$. Objectif de rebond r\u00e9aliste \u00e0 62.0$ (proche de l'EMA20).",
+        "exitTime": 1796562000000,
+        "exitPrice": 62.0,
+        "exitReason": "TARGET",
+        "rNet": 1.0336,
+        "pnl": 5.747007,
+        "equityAfter": 561.783225
       }
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796561177484,
+  "generatedAt": 1796562114527,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
     "analyses": 197,
     "totalTokens": 2359965,
     "direction": {
-      "scored": 950,
-      "called": 513,
+      "scored": 955,
+      "called": 518,
       "neutral": 437,
-      "hits": 327,
-      "hitRate": 0.6374,
-      "brier": 0.2368,
+      "hits": 332,
+      "hitRate": 0.6409,
+      "brier": 0.2364,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -27155,10 +27179,10 @@
       },
       "rejected_NO_GO": {
         "count": 27,
-        "closed": 23,
+        "closed": 24,
         "wins": 5,
-        "avgR": 0.7188,
-        "totalR": 16.5314
+        "avgR": 0.6462,
+        "totalR": 15.5091
       }
     },
     "byDecision": {
@@ -27171,27 +27195,27 @@
       },
       "NO_GO": {
         "count": 34,
-        "closed": 28,
+        "closed": 29,
         "wins": 8,
-        "avgR": 0.9355,
-        "totalR": 26.1939
+        "avgR": 0.868,
+        "totalR": 25.1716
       }
     },
     "portfolio": {
-      "trades": 53,
-      "wins": 26,
-      "winRate": 0.4906,
-      "avgR": 0.2178,
-      "totalR": 11.5451,
-      "open": 5,
-      "equityMarked": 579.993043,
-      "returnPct": 15.9986
+      "trades": 54,
+      "wins": 27,
+      "winRate": 0.5,
+      "avgR": 0.2329,
+      "totalR": 12.5787,
+      "open": 4,
+      "equityMarked": 577.129297,
+      "returnPct": 15.4259
     }
   },
   "lastRun": {
-    "at": 1796561177484,
-    "status": "up-to-date",
+    "at": 1796562114527,
+    "status": "waiting",
     "error": null,
-    "barClose": 1796558400000
+    "barClose": 1796562000000
   }
 }
