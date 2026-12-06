@@ -21181,6 +21181,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position LONG d\u00e9j\u00e0 ouverte dans le portefeuille facts. Gestion de risque stricte interdisant une nouvelle exposition sur le m\u00eame actif."
+          },
+          "outcome": {
+            "retPct": 9.814,
+            "hit": false
           }
         },
         "ETHUSDT": {
@@ -21194,6 +21198,10 @@
             "action": "NONE",
             "conviction": 55,
             "reason": "Aucun trade ouvert. Malgr\u00e9 un fort potentiel de rebond technique sur le RSI 23, l'exposition existante via nos positions BTC et SOL LONG conseille la prudence et l'absence de corr\u00e9lation additionnelle."
+          },
+          "outcome": {
+            "retPct": 11.502,
+            "hit": false
           }
         },
         "XRPUSDT": {
@@ -21207,6 +21215,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Pas de trade. Risque de corr\u00e9lation trop \u00e9lev\u00e9 avec nos positions ouvertes sur BTC/SOL. Nous restons \u00e0 l'\u00e9cart en attendant une stabilisation du march\u00e9."
+          },
+          "outcome": {
+            "retPct": 9.625,
+            "hit": false
           }
         },
         "BNBUSDT": {
@@ -21220,6 +21232,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Pas de trade. Priorit\u00e9 \u00e0 la gestion globale du risque du portefeuille qui est d\u00e9j\u00e0 expos\u00e9 au rebond via BTC et SOL."
+          },
+          "outcome": {
+            "retPct": 10.412,
+            "hit": false
           }
         },
         "SOLUSDT": {
@@ -21233,6 +21249,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Position LONG d\u00e9j\u00e0 ouverte dans le portefeuille facts. Pas de nouvelle entr\u00e9e pour respecter la limite d'exposition."
+          },
+          "outcome": {
+            "retPct": 13.987,
+            "hit": false
           }
         }
       },
@@ -21818,25 +21838,126 @@
         "candidatesTokenCount": 1656,
         "totalTokenCount": 11166
       }
+    },
+    {
+      "barClose": 1796572800000,
+      "requestedAt": 1796572904162,
+      "analyzedAt": 1796572929913,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "R\u00e9union FOMC cruciale les 8-9 d\u00e9cembre avec hausse attendue de 25 pb (voire 50 pb \u00e9voqu\u00e9s par Waller). Le rapport NFP de novembre est ressorti tr\u00e8s faible (-6k emplois), mais le ch\u00f4mage baisse \u00e0 4,0 %. Le CPI de novembre est attendu le 10 d\u00e9cembre. Les actions am\u00e9ricaines restent sous pression.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "UP",
+          "probUp": 55,
+          "reason": "Le krach du 2-5 d\u00e9c (-30%) caus\u00e9 par la panique de chiffrement quantique s'est calm\u00e9 apr\u00e8s une clarification d'OpenAI/Anthropic (pas de menace imm\u00e9diate). BTC rebondit fortement de son plus bas \u00e0 40,8k. Cependant, les flux d'ETF spot ont \u00e9t\u00e9 historiquement n\u00e9gatifs en nov/d\u00e9c et la r\u00e9sistance \u00e0 47-48k (EMA20) limite la hausse.",
+          "risks": "Incertitude macro avant le FOMC, flux sortants continus des ETF, et 32k BTC d\u00e9pos\u00e9s sur Binance pr\u00eats \u00e0 \u00eatre vendus.",
+          "price0": 46391.8,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position longue d\u00e9j\u00e0 ouverte (entr\u00e9e 42245.6, stop 41200, cible 48500), aucun nouveau trade n'est ouvert conform\u00e9ment aux r\u00e8gles."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "UP",
+          "probUp": 53,
+          "reason": "Rebond technique depuis le support \u00e0 1242$. Les d\u00e9veloppeurs d'Ethereum ont retir\u00e9 FOCIL de la mise \u00e0 niveau Hegota pour se concentrer sur la s\u00e9curit\u00e9 post-quantique (lancement de pq-devnet-2 le 8 d\u00e9c). La Fondation a vendu 2800 ETH pr\u00e8s de 1500$, et les flux d'ETF restent n\u00e9gatifs, plafonnant la reprise sous l'EMA20 (1455$).",
+          "risks": "Pression de vente de la Fondation, faiblesse des ETF spot, et risque de rechuter sous les 1383$ (Peter Brandt).",
+          "price0": 1435.39,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Forte volatilit\u00e9 post-krach et r\u00e9union de la Fed imminente. Prudence maximale conseill\u00e9e, pas de nouveau trade."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "XRP rebondit de son plus bas annuel de 0,643$. Brad Garlinghouse a avanc\u00e9 l'\u00e9ch\u00e9ance de protection quantique du XRP Ledger \u00e0 2027 (au lieu de 2028). Cependant, les validateurs ont suspendu le lancement du protocole de pr\u00eat en raison de probl\u00e8mes math\u00e9matiques de derni\u00e8re minute, ce qui freine la reprise fondamentale.",
+          "risks": "Retard du protocole de pr\u00eat, ventes techniques sous l'EMA200, et incertitude g\u00e9n\u00e9rale du march\u00e9.",
+          "price0": 0.7779,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Le report du lancement du protocole de pr\u00eat XRPL et l'incertitude macro\u00e9conomique justifient de rester \u00e0 l'\u00e9cart."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "UP",
+          "probUp": 56,
+          "reason": "Rebond solide depuis le support de 398$. Binance a engag\u00e9 10M$ pour la recherche post-quantique et ajuste ses cold wallets. Le hard fork 'Jenner' est pr\u00e9vu le 8 d\u00e9cembre sur le r\u00e9seau principal, introduisant le standard de conformit\u00e9 CAS20 pour les stablecoins et RWA, ce qui soutient la demande \u00e0 court terme.",
+          "risks": "D\u00e9placements de fonds visibles de cold wallets Binance pouvant effrayer le d\u00e9tail, et rejet potentiel sous l'EMA20 \u00e0 466$.",
+          "price0": 456.94,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Bien que le hard fork Jenner soit un catalyseur positif, la volatilit\u00e9 du march\u00e9 avant le FOMC incite \u00e0 la prudence."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "UP",
+          "probUp": 58,
+          "reason": "SOL montre la plus forte reprise du top 5 (+13.99% en 24h) suite \u00e0 la stabilisation globale. La mise \u00e0 niveau Solana 2.0 est toujours attendue pour d\u00e9cembre 2026. Techniquement, SOL teste sa r\u00e9sistance imm\u00e9diate \u00e0 62$ (EMA20 \u00e0 61.5$). Les d\u00e9blocages \u00e0 venir d'actifs de l'\u00e9cosyst\u00e8me (comme TRUMP/PUMP) maintiennent l'activit\u00e9.",
+          "risks": "Risque de rejet sous l'EMA20 et d\u00e9blocages de jetons \u00e9cosyst\u00e9miques de 32M$ en d\u00e9cembre.",
+          "price0": 61.69,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est d\u00e9j\u00e0 active (entr\u00e9e 54.13, cible 64.0), aucun nouveau trade n'est initi\u00e9."
+          }
+        }
+      },
+      "queries": [
+        "\"bitcoin\" news \"december 2026\"",
+        "crypto market news december 2026",
+        "federal reserve meeting december 2026",
+        "US CPI jobs report december 2026",
+        "\"solana\" OR \"SOL\" news \"december 2026\"",
+        "\"ethereum\" OR \"ETH\" news \"december 2026\"",
+        "\"XRP\" OR \"ripple\" news \"december 2026\"",
+        "\"binance coin\" OR \"BNB\" news \"december 2026\""
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4028,
+        "candidatesTokenCount": 1284,
+        "totalTokenCount": 11960
+      }
     }
   ],
   "attempts": {
-    "1796544000000": 1,
-    "1796558400000": 1
+    "1796558400000": 1,
+    "1796572800000": 1
   },
-  "generatedAt": 1796571967629,
+  "generatedAt": 1796572904162,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 183,
-    "totalTokens": 2104281,
+    "analyses": 184,
+    "totalTokens": 2116241,
     "direction": {
-      "scored": 885,
-      "called": 447,
+      "scored": 890,
+      "called": 452,
       "neutral": 438,
       "hits": 260,
-      "hitRate": 0.5817,
-      "brier": 0.2434,
+      "hitRate": 0.5752,
+      "brier": 0.2432,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -21892,15 +22013,15 @@
       "avgR": 0.2656,
       "totalR": 13.8104,
       "open": 2,
-      "equityMarked": 606.525606,
-      "returnPct": 21.3051
+      "equityMarked": 604.509999,
+      "returnPct": 20.902
     }
   },
   "lastRun": {
-    "at": 1796571967629,
-    "status": "up-to-date",
+    "at": 1796572904162,
+    "status": "ok",
     "error": null,
-    "barClose": 1796558400000
+    "barClose": 1796572800000
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -21919,9 +22040,9 @@
         "conviction": 75,
         "reason": "Achat tactique de capitulation. Le ratio R/R est tr\u00e8s favorable avec un stop plac\u00e9 juste sous le point bas du flash crash (41,6k$) et un objectif de rebond \u00e0 48,5k$.",
         "exitBy": 1796659200000,
-        "lastBar": 1796544000000,
-        "markR": 4.2698,
-        "markPrice": 46710.1
+        "lastBar": 1796558400000,
+        "markR": 3.9471,
+        "markPrice": 46372.7
       },
       {
         "id": "SOLUSDT-1796472000000",
@@ -21936,9 +22057,9 @@
         "conviction": 72,
         "reason": "Achat de survente sur un actif leader \u00e0 fort b\u00eata. Stop serr\u00e9 sous le plus bas r\u00e9cent (51,7$) et cible de rebond \u00e0 64$ pour viser l'EMA20 de court terme.",
         "exitBy": 1796659200000,
-        "lastBar": 1796544000000,
-        "markR": 2.4345,
-        "markPrice": 61.75
+        "lastBar": 1796558400000,
+        "markR": 2.4026,
+        "markPrice": 61.65
       }
     ],
     "trades": [
