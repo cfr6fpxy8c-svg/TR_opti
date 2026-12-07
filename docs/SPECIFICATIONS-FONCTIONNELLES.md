@@ -282,7 +282,8 @@ l'exécution la suit, ne la modifie jamais, et une panne de Binance n'a aucun ef
 
 - **Environnement** : compte de démonstration Binance des contrats perpétuels USDT (fonds fictifs). Aucun accès
   au compte réel n'est possible : seule l'adresse de démonstration est autorisée.
-- **Taille** : 10 fois la simulation (équivalent d'un capital de 5 000 USDT), pour rester loin des minimums de Binance.
+- **Taille** : identique à la simulation (capital de 500), soit la taille du futur compte réel : on teste les vrais
+  arrondis et minimums de Binance. L'écart est mesuré en R, donc indépendant d'un léger arrondi de quantité.
   Un ordre sous le minimum ou au-dessus de 10 000 USDT n'est pas copié ; le motif est affiché.
 - **Copie** : chaque nouvelle position de la simulation (4H ou renfort 1H) est ouverte au passage suivant du moteur
   (environ 1 minute après l'ouverture de la bougie), avec un stop posé chez Binance au niveau du stop simulé.
