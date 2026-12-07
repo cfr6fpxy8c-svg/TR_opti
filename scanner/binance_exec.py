@@ -207,6 +207,24 @@ def _order_fill(order: dict | None) -> dict:
     return {"price": float(order.get("avgPrice") or 0), "qty": float(order["executedQty"]), "orderId": order.get("orderId")}
 
 
+def resolve_fill(client, symbol: str, order: dict | None, attempts: int = 4, sleep=time.sleep) -> dict:
+    """Executed price of a filled order. The demo environment may answer avgPrice "0.0" for a
+    FILLED market order: the price is then read back from the order, then from the trade history."""
+    fill = _order_fill(order)
+    if not fill or fill["price"] > 0:
+        return fill
+    for i in range(attempts):
+        again = _order_fill(client.query_order(symbol, order_id=fill["orderId"]))
+        if again.get("price", 0) > 0:
+            return {**fill, "price": again["price"]}
+        trades = _fill_summary(client.fills(symbol, fill["orderId"]))
+        if trades.get("price", 0) > 0:
+            return {**fill, "price": trades["price"]}
+        if i + 1 < attempts:
+            sleep(1)
+    raise ExecError(f"{symbol}: executed price of order {fill['orderId']} not available")
+
+
 def new_state(now_ms: int, cfg: Config) -> dict:
     return {"version": STATE_VERSION, "mode": "testnet", "source": SOURCE, "startedAt": now_ms,
             "scale": float(cfg.get("executionTestnet.scale")), "legs": [], "closed": [], "events": [],
@@ -303,7 +321,7 @@ class Mirror:
             st["leverageSet"].append(sym)
         cid = client_id(leg_id, "in")
         order = self.c.query_order(sym, cid) or self.c.market_order(sym, "BUY" if buy else "SELL", str(qty), cid, False)
-        fill = _order_fill(order)
+        fill = resolve_fill(self.c, sym, order)
         if not fill:
             raise ExecError(f"entry {cid} not filled (status {order.get('status')})")
         leg.update(entryOrderId=fill["orderId"], entryFill=fill["price"], qty=fill["qty"], stopId=client_id(leg_id, "sl"),
@@ -345,14 +363,17 @@ class Mirror:
         cid = client_id(leg["id"], "out")
         side = "SELL" if leg["side"] == "LONG" else "BUY"
         order = self.c.query_order(leg["symbol"], cid) or self.c.market_order(leg["symbol"], side, leg["qtyText"], cid, True)
-        fill = _order_fill(order)
+        fill = resolve_fill(self.c, leg["symbol"], order)
         if not fill:
             raise ExecError(f"exit {cid} not filled (status {order.get('status')})")
         self._close(st, leg, fill, trade, reason, exit_delay=(self.now - trade["exitTime"]) if trade else None)
 
     def _stopped_by_exchange(self, st: dict, leg: dict, algo: dict, sim_still_open: bool) -> None:
         order_id = algo.get("actualOrderId") or algo.get("orderId")
-        fill = _order_fill(self.c.query_order(leg["symbol"], order_id=order_id)) if order_id else {}
+        try:
+            fill = resolve_fill(self.c, leg["symbol"], self.c.query_order(leg["symbol"], order_id=order_id)) if order_id else {}
+        except ExecError:
+            fill = {}
         if not fill:
             fill = {"price": float(algo.get("triggerPrice") or leg["simStop"]), "qty": leg["qty"], "orderId": order_id,
                     "estimated": True}
@@ -469,39 +490,51 @@ def run(cfg: Config, client: TestnetClient | None = None, now_ms: int | None = N
     return st
 
 
-def smoke_test(client: TestnetClient, log=print, symbol: str = "BTCUSDT") -> bool:
-    """Exercise every route once on the demo account with the minimum size, then flatten. Writes nothing."""
+def smoke_test(client: TestnetClient, log=print, symbol: str = "BTCUSDT", flatten: bool = False) -> bool:
+    """Exercise every route once on the demo account with the minimum size, then flatten. Writes nothing.
+
+    ``flatten`` first closes a leftover position on ``symbol`` (only before the copy is activated)."""
     tag = f"smoke{int(time.time())}"
     client.sync_time()
     log(f"horloge recalee ({client.offset_ms} ms), mode hedge: {client.hedge_mode()}")
     r = symbol_rules(client.exchange_info(), symbol)
     bal = next((b for b in client.balance() if b.get("asset") == "USDT"), {})
     log(f"solde test USDT: {bal.get('balance')} | regles {symbol}: {r}")
-    before = {p["symbol"]: float(p.get("positionAmt", 0)) for p in client.positions()}.get(symbol, 0.0)
-    if before:
-        log(f"position {symbol} deja ouverte ({before}) : test annule pour ne rien perturber")
+    position = lambda: {p["symbol"]: float(p.get("positionAmt", 0)) for p in client.positions()}.get(symbol, 0.0)
+    before = position()
+    if before and not flatten:
+        log(f"position {symbol} deja ouverte ({before}) : test annule ; relancer avec --flatten pour la fermer")
         return False
+    if before:
+        left = _round(abs(before), r["step"])
+        done = resolve_fill(client, symbol, client.market_order(symbol, "SELL" if before > 0 else "BUY", str(left),
+                                                                 client_id(tag, "flat"), True))
+        log(f"position restante {before} fermee a {done.get('price')} ; position maintenant {position()}")
     qty = max(_round(r["minQty"], r["step"]), _round(1.2 * r["minNotional"] / client.price(symbol), r["step"]) + Decimal(r["step"]))
-    order = client.market_order(symbol, "BUY", str(qty), client_id(tag, "in"), False)
-    price = float(order.get("avgPrice") or 0)
-    log(f"achat {qty} {symbol} execute a {price} (ordre {order.get('orderId')}, statut {order.get('status')})")
-    sid = client_id(tag, "sl")
-    ok = True
+    ok = False
     try:
-        client.stop_order(symbol, "SELL", str(qty), str(_round(price * 0.9, r["tick"])), sid)
+        fill = resolve_fill(client, symbol, client.market_order(symbol, "BUY", str(qty), client_id(tag, "in"), False))
+        log(f"achat {qty} {symbol} execute a {fill['price']} (ordre {fill['orderId']})")
+        sid = client_id(tag, "sl")
+        client.stop_order(symbol, "SELL", str(qty), str(_round(fill["price"] * 0.9, r["tick"])), sid)
         open_ids = {o.get("clientAlgoId") for o in client.open_stops()}
         algo = client.query_stop(sid) or {}
-        log(f"stop pose: present dans les ordres ouverts={sid in open_ids}, statut={algo.get('algoStatus')}")
-        ok = sid in open_ids
+        log(f"stop pose a {_round(fill['price'] * 0.9, r['tick'])}: present dans les ordres ouverts={sid in open_ids}, "
+            f"statut={algo.get('algoStatus')}")
         client.cancel_stop(sid)
         log(f"stop annule: statut={(client.query_stop(sid) or {}).get('algoStatus')}")
-    except ExecError as exc:
-        ok = False
-        log(f"ERREUR stop: {exc}")
-    out = client.market_order(symbol, "SELL", str(qty), client_id(tag, "out"), True)
-    fills = _fill_summary(client.fills(symbol, out.get("orderId")))
-    after = {p["symbol"]: float(p.get("positionAmt", 0)) for p in client.positions()}.get(symbol, 0.0)
-    log(f"vente {qty} a {fills.get('price')} | frais {fills.get('commission')} USDT | position finale {after}")
+        ok = sid in open_ids
+    except Exception as exc:  # report everything, then always flatten below
+        log(f"ERREUR: {type(exc).__name__}: {exc}")
+    finally:
+        left = position()
+        if left:
+            out = resolve_fill(client, symbol, client.market_order(symbol, "SELL" if left > 0 else "BUY",
+                                                                    str(_round(abs(left), r["step"])), client_id(tag, "out"), True))
+            fills = _fill_summary(client.fills(symbol, out["orderId"]))
+            log(f"vente {abs(left)} a {out['price']} | frais {fills.get('commission')} USDT")
+    after = position()
+    log(f"position finale {symbol}: {after} | test {'REUSSI' if ok and after == 0.0 else 'ECHOUE'}")
     return ok and after == 0.0
 
 
@@ -512,13 +545,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="read Binance and print the plan, place nothing")
     parser.add_argument("--smoke-test", action="store_true",
                         help="one minimum-size order + stop + cancel + close on the demo account, then exit")
+    parser.add_argument("--flatten", action="store_true",
+                        help="with --smoke-test: first close a leftover BTCUSDT position (before activation only)")
     args = parser.parse_args(argv)
     if args.smoke_test:
         key, secret = load_keys(None, args.keys_file)
         try:
-            return 0 if smoke_test(TestnetClient(key, secret)) else 1
-        except ExecError as exc:
-            print(f"smoke test failed: {exc}", file=sys.stderr)
+            return 0 if smoke_test(TestnetClient(key, secret), flatten=args.flatten) else 1
+        except Exception as exc:
+            print(f"smoke test failed: {type(exc).__name__}: {exc}")
             return 1
     cfg = Config.load(args.config)
     problems = cfg.validate()

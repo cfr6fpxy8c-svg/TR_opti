@@ -38,9 +38,10 @@ def run_job(gcp: Gcp, cfg: Config, log=print, client=None, now_ms=None) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke-test", action="store_true")
+    parser.add_argument("--flatten", action="store_true")
     args = parser.parse_args(argv)
     if args.smoke_test:
-        return binance_exec.main(["--smoke-test"])
+        return binance_exec.main(["--smoke-test", *(["--flatten"] if args.flatten else [])])
     cfg = Config.load()
     problems = cfg.validate()
     if problems:

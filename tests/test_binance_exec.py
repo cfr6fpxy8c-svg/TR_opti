@@ -21,8 +21,9 @@ INFO = {"symbols": [{"symbol": s, "filters": [
 
 
 class FakeBinance:
-    def __init__(self, price=100.0, hedge=False, reject_stop=False):
-        self.price, self.hedge, self.reject_stop = price, hedge, reject_stop
+    def __init__(self, price=100.0, hedge=False, reject_stop=False, zero_avg=False):
+        self.px, self.hedge, self.reject_stop, self.zero_avg = price, hedge, reject_stop, zero_avg
+        self.offset_ms = 0
         self.orders, self.algos, self.pos, self.calls = {}, {}, {}, []
 
     def sync_time(self): pass
@@ -37,9 +38,12 @@ class FakeBinance:
     def market_order(self, symbol, side, qty, cid, reduce_only):
         self.calls.append(("market", symbol, side, qty, reduce_only))
         oid = len(self.orders) + 1
-        self.orders[cid] = {"orderId": oid, "status": "FILLED", "avgPrice": str(self.price), "executedQty": qty}
+        self.orders[cid] = {"orderId": oid, "status": "FILLED", "avgPrice": str(self.px), "executedQty": qty}
         self.pos[symbol] = round(self.pos.get(symbol, 0) + (float(qty) if side == "BUY" else -float(qty)), 9)
-        return self.orders[cid]
+        return {**self.orders[cid], "avgPrice": "0.0"} if self.zero_avg else self.orders[cid]
+
+    def price(self, symbol):
+        return self.px
 
     def query_order(self, symbol, cid=None, order_id=None):
         if cid:
@@ -60,7 +64,7 @@ class FakeBinance:
 
     def trigger(self, cid, price):
         a = self.algos[cid]
-        self.price = price
+        self.px = price
         order = self.market_order(a["symbol"], a["side"], a["qty"], cid + "x", True)
         a.update(algoStatus="FINISHED", actualOrderId=order["orderId"])
 
@@ -149,7 +153,7 @@ def test_simulated_exit_cancels_the_stop_and_closes_reduce_only(store):
     store(paper(), ex, T0)
     p = pos()
     store(paper([p]), ex, T0 + H)
-    ex.price = 106.0
+    ex.px = 106.0
     trade = {"id": p["id"], "exitPrice": 105.0, "exitReason": "TRAIL", "exitTime": T0 + 5 * H, "rNet": 2.4}
     st = store(paper(trades4=[trade]), ex, T0 + 5 * H + 60_000)
     assert ("cancel", st["closed"][0]["stopId"]) in ex.calls
@@ -215,3 +219,21 @@ def test_config_is_validated():
     errors = cfg(scale=0, maxOrderNotionalUsdt=-1, leverage=50).validate()
     assert sum("executionTestnet" in e for e in errors) == 3
     assert not [e for e in Config.load().validate() if "executionTestnet" in e]
+
+
+def test_zero_average_price_from_the_demo_is_read_back_from_the_trades(store):
+    ex = FakeBinance(zero_avg=True)
+    store(paper(), ex, T0)
+    st = store(paper([pos()]), ex, T0 + H)
+    assert st["legs"][0]["entryFill"] == 100.0
+    assert ("stop", "BTCUSDT", "SELL", "5.000", "98.0") in [c[:5] for c in ex.calls]
+
+
+def test_smoke_test_flattens_a_leftover_and_always_closes_its_own_position():
+    logs = []
+    ex = FakeBinance(zero_avg=True)
+    ex.pos["BTCUSDT"] = 0.002
+    assert bx.smoke_test(ex, log=logs.append) is False and ex.pos["BTCUSDT"] == 0.002
+    assert bx.smoke_test(ex, log=logs.append, flatten=True) is True and ex.pos["BTCUSDT"] == 0
+    failing = FakeBinance(zero_avg=True, reject_stop=True)
+    assert bx.smoke_test(failing, log=logs.append) is False and failing.pos["BTCUSDT"] == 0
