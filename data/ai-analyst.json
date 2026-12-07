@@ -19211,7 +19211,11 @@
             "decision": "GO",
             "probTarget": 65,
             "reason": "Le breakout baissier de l'EMA200 4H est soutenu par un volume tr\u00e8s \u00e9lev\u00e9 (4.91), une forte dynamique baissi\u00e8re g\u00e9n\u00e9rale et un sentiment d'Extreme Fear.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": 3.4855,
+              "exitReason": "TRAIL"
+            }
           },
           "trade": {
             "action": "NONE",
@@ -19263,7 +19267,11 @@
             "decision": "GO",
             "probTarget": 61,
             "reason": "La cassure de 0.9205 s'accompagne d'un volume correct (3.43) et d'un sentiment g\u00e9n\u00e9ral de march\u00e9 d'extr\u00eame panique.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": 3.1753,
+              "exitReason": "TRAIL"
+            }
           },
           "trade": {
             "action": "NONE",
@@ -21546,6 +21554,10 @@
             "action": "NONE",
             "conviction": 65,
             "reason": "Nous d\u00e9tenons d\u00e9j\u00e0 une position LONG ouverte entr\u00e9e \u00e0 42245.6."
+          },
+          "outcome": {
+            "retPct": 8.757,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -21559,6 +21571,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Le march\u00e9 est instable avant le FOMC (8-9 d\u00e9c) et l'IPC (10 d\u00e9c). L'absence de catalyseur haussier clair nous incite \u00e0 rester \u00e0 l'\u00e9cart."
+          },
+          "outcome": {
+            "retPct": 6.262,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -21572,6 +21588,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Tendance fortement baissi\u00e8re et report de l'activation DeFi du XRPL. Mieux vaut rester neutre."
+          },
+          "outcome": {
+            "retPct": 5.397,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -21585,6 +21605,10 @@
             "action": "NONE",
             "conviction": 55,
             "reason": "Le hard fork Jenner le 8 d\u00e9c pourrait stimuler BNB, mais la proximit\u00e9 de la r\u00e9union Fed conseille la prudence face aux risques."
+          },
+          "outcome": {
+            "retPct": 5.266,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -21598,6 +21622,10 @@
             "action": "NONE",
             "conviction": 65,
             "reason": "Nous d\u00e9tenons d\u00e9j\u00e0 une position LONG ouverte entr\u00e9e \u00e0 54.13."
+          },
+          "outcome": {
+            "retPct": 4.101,
+            "hit": null
           }
         }
       },
@@ -22280,34 +22308,135 @@
         "candidatesTokenCount": 1592,
         "totalTokenCount": 12338
       }
+    },
+    {
+      "barClose": 1796630400000,
+      "requestedAt": 1796630504411,
+      "analyzedAt": 1796630529688,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "FOMC les 8-9 d\u00e9c. : hausse de taux de 25 pb attendue \u00e0 4,00-4,25% malgr\u00e9 un rapport de l'emploi d\u00e9cevant (-6k NFP). IPC de novembre publi\u00e9 le 10 d\u00e9c. Les march\u00e9s restent tr\u00e8s volatils et prudents face \u00e0 ce resserrement mon\u00e9taire.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "UP",
+          "probUp": 55,
+          "reason": "Rebond technique apr\u00e8s un plongeon vers 41k$ caus\u00e9 par des craintes quant aux risques de l'IA/quantique sur le chiffrement des vieux portefeuilles. La stabilisation suite aux clarifications des labos d'IA soutient la hausse actuelle. Cependant, la tendance globale reste baissi\u00e8re sous l'EMA50 (53k$) avec le FOMC en ligne de mire.",
+          "risks": "La r\u00e9union du FOMC le 9 d\u00e9c. et l'IPC le 10 d\u00e9c. pourraient relancer la volatilit\u00e9. R\u00e9sistance forte entre 48,5k$ et 50k$.",
+          "price0": 47844.6,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position longue d\u00e9j\u00e0 ouverte, qui expire \u00e0 16:00 UTC aujourd'hui. Pas de nouvelle entr\u00e9e pour le moment."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Brebis galeuse du march\u00e9 avec 10 semaines cons\u00e9cutives de sorties nettes sur les ETF spot (365M$ retir\u00e9s la semaine derni\u00e8re, dont BlackRock ETHA). Le rebond technique actuel s'est fait sur l'EMA20, mais la sous-performance relative par rapport au BTC persiste en raison de cette pression vendeuse institutionnelle constante.",
+          "risks": "Continuation des sorties d'ETF spot. R\u00e9sistance de l'EMA50 \u00e0 1551$ et risques macro\u00e9conomiques (FOMC).",
+          "price0": 1488.97,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La forte pression vendeuse sur les ETF spot et la tendance globale baissi\u00e8re incitent \u00e0 la prudence. Pas de configuration d'achat claire avant le FOMC."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "UP",
+          "probUp": 58,
+          "reason": "XRP montre une r\u00e9silience relative, soutenu par un brevet de Bank of America mentionnant explicitement le XRPL pour un syst\u00e8me d'identit\u00e9 en r\u00e9alit\u00e9 mixte, ainsi que des flux entrants nets sur les ETF spot de 2,8M$ la semaine derni\u00e8re. De plus, Ripple progresse sur des solutions post-quantiques (rotations de cl\u00e9s test\u00e9es avec succ\u00e8s sur AlphaNet).",
+          "risks": "Rejet sous la r\u00e9sistance cl\u00e9 de l'EMA50 (0,855$). Volatilit\u00e9 attendue li\u00e9e aux d\u00e9cisions macro de la Fed.",
+          "price0": 0.7889,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Malgr\u00e9 les catalyseurs positifs (brevet BoA, flux ETF), le march\u00e9 global reste sous pression macro. Mieux vaut attendre la d\u00e9cision du FOMC."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 53,
+          "reason": "Catalyseur majeur demain (8 d\u00e9c.) avec le hard fork Jenner, introduisant le standard de conformit\u00e9 CAS20 pour les stablecoins/RWA et un 'Payment Lane' (5% du gaz r\u00e9serv\u00e9). De plus, BNB Chain a publi\u00e9 une feuille de route post-quantique rassurante (BEP-713). BNB rebondit sur un support de long terme vers 400$.",
+          "risks": "Risque de 'sell the news' apr\u00e8s la mise \u00e0 niveau Jenner. Pression macro globale avant le FOMC.",
+          "price0": 462.99,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "L'impl\u00e9mentation de Jenner demain pourrait provoquer de la volatilit\u00e9. \u00c9viter de s'exposer juste avant cet \u00e9v\u00e9nement et le FOMC."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Rebondit sur le support des 52$, soutenu par des propositions post-quantiques d'Anatoly Yakovenko (multisig 2-of-3 test\u00e9 avec Falcon-512) et une part de march\u00e9 dominante de 42% sur le trading d'actions on-chain. Cependant, des flux sortants sur les ETF (5,4M$) et des transferts majeurs de SOL (53M$) li\u00e9s au pr\u00e9sident de Forward Industries vers des desks de trading freinent la hausse.",
+          "risks": "Pression de vente de grands d\u00e9tenteurs (Samani/Forward Industries) et r\u00e9sistance forte vers 66$.",
+          "price0": 61.68,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position longue d\u00e9j\u00e0 ouverte qui expire aujourd'hui \u00e0 16:00 UTC. Pas de nouvelle entr\u00e9e pour pr\u00e9server le capital."
+          }
+        }
+      },
+      "queries": [
+        "crypto news December 7 2026",
+        "bitcoin price December 2026",
+        "fomc meeting december 2026",
+        "cpi release december 2026",
+        "\"ETH\" ETF flows December 2026",
+        "\"XRP\" news December 7 2026",
+        "\"BNB\" news December 2026",
+        "\"SOL\" news December 2026"
+      ],
+      "sources": [],
+      "grounding": {
+        "keys": [
+          "retrievalMetadata",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4032,
+        "candidatesTokenCount": 1249,
+        "totalTokenCount": 11122
+      }
     }
   ],
   "attempts": {
-    "1796601600000": 1,
-    "1796616000000": 1
+    "1796616000000": 1,
+    "1796630400000": 1
   },
-  "generatedAt": 1796629574555,
+  "generatedAt": 1796630504411,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 187,
-    "totalTokens": 2153183,
+    "analyses": 188,
+    "totalTokens": 2164305,
     "direction": {
-      "scored": 905,
+      "scored": 910,
       "called": 453,
-      "neutral": 452,
+      "neutral": 457,
       "hits": 261,
       "hitRate": 0.5762,
-      "brier": 0.2434,
+      "brier": 0.2433,
       "brierRandom": 0.25
     },
     "breakouts": {
       "taken_GO": {
         "count": 11,
-        "closed": 8,
-        "wins": 4,
-        "avgR": 1.673,
-        "totalR": 13.3839
+        "closed": 10,
+        "wins": 6,
+        "avgR": 2.0045,
+        "totalR": 20.0447
       },
       "taken_NO_GO": {
         "count": 4,
@@ -22334,10 +22463,10 @@
     "byDecision": {
       "GO": {
         "count": 22,
-        "closed": 19,
-        "wins": 8,
-        "avgR": 1.2749,
-        "totalR": 24.2238
+        "closed": 21,
+        "wins": 10,
+        "avgR": 1.4707,
+        "totalR": 30.8846
       },
       "NO_GO": {
         "count": 16,
@@ -22354,15 +22483,15 @@
       "avgR": 0.2656,
       "totalR": 13.8104,
       "open": 2,
-      "equityMarked": 612.728743,
-      "returnPct": 22.5457
+      "equityMarked": 613.964482,
+      "returnPct": 22.7929
     }
   },
   "lastRun": {
-    "at": 1796629574555,
-    "status": "up-to-date",
+    "at": 1796630504411,
+    "status": "ok",
     "error": null,
-    "barClose": 1796616000000
+    "barClose": 1796630400000
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -22381,9 +22510,9 @@
         "conviction": 75,
         "reason": "Achat tactique de capitulation. Le ratio R/R est tr\u00e8s favorable avec un stop plac\u00e9 juste sous le point bas du flash crash (41,6k$) et un objectif de rebond \u00e0 48,5k$.",
         "exitBy": 1796659200000,
-        "lastBar": 1796601600000,
-        "markR": 5.3739,
-        "markPrice": 47864.6
+        "lastBar": 1796616000000,
+        "markR": 5.521,
+        "markPrice": 48018.4
       },
       {
         "id": "SOLUSDT-1796472000000",
@@ -22398,9 +22527,9 @@
         "conviction": 72,
         "reason": "Achat de survente sur un actif leader \u00e0 fort b\u00eata. Stop serr\u00e9 sous le plus bas r\u00e9cent (51,7$) et cible de rebond \u00e0 64$ pour viser l'EMA20 de court terme.",
         "exitBy": 1796659200000,
-        "lastBar": 1796601600000,
-        "markR": 2.4217,
-        "markPrice": 61.71
+        "lastBar": 1796616000000,
+        "markR": 2.492,
+        "markPrice": 61.93
       }
     ],
     "trades": [

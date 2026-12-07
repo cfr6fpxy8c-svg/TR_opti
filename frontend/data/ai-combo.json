@@ -22027,7 +22027,11 @@
             "decision": "GO",
             "probTarget": 65,
             "reason": "Volume massif \u00e0 la cassure (4.91) validant le momentum baissier. Le contexte fondamental de panique et la macro hawkish soutiennent la continuation.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": 3.4855,
+              "exitReason": "TRAIL"
+            }
           },
           "breakout1h": null,
           "outcome": {
@@ -22086,7 +22090,11 @@
             "decision": "GO",
             "probTarget": 62,
             "reason": "La rupture des 0.92$ est valid\u00e9e par le revers technique de l'XRPL (XLS-65/66) et un volume \u00e9lev\u00e9 de 3.4x, ouvrant la voie vers les supports inf\u00e9rieurs.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": 3.1753,
+              "exitReason": "TRAIL"
+            }
           },
           "breakout1h": null,
           "outcome": {
@@ -25853,7 +25861,11 @@
             "reason": "Une position longue est d\u00e9j\u00e0 ouverte \u00e0 44538,8$. Nous conservons cette position existante sans en ouvrir de nouvelle conform\u00e9ment aux r\u00e8gles."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 8.757,
+            "hit": true
+          }
         },
         "ETHUSDT": {
           "direction": "NEUTRAL",
@@ -25867,7 +25879,11 @@
             "reason": "Position longue d\u00e9j\u00e0 active ouverte \u00e0 1319,26$. Pas de nouveau trade afin d'\u00e9viter la surexposition sur un actif d\u00e9j\u00e0 d\u00e9tenu."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 6.262,
+            "hit": null
+          }
         },
         "XRPUSDT": {
           "direction": "UP",
@@ -25881,7 +25897,11 @@
             "reason": "Position longue d\u00e9j\u00e0 ouverte \u00e0 0,7338$. Nous suivons les r\u00e8gles du portefeuille en maintenant cette position sans en ajouter d'autre."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 5.397,
+            "hit": true
+          }
         },
         "BNBUSDT": {
           "direction": "NEUTRAL",
@@ -25895,7 +25915,11 @@
             "reason": "Nous d\u00e9tenons d\u00e9j\u00e0 une position longue initi\u00e9e \u00e0 424,74$. Pas de nouvelle entr\u00e9e pour respecter la gestion de risque."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 5.266,
+            "hit": null
+          }
         },
         "SOLUSDT": {
           "direction": "UP",
@@ -25909,7 +25933,11 @@
             "reason": "Position longue existante active depuis 56,52$. Aucun nouveau trade n'est ouvert sur SOL."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 4.101,
+            "hit": true
+          }
         }
       },
       "queries": [
@@ -26678,10 +26706,167 @@
         "candidatesTokenCount": 1457,
         "totalTokenCount": 11940
       }
+    },
+    {
+      "barClose": 1796630400000,
+      "requestedAt": 1796630542473,
+      "analyzedAt": 1796630573059,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "La Fed se r\u00e9unit les 8-9 d\u00e9c. avec une hausse attendue de 25 pb (95%), bien que l'inflation persistante fasse craindre 50 pb. Les chiffres de l'emploi du 4 d\u00e9c. \u00e9taient d\u00e9cevants (-6k jobs). Le march\u00e9 crypto rebondit apr\u00e8s la panique sur la s\u00e9curit\u00e9 quantique, d\u00e9sormais jug\u00e9e exag\u00e9r\u00e9e \u00e0 court terme.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "UP",
+          "probUp": 55,
+          "reason": "Rebond de 17% depuis le plus bas de samedi ($40,7k). La panique li\u00e9e aux r\u00e9v\u00e9lations d'OpenAI/Anthropic sur la cryptographie s'att\u00e9nue apr\u00e8s des clarifications rassurantes et l'annonce d'un plan de r\u00e9sistance quantique pour janvier. Glassnode note des achats au comptant (spot) agressifs.",
+          "risks": "La r\u00e9union de la Fed (8-9 d\u00e9c.) et l'inflation persistante maintiennent une forte pression macro\u00e9conomique.",
+          "price0": 47844.6,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est d\u00e9j\u00e0 ouverte dans notre portefeuille papier, emp\u00eachant toute nouvelle entr\u00e9e sur cet actif selon les r\u00e8gles."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "UP",
+          "probUp": 52,
+          "reason": "Rebond au-dessus de $1450 apr\u00e8s une baisse brutale. La Fondation Ethereum a \u00e9mis une alerte de s\u00e9curit\u00e9 urgente le 6 d\u00e9c. conseillant de retirer $490M de Tornado Cash suite \u00e0 des failles math\u00e9matiques (BN254), bien que les portefeuilles standards ne soient pas affect\u00e9s. Le rebond reste fragile.",
+          "risks": "Incertitude macro avant le FOMC, alerte de s\u00e9curit\u00e9 sur les preuves ZK (BN254) et dynamique baissi\u00e8re \u00e0 moyen terme.",
+          "price0": 1488.97,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de signal clair. L'alerte de s\u00e9curit\u00e9 de la Fondation Ethereum sur les courbes BN254 et l'imminence de la r\u00e9union de la Fed incitent \u00e0 la prudence."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "UP",
+          "probUp": 50,
+          "reason": "Rebond technique depuis les plus bas \u00e0 $0,64, mais XRP reste sous pression. RippleX a retir\u00e9 ses votes pour l'amendement de pr\u00eat (LendingProtocol) sur le XRP Ledger apr\u00e8s la d\u00e9couverte de failles de derni\u00e8re minute, repoussant le lancement pr\u00e9vu. De plus, XRP manque de roadmap quantique.",
+          "risks": "Reports techniques sur l'XRPL, absence de plan quantique face au FUD et d\u00e9cisions \u00e0 venir de la Fed.",
+          "price0": 0.7889,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Une position longue est d\u00e9j\u00e0 ouverte dans notre portefeuille papier, emp\u00eachant toute nouvelle entr\u00e9e sur cet actif selon les r\u00e8gles."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "UP",
+          "probUp": 53,
+          "reason": "La mise \u00e0 niveau majeure 'Jenner' est pr\u00e9vue demain (8 d\u00e9c.), apportant la norme de conformit\u00e9 CAS20 et des Payment Lanes. BNB Chain a \u00e9galement publi\u00e9 sa roadmap post-quantique (BEP-713) avec un testnet pr\u00e9vu pour janvier 2027. Rebond technique en cours sur des niveaux survendus.",
+          "risks": "Risques d'ex\u00e9cution lors du hard fork Jenner demain, coupl\u00e9s \u00e0 la volatilit\u00e9 macro\u00e9conomique li\u00e9e au FOMC.",
+          "price0": 462.99,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Bien que le hard fork Jenner soit un catalyseur positif, l'incertitude entourant le FOMC de demain rend le ratio risque-r\u00e9compense d\u00e9favorable pour une nouvelle entr\u00e9e."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "UP",
+          "probUp": 54,
+          "reason": "Solana 2.0 est toujours attendu pour d\u00e9cembre. De plus, les \u00e9quipes d'Anza et Jump ont annonc\u00e9 un plan pour d\u00e9ployer la s\u00e9curit\u00e9 post-quantique d'ici fin mars 2027 (prototype Agave d\u00e9j\u00e0 test\u00e9 \u00e0 18,5k TPS). Cela a permis de rassurer les investisseurs et de rebondir depuis le support des $51.",
+          "risks": "Forte volatilit\u00e9 du march\u00e9, incertitude persistante sur l'ampleur de la hausse des taux de la Fed.",
+          "price0": 61.68,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "La volatilit\u00e9 \u00e0 court terme reste extr\u00eamement \u00e9lev\u00e9e apr\u00e8s le crash de la semaine derni\u00e8re. Nous pr\u00e9f\u00e9rons rester \u00e0 l'\u00e9cart avant les annonces du FOMC de demain."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "\"Bitcoin\" news December 2026",
+        "\"FOMC\" meeting December 2026",
+        "US CPI December 2026 schedule",
+        "crypto market news December 2026",
+        "\"Ethereum\" news December 2026",
+        "\"Solana\" news December 2026",
+        "\"BNB\" news December 2026",
+        "\"Ripple\" OR \"XRP\" news December 2026"
+      ],
+      "sources": [
+        {
+          "title": "chase.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHsFhY-cF-NR10RFpEoz7mFYXTf2eo1vHj-3wocUEooutjGvV-q1K-bBOd7Gmlx93iltREHZ3lp-XUnBKYs_Q8EI8nbbfqVe9ED6NedTOLU0vDTeF_X1ZjOEFM6d06GTMcPeLA6XrtR9-lP3kNtrKE7tgYTjPmRAo5LakBtZzvjQPqm_3TX7dDFZ43Qe-Eei4WtEuntoTf7isIOMP0p1GjltAApnzhL_qaPjcwDYHUBAlMX9xdqLKi4hH8RdwO2kiM0QmsEtaE="
+        },
+        {
+          "title": "tiomarkets.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGSfjgPEbPFWiO5zWAmRBNZvduTJdrz_wvdMHVUHwfu1YCVVq9biqFgAEHXEUpuOJZFp2TuAHpWVpicWgc6CrSqtLPpdxawrszg42olVS00oi0-lqogK-xK6S0XbudO-zN2BLugqkoS7zlPquVUjwtEXMvAHg=="
+        },
+        {
+          "title": "nasdaq.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGk4LI02LDWLnxzkonWm6HqmxCugl1MXqQwX1XGa0zjY_0n_ZxnHRGerLN7meIjSZ7EAt1OzbRISmZOGwsGBhxxB0kvNQsGdoMxT-RZBDvlj8N326iiCW-QjpTgsH6SBMWv9yfbnWgGYYjLncmHKFzRI2-h7mxUc_xTYVVjUQMKBKTxvi0tauLNCb20qtxWL2jUEJ7_sg4="
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEKaahw0GcrOw8Ferb9_TaDHm0jqmy2KmLP896R1t4gg6-WNRawyBCKE0T-XDZPOCvD9wKny3KkN3v-Qu0mmOQOEDnkTpKmJAkFtZPeNjN-tgpvcfizWAHOfAd-GH10JkEhUTpHAgmz49twSuTCJPPX3h-xQZLqU0MPvUIGTq4rTmx5jMqCTChgB1x5qrVmxLuseRZ32mncTAk--H0="
+        },
+        {
+          "title": "theblock.co",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExMaCRJ-8AsvUAHl7OQQaS0khqSHRB-IFOrMefxsymheLbhjDcgCurCx1goYvEqMlLMYt9iRpGB4fewgRvXmQtytcUFmOicVa1IOAkkBqTJREYUl57Y1gjbCq8MGhXDJ8hzTNvDldYxEWX22CZNFIny0zinoBNLN8tBN4Ge-2yKyVjkD7KUI1uvPXV6nN6ACsUuKRvh96JKsS0VWXY-65jO7xW2H8xd1OxbWI9Gfw="
+        },
+        {
+          "title": "tradingkey.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHbh_-ZgEqPPu7fuLz939VgGYVc_kN-E20eb8VIpTX8bHrU3_54R48vatL9FP0rELrPJ9aTmDdxmdf71k5n4tspO5buImGD08qnoEvYmip-XSEeI_BFBRAK9VK1YQVfS7t26qOHZ4axuoj7rhw3fFR15hrdMOHO_ClKbMdZymGLupUdL09rlzSp3tn0m1eiRAaB3xePj7pLT86TErtHhl2oMBDu_3fdoNTtxpDV42EWPBXP"
+        },
+        {
+          "title": "247wallst.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE0f-WSZBQgMc7KGSPhzSB1eAHOhepRBeKGbnnwFqcVMZ-Q4uY0I4JPjFPiv5uDYfPoND9EaLSE35-pXrVOJG0jHWEG7QfeManpoWtmEFm3kbGEmbfHPGomLlqmDLaRw67AKB0NIBh0TtIAV6NzsIeURfrDonIYChSGEijRzu5lVUWxnYPICb44w89Xjg0LQZ3jJoYLoX_v2XpJA3ZlnYgzf8dBO_QMp_yQ6etkroAnMIohkdM2b97ERJb4"
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF6c0NjqeT2KaIKmgZND4X9yhuzhtFTehvqgkq_hvwcQmuSjdJZjqXBAzAPcsLaPDkOCuHZa1i1qStK9OEXzCaxo3z_BGuZGeO5qlgjtIywZ0Ymuj7E3ObULGQAACIVuZTEMiOCsQaObkNclcPTpgZRHjX3GzlT6V8MAEsutCAXBwFYgTrdAV0f6ezTqvvFUfMK9V-WY30mC9KY1avD5f-GoC_zYBcx"
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFsi8NS_vcbIayCECC1Zp1hoOX-C5_T3qjz5iEw9plle0aYiuwwW87P03tK73bMAfTI2oKW0TNvP7Iy273P7_IAUdyVMGlybxsrEpDbWMXEfMLIVVEVACTTL0JJEA6XCF6g5WkyGOF8HJc4maWDNWx2jOErRxc9jaj5sCcHr0UINFCiQZMuVRmTCkpxaDZuDcpDn99rU2Q7iDvG"
+        },
+        {
+          "title": "altcoinbuzz.io",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEppJtGEHtjjZH-0LzcEFnkTibP8AmQtZJn8NQK1t1rmt0pjfZgtPqHFZpBJuCobE2X84qIRsh54lWY2ZxYf_MvW0W4TMtC2h4ls4n5Vg96Ynr7shcSuge9XxSESdjZIk2_kd_JBd3h08YhYPv4ayMSIxn0m3E2GpFfJ9swreo="
+        },
+        {
+          "title": "primexbt.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG8un5DB-sufbXC1S9Z0JGxY1_KMd0DoLCj7Koa4ZTfymaVcDwgFp9ehqK60JJMgJPXqm0tyFAWBG2vTsy8R2HgoisRLO89qpmrQv_0wwf35v7QUCBZ9N5RjbGTf_n_CozKFLgEF0ePsOOcTORvw0wSazoYsaQLt0y3qMIPwoGQVrSzoWfwiwBSPyu_RjUhGDxoB8i7RPVfHWQUG18OF0GMD3l3xGQ="
+        },
+        {
+          "title": "cryptobriefing.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHMnD9Ov6AdL-LB7sgdIbKuY3HaHkITfdInJXaUUep0rO24y0RAYYgIhbRU_ezKOetenkzv-UYzta9ZZqCce6WWVXgT0aN2048rhN-tVNl1Hs4R3jy3C5hBvoC3RKSzfT0LnB5whCETgOyVD59ZJ6nayjeh5PIwU8yL4Yy-"
+        }
+      ],
+      "grounding": {
+        "keys": [
+          "groundingChunks",
+          "groundingSupports",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 16,
+        "supports": 33
+      },
+      "usage": {
+        "promptTokenCount": 4183,
+        "candidatesTokenCount": 1648,
+        "totalTokenCount": 12260
+      }
     }
   ],
   "attempts": {
-    "1796616000000": 1
+    "1796616000000": 1,
+    "1796630400000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -26700,9 +26885,9 @@
         "conviction": 75,
         "reason": "Rebond technique anticip\u00e9 apr\u00e8s une capitulation historique et des liquidations de leviers massives. Stop plac\u00e9 sous le plus bas de la m\u00e8che de krach.",
         "exitBy": 1796706000000,
-        "lastBar": 1796623200000,
-        "markR": 0.8277,
-        "markPrice": 47881.9
+        "lastBar": 1796626800000,
+        "markR": 0.8663,
+        "markPrice": 48037.7
       },
       {
         "id": "XRPUSDT-1796443200000",
@@ -26717,9 +26902,9 @@
         "conviction": 80,
         "reason": "Levier fondamental unique : XRPL a d\u00e9j\u00e0 test\u00e9 ses signatures r\u00e9sistantes au quantique sur testnet. RSI de 13,5 indiquant une survente extr\u00eame propice au rebond.",
         "exitBy": 1796706000000,
-        "lastBar": 1796623200000,
-        "markR": 0.5556,
-        "markPrice": 0.7898
+        "lastBar": 1796626800000,
+        "markR": 0.5655,
+        "markPrice": 0.7908
       }
     ],
     "trades": [
@@ -27734,28 +27919,28 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796629586268,
+  "generatedAt": 1796630542473,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 201,
-    "totalTokens": 2410410,
+    "analyses": 202,
+    "totalTokens": 2422670,
     "direction": {
-      "scored": 975,
-      "called": 530,
-      "neutral": 445,
-      "hits": 341,
-      "hitRate": 0.6434,
+      "scored": 980,
+      "called": 533,
+      "neutral": 447,
+      "hits": 344,
+      "hitRate": 0.6454,
       "brier": 0.2364,
       "brierRandom": 0.25
     },
     "breakouts": {
       "taken_GO": {
         "count": 19,
-        "closed": 15,
-        "wins": 6,
-        "avgR": 1.5821,
-        "totalR": 23.7318
+        "closed": 17,
+        "wins": 8,
+        "avgR": 1.7878,
+        "totalR": 30.3926
       },
       "taken_NO_GO": {
         "count": 7,
@@ -27782,10 +27967,10 @@
     "byDecision": {
       "GO": {
         "count": 46,
-        "closed": 41,
-        "wins": 18,
-        "avgR": 2.4536,
-        "totalR": 100.596
+        "closed": 43,
+        "wins": 20,
+        "avgR": 2.4943,
+        "totalR": 107.2568
       },
       "NO_GO": {
         "count": 34,
@@ -27802,14 +27987,14 @@
       "avgR": 0.2718,
       "totalR": 15.2181,
       "open": 2,
-      "equityMarked": 584.230246,
-      "returnPct": 16.846
+      "equityMarked": 584.502701,
+      "returnPct": 16.9005
     }
   },
   "lastRun": {
-    "at": 1796629586268,
-    "status": "waiting",
+    "at": 1796630542473,
+    "status": "ok",
     "error": null,
-    "barClose": 1796626800000
+    "barClose": 1796630400000
   }
 }
