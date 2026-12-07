@@ -51,6 +51,36 @@ def validate_trading_url(url: str) -> None:
         raise ValueError("trading requests are restricted to the Binance futures demo environment")
 
 
+# Google Cloud calls of the Binance demo copy are pinned to ONE project, bucket and job.
+GCP_PROJECT = "opti-trade-513710"
+GCP_REGION = "europe-west9"
+GCP_JOB = "tr-binance-exec"
+GCP_BUCKET = "opti-trade-513710-tr-exec"
+GCP_OBJECTS = ("trend-opti-paper.json", "execution-testnet.json")
+# Public endpoint URL of the metadata server, not a credential.
+METADATA_TOKEN_URL = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"  # nosec B105
+_RUN_PREFIX = f"/v2/projects/{GCP_PROJECT}/locations/{GCP_REGION}"
+
+
+def validate_gcp_url(url: str) -> None:
+    if url == METADATA_TOKEN_URL:  # link-local metadata server, plain HTTP by design
+        return
+    parsed = urllib.parse.urlsplit(url)
+    ok = parsed.scheme == "https" and parsed.username is None and parsed.password is None \
+        and not parsed.fragment and parsed.port in (None, 443)
+    path = parsed.path
+    if ok and parsed.hostname == "storage.googleapis.com":
+        ok = path in {f"/storage/v1/b/{GCP_BUCKET}/o/{name}" for name in GCP_OBJECTS} \
+            or path == f"/upload/storage/v1/b/{GCP_BUCKET}/o"
+    elif ok and parsed.hostname == "run.googleapis.com":
+        tail = path[len(_RUN_PREFIX):] if path.startswith(_RUN_PREFIX + "/") else ""
+        ok = tail == f"/jobs/{GCP_JOB}:run" or (tail.startswith("/operations/") and "/" not in tail[12:] and len(tail) > 12)
+    else:
+        ok = False
+    if not ok:
+        raise ValueError(f"Google Cloud calls are restricted to project {GCP_PROJECT}, bucket {GCP_BUCKET} and job {GCP_JOB}")
+
+
 class NoRedirects(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         # No request may escape the allowlist through an upstream redirect.

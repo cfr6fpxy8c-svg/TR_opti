@@ -246,11 +246,18 @@ de pertes), tout en brut et en net.
   (5 derniers). Le renfort 1H exige toujours une position 4H du même sens.
 
 ### 8.9 Exécution sur l'environnement de test Binance (`scanner/binance_exec.py`)
-- Étape séparée du workflow après le portefeuille optimisé (`continue-on-error`, 3 min max). Secrets GitHub
-  `BINANCE_TOKEN_DEMO` (API Key) et `BINANCE_TESTNET_API_SECRET` (Secret Key), injectés dans cette seule étape sous
-  `BINANCE_TESTNET_API_KEY` / `BINANCE_TESTNET_API_SECRET` ; sans eux,
-  `lastRun.status = "not-configured"`. Test de connexion manuel : workflow `binance-testnet-smoke.yml`
-  (`workflow_dispatch`, un ordre minimal + stop posé puis annulé + fermeture, n'écrit rien). Configuration `executionTestnet` (`enabled`, `scale` ]0 ; 50],
+- Binance refuse les machines GitHub (HTTP 451, pays non autorisé) : les ordres partent d'un job Cloud Run à Paris.
+  Projet `opti-trade-513710` uniquement, région `europe-west9`, job `tr-binance-exec` (`Dockerfile`, point d'entrée
+  `scanner/binance_exec_job.py`, compte de service `tr-binance-exec@…`), bucket `opti-trade-513710-tr-exec`.
+  Étape GitHub après le portefeuille optimisé (`continue-on-error`, 4 min max) : jeton GCP sans clé (`trend-ai`, WIF),
+  `.github/scripts/remote_exec.py` dépose `trend-opti-paper.json` dans le bucket, lance le job, attend la fin
+  (opération Cloud Run), récupère `execution-testnet.json` puis le publie. Le job lit la simulation et son état dans
+  le bucket, exécute `binance_exec.run` et réécrit l'état ; il n'a aucun accès à GitHub. `scanner/gcp_io.py` (bibliothèque
+  standard) et `validate_gcp_url` limitent tous les appels Google à ce projet, ce bucket, ces deux fichiers et ce job.
+- Clés Binance dans Secret Manager (`binance-testnet-api-key`, `binance-testnet-api-secret`), exposées au seul job
+  sous `BINANCE_TESTNET_API_KEY` / `BINANCE_TESTNET_API_SECRET` ; sans elles, `lastRun.status = "not-configured"`.
+  Test de connexion : `gcloud run jobs execute tr-binance-exec --args=--smoke-test` (un ordre minimal, stop posé puis
+  annulé, fermeture ; n'écrit rien). Configuration `executionTestnet` (`enabled`, `scale` ]0 ; 50],
   `maxOrderNotionalUsdt`, `leverage` 1-20), validée par `Config.validate` (exige `trendOpti.enabled`).
 - Client signé HMAC-SHA256 (bibliothèque standard), horloge recalée sur `/fapi/v1/time`, sans redirection, réponse
   bornée. `validate_trading_url` n'autorise que `https://demo-fapi.binance.com` et une liste fermée de routes
