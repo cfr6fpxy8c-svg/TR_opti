@@ -47,6 +47,7 @@
     <button class="view-tab active" id="tab-main" type="button" aria-selected="true">Tendance 4H</button>
     <button class="view-tab" id="tab-combo" type="button" aria-selected="false">4H + renfort 1H</button>
     <button class="view-tab" id="tab-opti" type="button" aria-selected="false">4H + 1H optimisé</button>
+<button class="view-tab" id="tab-binance" type="button" aria-selected="false">Binance (test)</button>
   </nav>
 
 <div id="view-main">
@@ -221,25 +222,6 @@
     <div class="signal-grid" id="op-grid"></div>
   </section>
 
-  <section class="section" id="ex-section">
-    <div class="section-head"><div><h2>Exécution Binance (environnement de test)</h2>
-      <p class="muted small" id="ex-subtitle">Copie des trades de ce portefeuille sur le compte de démonstration Binance (fonds fictifs), pour mesurer l’écart avec la simulation.</p></div></div>
-    <div class="grid grid-status">
-      <div class="card stat"><span class="stat-label">État</span><span class="stat-value" id="ex-status">—</span><span class="stat-sub" id="ex-status-sub">—</span></div>
-      <div class="card stat"><span class="stat-label">Positions copiées</span><span class="stat-value" id="ex-open">—</span><span class="stat-sub" id="ex-open-sub">—</span></div>
-      <div class="card stat"><span class="stat-label">Écart moyen (R par trade)</span><span class="stat-value" id="ex-delta">—</span><span class="stat-sub" id="ex-delta-sub">—</span></div>
-      <div class="card stat"><span class="stat-label">Frais Binance</span><span class="stat-value" id="ex-fees">—</span><span class="stat-sub" id="ex-anomalies">—</span></div>
-    </div>
-    <div class="card table-wrap">
-      <table class="table compact" id="ex-table">
-        <thead><tr><th>Clôturé le</th><th>Livre</th><th>Symbole</th><th>Sens</th><th>Entrée simu / Binance</th>
-          <th>Sortie simu / Binance</th><th>Motif</th><th>R simu</th><th>R Binance</th><th>Remarques</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div class="empty small hidden" id="ex-empty">Aucun trade copié clôturé pour le moment.</div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="section-head"><h2>Historique des trades</h2></div>
     <div class="card table-wrap">
@@ -268,6 +250,58 @@
   <details class="card section" open>
     <summary>Règles appliquées</summary>
     <ul class="small" id="op-rules-list"></ul>
+  </details>
+</div>
+
+<div id="view-binance" class="hidden">
+  <section class="section">
+    <div class="section-head"><div><h2>Binance · environnement de test</h2>
+      <p class="muted small" id="ex-subtitle">Copie des trades du portefeuille « 4H + 1H optimisé » sur le compte de démonstration Binance (fonds fictifs), pour mesurer l’écart avec la simulation.</p></div></div>
+    <div class="grid grid-status">
+      <div class="card stat"><span class="stat-label">État</span><span class="stat-value" id="ex-status">—</span><span class="stat-sub" id="ex-status-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Positions copiées</span><span class="stat-value" id="ex-open">—</span><span class="stat-sub" id="ex-open-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Écart moyen (R par trade)</span><span class="stat-value" id="ex-delta">—</span><span class="stat-sub" id="ex-delta-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Frais Binance</span><span class="stat-value" id="ex-fees">—</span><span class="stat-sub" id="ex-anomalies">—</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Positions ouvertes sur Binance</h2></div>
+    <div class="card table-wrap">
+      <table class="table compact" id="ex-open-table">
+        <thead><tr><th>Ouverte le</th><th>Livre</th><th>Symbole</th><th>Sens</th><th>Quantité</th>
+          <th>Entrée simu / Binance</th><th>Stop</th><th>Délai d’entrée</th><th>Remarques</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty small hidden" id="ex-open-empty">Aucune position copiée en cours.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Trades clôturés : simulation contre Binance</h2></div>
+    <div class="card table-wrap">
+      <table class="table compact" id="ex-table">
+        <thead><tr><th>Clôturé le</th><th>Livre</th><th>Symbole</th><th>Sens</th><th>Entrée simu / Binance</th>
+          <th>Sortie simu / Binance</th><th>Motif</th><th>R simu</th><th>R Binance</th><th>Remarques</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty small hidden" id="ex-empty">Aucun trade copié clôturé pour le moment.</div>
+    </div>
+  </section>
+
+  <details class="card section">
+    <summary>Journal des ordres</summary>
+    <ul class="small" id="ex-events"></ul>
+  </details>
+
+  <details class="card section">
+    <summary>Comment lire cet onglet</summary>
+    <ul class="small">
+      <li>La simulation reste la référence : Binance la suit et ne la modifie jamais.</li>
+      <li>Taille identique à la simulation (celle du futur compte réel). Les ordres partent d’un serveur à Paris.</li>
+      <li>Les prix de l’environnement de test diffèrent du marché réel : seul l’écart en R et la mécanique (ordres, stops, arrondis, délais, frais) sont significatifs.</li>
+      <li>Écarts d’entrée et de sortie : positif = défavorable.</li>
+    </ul>
   </details>
 </div>
 

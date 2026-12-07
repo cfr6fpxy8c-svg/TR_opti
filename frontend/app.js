@@ -415,7 +415,7 @@ const cbAnalyses = () => Array.isArray(combo.ai?.analyses) ? combo.ai.analyses :
 const asList = (v) => Array.isArray(v) ? v : [];
 
 function selectTab(name) {
-  for (const tab of ["main", "combo", "opti"]) {
+  for (const tab of ["main", "combo", "opti", "binance"]) {
     const on = tab === name;
     $(`view-${tab}`).classList.toggle("hidden", !on);
     $(`tab-${tab}`).classList.toggle("active", on);
@@ -635,7 +635,7 @@ function renderExec() {
   const errors = asList(run.errors);
   $("ex-status").textContent = EXEC_STATUS[run.status] || String(run.status ?? "—");
   $("ex-status-sub").textContent = `${fmtAgo(run.at)}${errors.length ? ` · ${errors.join(" · ")}` : ""}`;
-  $("ex-subtitle").textContent = `Copie ×${Number(x.scale)} des trades de ce portefeuille sur le compte de démonstration Binance`
+  $("ex-subtitle").textContent = `Copie des trades du portefeuille « 4H + 1H optimisé » (taille ×${Number(x.scale)}) sur le compte de démonstration Binance`
     + ` (fonds fictifs) depuis le ${fmtTime(x.startedAt)}${x.account ? ` · solde test ${fmtPrice(x.account.balanceUsdt)} USDT` : ""}.`;
   $("ex-open").textContent = String(Number(s.open ?? 0));
   $("ex-open-sub").textContent = `${Number(s.closed ?? 0)} clôturées · ${Number(s.skipped ?? 0)} non copiées`;
@@ -654,6 +654,16 @@ function renderExec() {
       <td class="small">${escapeHtml([l.reason, ...asList(l.anomalies)].filter(Boolean).join(" · "))}</td></tr>`);
   document.querySelector("#ex-table tbody").innerHTML = rows.join("");
   $("ex-empty").classList.toggle("hidden", rows.length > 0);
+  const open = asList(x.legs).map(l => `<tr>
+      <td>${fmtTime(l.openedAt)}</td><td>${escapeHtml(l.book)}</td><td>${escapeHtml(l.symbol)}</td>
+      <td class="${sideClass(l.side)}">${escapeHtml(sideWord(l.side))}</td><td>${fmtPrice(l.qty)}</td>
+      <td>${fmtPrice(l.simEntry)} / ${fmtPrice(l.entryFill)}</td><td>${fmtPrice(l.simStop)}</td>
+      <td>${Number.isFinite(Number(l.entryDelayMs)) ? `${Math.round(Number(l.entryDelayMs) / 60000)} min` : "—"}</td>
+      <td class="small">${escapeHtml(asList(l.anomalies).join(" · "))}</td></tr>`);
+  document.querySelector("#ex-open-table tbody").innerHTML = open.join("");
+  $("ex-open-empty").classList.toggle("hidden", open.length > 0);
+  $("ex-events").innerHTML = asList(x.events).slice().reverse().slice(0, 50)
+    .map(e => `<li>${fmtTime(e.at)} · ${escapeHtml(e.text)}</li>`).join("") || "<li>Aucun ordre pour le moment.</li>";
 }
 
 function optiCard(sym, b4, b1) {
@@ -765,6 +775,7 @@ function renderOpti() {
 }
 
 $("tab-opti").addEventListener("click", () => selectTab("opti"));
+$("tab-binance").addEventListener("click", () => selectTab("binance"));
 
 /* --------------------------------------------------- boot */
 refreshData();

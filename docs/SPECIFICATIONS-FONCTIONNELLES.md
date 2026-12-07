@@ -295,4 +295,5 @@ l'exécution la suit, ne la modifie jamais, et une panne de Binance n'a aucun ef
   résultat en R simulé et réel, frais Binance, délais ; au total, l'écart moyen en R. Les prix de l'environnement de
   test diffèrent du marché réel : l'écart de prix y est indicatif ; la mécanique (ordres, arrondis, stops, délais)
   est l'objet du test.
-- **Affichage** : section « Exécution Binance (environnement de test) » dans l'onglet « 4H + 1H optimisé ».
+- **Affichage** : onglet dédié « Binance (test) » : état, positions ouvertes sur Binance, trades clôturés
+  (simulation contre Binance), journal des ordres.

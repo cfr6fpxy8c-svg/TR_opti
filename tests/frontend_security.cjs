@@ -95,8 +95,13 @@ run(`opti.exec = { version: 1, scale: hostile, startedAt: 1, account: { balanceU
       avgExitGapPct: hostile, feesUsdt: hostile, anomalies: hostile },
     closed: [{ closedAt: 1, book: hostile, symbol: hostile, side: hostile, simEntry: hostile, entryFill: hostile,
       simExit: hostile, exitFill: hostile, exitReason: hostile, reason: hostile, rSim: hostile, rReal: hostile,
-      anomalies: [hostile], status: hostile }] };
+      anomalies: [hostile], status: hostile }],
+    legs: [{ openedAt: 1, book: hostile, symbol: hostile, side: hostile, qty: hostile, simEntry: hostile,
+      entryFill: hostile, simStop: hostile, entryDelayMs: hostile, anomalies: [hostile] }],
+    events: [{ at: 1, text: hostile }] };
   renderExec();`);
 assert.ok(!get("#ex-table tbody").innerHTML.includes("<img"), "exec table escaped");
+assert.ok(!get("#ex-open-table tbody").innerHTML.includes("<img"), "exec open table escaped");
+assert.ok(!get("ex-events").innerHTML.includes("<img"), "exec events escaped");
 assert.ok(!context.compromised);
 console.log("Frontend security checks passed: trend cards, trade history, evaluations, rules.");
