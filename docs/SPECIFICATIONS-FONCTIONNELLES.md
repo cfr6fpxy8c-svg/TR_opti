@@ -293,7 +293,7 @@ l'exécution la suit, ne la modifie jamais, et une panne de Binance n'a aucun ef
   l'écart est signalé. Un stop refusé par Binance entraîne la fermeture immédiate : jamais de position sans stop.
 - **Mesures** : par trade, prix d'entrée et de sortie simulés et réels, écarts en % (positif = défavorable),
   résultat en R simulé et réel, frais Binance, délais ; au total, l'écart moyen en R. Les prix de l'environnement de
-  test diffèrent du marché réel : l'écart de prix y est indicatif ; la mécanique (ordres, arrondis, stops, délais)
-  est l'objet du test.
+  test suivent le marché réel (écart mesuré d'environ 0,1 % le 7 décembre 2026) ; son carnet d'ordres est distinct et
+  moins fourni, le glissement peut donc différer un peu de celui du compte réel.
 - **Affichage** : onglet dédié « Binance (test) » : état, positions ouvertes sur Binance, trades clôturés
   (simulation contre Binance), journal des ordres.
