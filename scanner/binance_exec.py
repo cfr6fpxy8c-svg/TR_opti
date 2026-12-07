@@ -454,6 +454,7 @@ def run(cfg: Config, client: TestnetClient | None = None, now_ms: int | None = N
         return None
     state = persist.load_json(FILE, None)
     st = state if state and state.get("version") == STATE_VERSION else new_state(now, cfg)
+    st["scale"] = float(cfg.get("executionTestnet.scale"))
     paper = persist.load_json(SOURCE, None) or {}
     if client is None:
         key, secret = load_keys(env, keys_file)
