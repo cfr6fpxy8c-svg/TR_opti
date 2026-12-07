@@ -235,6 +235,10 @@ pas. Son avis est consigné et noté, il ne déclenche ni ne bloque aucun trade.
 - **Affichage** : avis sur chaque carte crypto, colonne « Avis IA » dans le tableau des cassures,
   section « Analyste IA » (état, note macro, scores, tableau qui avait raison, recherches et sources).
 - Une conclusion demande plusieurs mois ; un mois ne donne qu'une tendance.
+- **En pause depuis le 7 décembre 2026** (les deux analystes, `aiAnalyst.enabled` et `trendCombo.aiEnabled` à `false`) :
+  après un mois, directions à 24 h au niveau du hasard (Brier 0,246 et 0,242 pour 0,25), portefeuilles IA nettement
+  en dessous des règles (+8,8 % et +3,6 % contre +19 % à +32 %). Aucun appel Vertex AI n'est plus fait ; les
+  derniers résultats restent affichés. Réactivation : remettre les deux réglages à `true`.
 
 ## 15. Second portefeuille : 4H + renfort 1H (simulation)
 

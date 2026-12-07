@@ -217,7 +217,7 @@
     "_doc": "Tendance 4H en simulation (aucun ordre). Signal = cloture 4H au-dela du canal channelBars, dans le sens de trendSymbol vs EMA trendEma, volume > volumeMultiple x moyenne, financement < maxFundingRate dans le sens du trade. Entree a l'ouverture suivante, stop stopAtr x ATR, sortie a la cloture au-dela du canal trailBars oppose. Risque riskPct % du capital realise par trade, maxPositions, exposition <= maxLeverage x capital."
   },
   "aiAnalyst": {
-    "enabled": true,
+    "enabled": false,
     "model": "gemini-3.5-flash",
     "location": "global",
     "horizonHours": 24,
@@ -229,7 +229,7 @@
   },
   "trendCombo": {
     "enabled": true,
-    "aiEnabled": true,
+    "aiEnabled": false,
     "startCapital": 500,
     "risk4hPct": 1.0,
     "risk1hPct": 0.5,
