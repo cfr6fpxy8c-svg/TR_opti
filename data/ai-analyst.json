@@ -20562,7 +20562,11 @@
             "decision": "NO_GO",
             "probTarget": 35,
             "reason": "Le breakout SHORT s'active apr\u00e8s un sell-off vertical de plus de 12% en 24h et un RSI 4H tr\u00e8s bas. Vendre ici pr\u00e9sente un ratio gain/risque m\u00e9diocre en raison d'un risque \u00e9lev\u00e9 de short squeeze ou de rebond technique.",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": -0.4395,
+              "exitReason": "TRAIL"
+            }
           },
           "trade": {
             "action": "NONE",
@@ -21428,6 +21432,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position LONG est d\u00e9j\u00e0 ouverte sur cet actif. Nous la laissons courir vers son objectif."
+          },
+          "outcome": {
+            "retPct": 6.891,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -21441,6 +21449,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Pas de configuration de breakout claire. De plus, notre portefeuille est d\u00e9j\u00e0 expos\u00e9 au rebond via nos positions BTC et SOL."
+          },
+          "outcome": {
+            "retPct": 5.465,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -21454,6 +21466,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "La tendance primaire reste baissi\u00e8re. Nous \u00e9vitons d'ouvrir de nouveaux longs corr\u00e9l\u00e9s alors que nous sommes d\u00e9j\u00e0 expos\u00e9s sur BTC et SOL."
+          },
+          "outcome": {
+            "retPct": 4.537,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -21467,6 +21483,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Le march\u00e9 manque de momentum haussier propre et l'environnement macro\u00e9conomique est trop risqu\u00e9 \u00e0 l'approche de la d\u00e9cision de la Fed."
+          },
+          "outcome": {
+            "retPct": 4.914,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -21480,6 +21500,10 @@
             "action": "NONE",
             "conviction": 50,
             "reason": "Une position LONG est d\u00e9j\u00e0 ouverte sur cet actif. Nous la g\u00e9rons conform\u00e9ment au plan initial."
+          },
+          "outcome": {
+            "retPct": 3.769,
+            "hit": null
           }
         }
       },
@@ -22112,25 +22136,176 @@
         "candidatesTokenCount": 1291,
         "totalTokenCount": 12754
       }
+    },
+    {
+      "barClose": 1796616000000,
+      "requestedAt": 1796616103726,
+      "analyzedAt": 1796616131657,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Le march\u00e9 attend la r\u00e9union de la Fed (8-9 d\u00e9c, hausse de 25 pb int\u00e9gr\u00e9e \u00e0 96%) et l'IPC du 10 d\u00e9c. Les taux \u00e9lev\u00e9s et le dollar fort p\u00e8sent, malgr\u00e9 un rebond technique temporaire apr\u00e8s la panique sur la s\u00e9curit\u00e9 quantique de l'IA (annonces rassurantes d'Anthropic/OpenAI).",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Rebond technique de 15% depuis le bas \u00e0 40,7k$ suite aux clarifications d'acteurs de l'IA (OpenAI, Anthropic) temp\u00e9rant les craintes quantiques. Cependant, le biais technique \u00e0 moyen terme reste baissier sous l'EMA50 (53k$). Les flux d'ETF spot restent n\u00e9gatifs et le deleveraging massif r\u00e9cent (taux de financement neutres) incite \u00e0 la prudence \u00e0 l'approche de la Fed.",
+          "risks": "D\u00e9cision de la Fed et dot plot le 9 d\u00e9c, r\u00e9sistance forte \u00e0 48,5k$, reprise des sorties d'ETF.",
+          "price0": 47173.3,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG d\u00e9j\u00e0 ouverte dans le portefeuille. Aucun nouveau trade n'est initi\u00e9."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 45,
+          "reason": "Rebond de l'ETH de 1242$ \u00e0 1467$, mais la structure technique reste baissi\u00e8re sous l'EMA50 (1551$). De plus, la Fondation Ethereum a \u00e9mis une alerte de s\u00e9curit\u00e9 urgente conseillant le retrait de Tornado Cash en raison de failles sur la courbe BN254. Les flux d'ETF n\u00e9gatifs et la perspective de la hausse des taux de la Fed limitent l'app\u00e9tit pour le risque.",
+          "risks": "Volatilit\u00e9 li\u00e9e au FOMC, rejet sous la r\u00e9sistance des 1528$, perte du support des 1450$.",
+          "price0": 1467.58,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Pas de signal clair d'achat ou de vente avant la r\u00e9union de la Fed. La prudence est de mise."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "XRP a subi une baisse historique d\u00e9but d\u00e9cembre sous 0,73$. En plus de la panique quantique, Ripple et les validateurs ont retir\u00e9 leur soutien \u00e0 l'amendement de pr\u00eat XLS-66 en raison de bugs, retardant l'expansion DeFi du r\u00e9seau. Malgr\u00e9 le rebond technique, la tendance de fond reste fortement vendeuse sous l'EMA50 (0,85$), accentu\u00e9e par la lib\u00e9ration d'escrow.",
+          "risks": "Absence de catalyseur haussier, risque de retour sous 0,70$ si la r\u00e9union de la Fed d\u00e9\u00e7oit.",
+          "price0": 0.7764,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Le retard de l'amendement XLS-66 est baissier, mais le rebond technique post-oversold limite le ratio risque/rendement pour un short."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "BNB a rebondi depuis 398$ vers 460$. Le r\u00e9seau pr\u00e9pare le hardfork Jenner le 8 d\u00e9cembre (activation de BEP-703) et Binance a annonc\u00e9 un fonds post-quantique de 10M$ pour rassurer les march\u00e9s. Cependant, la d\u00e9mission de Nina Rong (BNB Chain) et les s\u00e9quelles du hack massif d'octobre continuent de peser, maintenant une tendance neutre \u00e0 court terme.",
+          "risks": "Volatilit\u00e9 li\u00e9e au hardfork Jenner le 8 d\u00e9cembre, rejet sous l'EMA20 (464$), d\u00e9cisions de la Fed.",
+          "price0": 460.56,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Le hardfork Jenner du 8 d\u00e9cembre et l'approche du FOMC cr\u00e9ent trop d'incertitude pour ouvrir une position directionnelle."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "SOL montre sa nature d'actif \u00e0 fort b\u00eata en rebondissant \u00e0 61,4$. L'annonce d'impl\u00e9mentations de s\u00e9curit\u00e9 quantique d'ici fin mars 2027 par Anza et Firedancer soutient le moral. N\u00e9anmoins, la tendance g\u00e9n\u00e9rale reste domin\u00e9e par le climat macro (Fed le 9 d\u00e9c) et la pression de vente li\u00e9e aux d\u00e9blocages de tokens de l'\u00e9cosyst\u00e8me Solana en d\u00e9cembre.",
+          "risks": "Rejet sous la r\u00e9sistance cl\u00e9 des 64$, volatilit\u00e9 post-Fed, pression des unlocks de tokens.",
+          "price0": 61.4,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 50,
+            "reason": "Position LONG d\u00e9j\u00e0 ouverte dans le portefeuille. Aucun nouveau trade n'est initi\u00e9."
+          }
+        }
+      },
+      "queries": [
+        "bitcoin news december 2026",
+        "crypto market december 2026",
+        "fomc rate decision december 2026",
+        "cpi release december 2026",
+        "\"solana\" news december 2026",
+        "\"ripple\" \"xrp\" news december 2026",
+        "\"binance\" \"bnb\" news december 2026",
+        "\"ethereum\" news december 2026"
+      ],
+      "sources": [
+        {
+          "title": "binance.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEu-UUBsPj3gsN8VlcXv7gcnDNSSQRrrisg1GHdk116BTi6bK-CfpLsdiw_vQlMYd1npsez9YWD_gadYND7Dr3R9vqLpSQH191rU4OYtTjPmkzJFN8RXcPpyYchumEMRmyHFofyRzlbsfkE3NyjQ-P"
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGrin5IthiBSoT_86d_Tnfl5vbBgjU4QxGlHNTALNFcy8dVps706PiyVgc_yFVkrfxtP8zac04IZQ7HjpjwtNDQs8KdrYKb-PL9uqxez_dGF0JLOyxG1o53a2ccczB0nE5htLZFwxbZtFk1sD6fPF5U17XByRpua2JLL_Ln-X2IGSsG3-dO_F3aFkHi75Z7nsEf2-3twNGq6TmPTsAGjLlvsNmKqe4="
+        },
+        {
+          "title": "coinbase.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWm_8sY4peytMipiooTTrYZz6EPYmWnl0PO4WGxHUzMn0Cg8s80Q7268rqGR3X4XuaUmuKRctSNEKmlr9kBogC1Qs6o4xPEuKiCxBlpsEu4Kz1DF5ZTPsPqLzjQKQJS-HEFqeIowYRfHsDDOXiOxbw01gRgidFzfsTbZGoRMmsWahaDmKfx3LcIvsndd85F1XnoLNgj97Y8YwvlgI2OVpVNBqYUWJg8Uzd2XEcxr_L8R4TINE="
+        },
+        {
+          "title": "theinvestmentanalyst.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGu7Ra5yRi5fpskN2Hb5e57huQ54I6M8HunqXZNYhlPIcTY1PKcjAIV3VmZa33j9KsBk6R1ZFDnThVvTtcxW6SFEjaejRi8F0CNrxjOK2gHMilv_Sh0VzTlABbrF8vsmYsVIdzY4uOeVNhPgGs79Z5CtTcZzorOAFBwDTGcDh_E4KfGVuTA0VcRV8UtMQ=="
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG8_ZJtPOj5HfyMB26fxPItIvr8hAkyysflwAAksqFhyKzssjqr0Bv6kiofQfiVlP2xodg-s1EwRGP8pOfZfCsY2wDCqBGkabpSNueQEyQN3G7WnwTXBeWZ45DKgjI_8_-8Y7vBwtDimHRZu3K2HXOZV37wVkV6-9oGdEyAMhxYHxuKwjbowTBaOle8PwNcBkIgeZqNnrH-6Sdmc3iZCTmw_Sf2maaC"
+        },
+        {
+          "title": "coingabbar.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFAQOhKn8aqDjdeJrPc6mhSlIgEcOvfYm9ITfzmkotXCw2XuepOGR0KfS30lIJFR0xLysb-iMZ7U2QOcej1iLvIti0F5rM6frkVGj8X00s3BYAcB_1uxAZ05rxfUHBXoWy9dG0gPxdOm5qVJwhnHNowuRqC5uwu3-Zw4504zxE-0u5Sk8w1vLQbKClc8Wlc"
+        },
+        {
+          "title": "247wallst.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG5INK16D2V2Pu36w23QAIcXyXVgJ2rbLxZYdjGXvrWxROmOGfQi3T8wk2uTrOpHy3Sdkp6cAP3Wn-WyThMuBJilORXiwGborHp78PBJDBcJd83os5vyHKkkwYzJn9bFrjyezksJBcsmrSEFHKMFepWBR1_i78dt-VOcjGwtjejN5yDymKhJ4BGyiF928kIIzSoWi5FMnqElr5gNpPi03DIA65TPrxhxDT4FkDUlQJ4ZOxaVYEavEdnCBci-dzFGcMiex2vG8pBM7c_Gtw="
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFVtfa3TQErbSkEB-5GVWVaenlGo7knohj5epR_oZbefuausirsM2WWFAp_yJ_Cipsqk-v9wsk0dnurI5jpqJGumjLtJUr-aogVPsHiG0f1cwe6ZRqxlhAgqmKCNQgnyQnz_ABXBK_lSV4f95osmxyQhLgM6ftaYgb0zE3XFB5hdOqJVXdbfOc7HVyElTM3ocdG9chMEojZV53rGlGQTcIsHH3Uqn73oDWBrmG"
+        },
+        {
+          "title": "crypto.news",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHf8JJRqJfGUPH-_FUxJbZnyOxqqhS1_vRSa5iuZXao9ROU-vnlckRhbT_EVRBgYaQ6gNt715s7bPpw7RxWYEHwF_mZdl7ETJrjrV_j0Yh5DFlHztyq5UeKHqxUCkkJlNr1cKGDjMT74kM8P_Dj4xxacR-kNHtU93RtARIzWu2nxTzlB2jG_Ca1Z0mmIyCCScc2bIak-OJr2w=="
+        },
+        {
+          "title": "coinstats.app",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGf2jvWULdXdEDEmAgwVgfR80CVHgHvnPQoPkMveGlyYNH26ieMYIGI-6gUlW9ZRt6Hjw8KDIbrheAG2kc4MqrqVFvgsZMrlwPgSjEoJVEs_oZkE2RHgDd8i3_p4K0tnZ3waVzyNJzdwupejLdtUWAwPQ=="
+        },
+        {
+          "title": "kriptofoni.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFiFq2x0Ndj5m4Uhli4On6yVSkTRshVIBMMv47iBGpWIU8FYG45eNNWoq3bvlsaQWVy3hFpemubuP96kfjMgCvHf0BT0TGQpoDBnI4p33BKhlq3pj0nPyeUvcwWg6Gt0Sktxr7jgvGJ3o-FCa9PEMaMMaUxRH2dyikkznVL3wX5GbpAT-414qUdn_Ie3Z_eE8rc"
+        },
+        {
+          "title": "reddit.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrFWMJKkxWymgpYpn6GPOPps6uefskpWrBk5K8cFGDKVUmqYTk-6o-Bec7CGF90W57w4Bu-RvXpRmQcp9VpbrjXLFC6OevTR35AS8fw9ga1RZMuXDvL0WK5kHwd8E51GF30Gh5qbIA3oME7KCz-C1OdcxxQnBZTx72CP26VxP3WjCQ1hRkuWa0pDH4Qf6P-oQo-8moRiFkog=="
+        }
+      ],
+      "grounding": {
+        "keys": [
+          "groundingChunks",
+          "groundingSupports",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 13,
+        "supports": 16
+      },
+      "usage": {
+        "promptTokenCount": 4036,
+        "candidatesTokenCount": 1592,
+        "totalTokenCount": 12338
+      }
     }
   ],
   "attempts": {
-    "1796587200000": 1,
-    "1796601600000": 1
+    "1796601600000": 1,
+    "1796616000000": 1
   },
-  "generatedAt": 1796615167402,
+  "generatedAt": 1796616103726,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 186,
-    "totalTokens": 2140845,
+    "analyses": 187,
+    "totalTokens": 2153183,
     "direction": {
-      "scored": 900,
+      "scored": 905,
       "called": 453,
-      "neutral": 447,
+      "neutral": 452,
       "hits": 261,
       "hitRate": 0.5762,
-      "brier": 0.2435,
+      "brier": 0.2434,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -22143,10 +22318,10 @@
       },
       "taken_NO_GO": {
         "count": 4,
-        "closed": 2,
+        "closed": 3,
         "wins": 0,
-        "avgR": -1.0284,
-        "totalR": -2.0567
+        "avgR": -0.8321,
+        "totalR": -2.4962
       },
       "rejected_GO": {
         "count": 11,
@@ -22173,10 +22348,10 @@
       },
       "NO_GO": {
         "count": 16,
-        "closed": 13,
+        "closed": 14,
         "wins": 0,
-        "avgR": -1.0072,
-        "totalR": -13.0934
+        "avgR": -0.9666,
+        "totalR": -13.5329
       }
     },
     "portfolio": {
@@ -22186,15 +22361,15 @@
       "avgR": 0.2656,
       "totalR": 13.8104,
       "open": 2,
-      "equityMarked": 607.789198,
-      "returnPct": 21.5578
+      "equityMarked": 608.227447,
+      "returnPct": 21.6455
     }
   },
   "lastRun": {
-    "at": 1796615167402,
-    "status": "up-to-date",
+    "at": 1796616103726,
+    "status": "ok",
     "error": null,
-    "barClose": 1796601600000
+    "barClose": 1796616000000
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -22213,9 +22388,9 @@
         "conviction": 75,
         "reason": "Achat tactique de capitulation. Le ratio R/R est tr\u00e8s favorable avec un stop plac\u00e9 juste sous le point bas du flash crash (41,6k$) et un objectif de rebond \u00e0 48,5k$.",
         "exitBy": 1796659200000,
-        "lastBar": 1796587200000,
-        "markR": 4.6135,
-        "markPrice": 47069.5
+        "lastBar": 1796601600000,
+        "markR": 4.6906,
+        "markPrice": 47150.1
       },
       {
         "id": "SOLUSDT-1796472000000",
@@ -22230,7 +22405,7 @@
         "conviction": 72,
         "reason": "Achat de survente sur un actif leader \u00e0 fort b\u00eata. Stop serr\u00e9 sous le plus bas r\u00e9cent (51,7$) et cible de rebond \u00e0 64$ pour viser l'EMA20 de court terme.",
         "exitBy": 1796659200000,
-        "lastBar": 1796587200000,
+        "lastBar": 1796601600000,
         "markR": 2.3131,
         "markPrice": 61.37
       }

@@ -24398,7 +24398,11 @@
             "decision": "NO_GO",
             "probTarget": 30,
             "reason": "Le breakout baissier intervient apr\u00e8s une capitulation record et un \u00e9norme rejet haussier (m\u00e8che basse de 1322 \u00e0 1413). Le volume extr\u00eame de 3,5 indique un climax de vente, ce qui rend le short tr\u00e8s risqu\u00e9 en raison d'un risque \u00e9lev\u00e9 de rebond technique (mean reversion).",
-            "ours": "taken"
+            "ours": "taken",
+            "result": {
+              "rNet": -0.4395,
+              "exitReason": "TRAIL"
+            }
           },
           "breakout1h": null,
           "outcome": {
@@ -25713,7 +25717,11 @@
             "reason": "Aucune action car une position longue papier est d\u00e9j\u00e0 ouverte dans notre portefeuille."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 6.891,
+            "hit": true
+          }
         },
         "ETHUSDT": {
           "direction": "UP",
@@ -25727,7 +25735,11 @@
             "reason": "Aucune action car une position longue papier est d\u00e9j\u00e0 ouverte dans notre portefeuille."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 5.465,
+            "hit": true
+          }
         },
         "XRPUSDT": {
           "direction": "UP",
@@ -25741,7 +25753,11 @@
             "reason": "Aucune action car une position longue papier est d\u00e9j\u00e0 ouverte dans notre portefeuille."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 4.537,
+            "hit": true
+          }
         },
         "BNBUSDT": {
           "direction": "UP",
@@ -25755,7 +25771,11 @@
             "reason": "Aucune action car une position longue papier est d\u00e9j\u00e0 ouverte dans notre portefeuille."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 4.914,
+            "hit": true
+          }
         },
         "SOLUSDT": {
           "direction": "NEUTRAL",
@@ -25769,7 +25789,11 @@
             "reason": "Aucune action car une position longue papier est d\u00e9j\u00e0 ouverte dans notre portefeuille."
           },
           "breakout4h": null,
-          "breakout1h": null
+          "breakout1h": null,
+          "outcome": {
+            "retPct": 3.769,
+            "hit": null
+          }
         }
       },
       "queries": [
@@ -26492,10 +26516,163 @@
         "candidatesTokenCount": 1755,
         "totalTokenCount": 12380
       }
+    },
+    {
+      "barClose": 1796616000000,
+      "requestedAt": 1796616145161,
+      "analyzedAt": 1796616177406,
+      "model": "gemini-3.5-flash",
+      "modelVersion": "gemini-3.5-flash",
+      "horizonHours": 24,
+      "macro": "Semaine cruciale avec le FOMC (8-9 d\u00e9c, hausse de 25 pb \u00e0 4,00-4,25% attendue, dots 2027 surveill\u00e9s) et l'inflation CPI (10 d\u00e9c). Rendement US 10 ans au-dessus de 5,01%. Transition historique des actions US vers le trading 23h/5 le 6 d\u00e9c. Le sentiment reste fragile face aux doutes sur l'IA et les ta",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Chute brutale \u00e0 40,9k$ (bas de 3 ans) caus\u00e9e par les craintes sur la s\u00e9curit\u00e9 cryptographique face \u00e0 l'IA. Rebond \u00e0 47k$ apr\u00e8s une d\u00e9claration rassurante d'OpenAI/Anthropic. Sentiment de march\u00e9 en peur extr\u00eame (Fear & Greed \u00e0 6). Les flux ETF spot \u00e9taient n\u00e9gatifs avant le rebond. R\u00e9sistance forte sous l'EMA20 (47,4k$).",
+          "risks": "Fermet\u00e9 de la Fed le 9 d\u00e9cembre, doutes persistants sur la s\u00e9curit\u00e9 quantique \u00e0 long terme, pressions vendeuses.",
+          "price0": 47173.3,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position longue d\u00e9j\u00e0 ouverte. Pas de nouvelle entr\u00e9e pour respecter la gestion des risques avant le FOMC."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "ETH a rebondi \u00e0 1467$ apr\u00e8s avoir touch\u00e9 1242$, corr\u00e9l\u00e9 au mouvement de panique quantique sur le BTC. Le sentiment g\u00e9n\u00e9ral reste tr\u00e8s d\u00e9grad\u00e9 (Fear & Greed \u00e0 6). Pas de catalyseur propre \u00e0 Ethereum, les volumes restent mod\u00e9r\u00e9s et la tendance sous l'EMA50 (1551$) maintient un biais baissier \u00e0 moyen terme.",
+          "risks": "Hawkishness du FOMC, sous-performance persistante face au BTC, doutes sur l'adoption des ETF.",
+          "price0": 1467.58,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position longue d\u00e9j\u00e0 ouverte. Nous conservons la ligne existante sans ajouter d'exposition."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "XRPUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Chute s\u00e9v\u00e8re \u00e0 0,65$ suite aux alertes de la NSA et au retrait du support des validateurs pour les amendements XRPL (Lending et Single Asset Vault) suite \u00e0 des bugs. Rebond \u00e0 0,77$ en ligne avec le march\u00e9 et migration d'AlphaNet vers des signatures post-quantiques. Structure technique fragile sous l'EMA50 (0,85$).",
+          "risks": "Retards prolong\u00e9s sur les mises \u00e0 jour DeFi du ledger, volatilit\u00e9 accrue li\u00e9e \u00e0 la r\u00e9gulation.",
+          "price0": 0.7764,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position longue d\u00e9j\u00e0 en cours. Pas de nouvelle entr\u00e9e par prudence r\u00e9glementaire et technique."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "BNB se stabilise \u00e0 460$ avant la mise \u00e0 niveau majeure 'Jenner' pr\u00e9vue le 8 d\u00e9cembre, introduisant la norme de conformit\u00e9 CAS20. Bien que ce soit un catalyseur fondamental positif, BNB reste sous ses EMA20 et EMA50. Les traders restent prudents \u00e0 l'approche de la Fed. Open interest stable \u00e0 923M$.",
+          "risks": "\u00c9chec ou report de la mise \u00e0 niveau Jenner, d\u00e9cision hawkish du FOMC, cassure du support cl\u00e9 \u00e0 400$.",
+          "price0": 460.56,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Pas de signal technique clair et risque macro\u00e9conomique trop \u00e9lev\u00e9 \u00e0 l'approche du FOMC le 9 d\u00e9cembre."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "SOL a subi de lourdes liquidations DeFi (32M$) et de positions longues le 4 d\u00e9c, chutant \u00e0 51,7$ avant de rebondir \u00e0 61,4$. Standard Chartered a r\u00e9duit sa cible fin 2026 \u00e0 250$. Malgr\u00e9 les progr\u00e8s sur la s\u00e9curit\u00e9 post-quantique (cible mars 2027), la baisse des flux ETF et de la TVL p\u00e8se sur la dynamique.",
+          "risks": "Nouvelles liquidations DeFi sur Jupiter, baisse de l'activit\u00e9 on-chain, posture hawkish de la Fed.",
+          "price0": 61.4,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "L'extr\u00eame volatilit\u00e9 r\u00e9cente et l'imminence du FOMC incitent \u00e0 l'observation. Pr\u00e9servation du capital."
+          },
+          "breakout4h": null,
+          "breakout1h": null
+        }
+      },
+      "queries": [
+        "\"December 7, 2026\" crypto OR bitcoin",
+        "crypto market news December 6 2026 OR December 7 2026",
+        "Fed interest rates CPI December 2026",
+        "US stock market macro events December 7 2026",
+        "\"BNB\" OR \"Binance Coin\" news December 2026",
+        "\"Solana\" OR \"SOL\" news December 2026",
+        "\"XRP\" OR \"Ripple\" news December 2026",
+        "\"Crypto Fear and Greed Index\" \"December 7, 2026\" OR \"6\""
+      ],
+      "sources": [
+        {
+          "title": "globalbankingandfinance.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGZLkuo5jyLOSaAC2KGOO2Y976wffASjs4l0iyVNgmKmrngzG0XLNzZUI0GxCwwHYXFxnTxdEyfIJB4fJ9AMn-EFDwo1JmJKqggEjJzfKLhDRk6TiS-erpLS4VlKJWTlIZrDanGNMBWrwIWMAFXYXx6dUxN_Sye56mRG5Pl-XdaeTsov3oqM40YrAaGc7hk_SYfBm9_3cUN"
+        },
+        {
+          "title": "nasdaq.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFwEGzFbXXBQ9IABdiz-Dk6WCbkzfjwZVKrey9StnGECJgjPTxdVF3WaJnliZErfkwkZKGMy4qTwVwEzmW1Sy6f5M8TrG2_4db-1aotKvIyv_THZngMMW_7zxD6MYXs4pW-opZ8TiWgDBbVZoS74c5zNZUJNpxzElCa-_kP2ThxzCF2brNUndW2Fkxn2OzAehF22IsgRA2nD7TZsFC-KUuqLSe3Fw3G9tZ8apPdsy8ivc0="
+        },
+        {
+          "title": "fool.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGBl4AHnOHCo66PJM_SdhZAhzimb6D79Ey76wYkOfZc87wEWSk43VbY1hJ6nbLrRBluNeWFGNIA4sVWpOraY1vMo3JAS0MF1AYT_u9OKqsZd3ajRabfok95SWmOWWj3BMhopx1TksMPbJRyP32ut81otIYkfgJXoo1ZTmYp751zzWieufzgN5cpUsPRJE_1Mg_KA7kWakoDS3siqJQazbxQE0JWFL40J_ViEQYzJUT1JNThUFp0tLdY6FFe6TQeMFsuLtHshUHHkP9RcIAY1QqcWZ4="
+        },
+        {
+          "title": "biggo.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH3IZXD6_hkwUlVziw4SnYVNDrLG7wWBNFHft8vDJUg2-i__5CgpGKvhV9LHH6z1c8xQW6Ck1HXbWpDZQitR4k4-AqhYvRRzIGr9xpPoZDXX9G_U0GWWohSxXdiWmC2iw5CG7NSSDi4Y55r5uerwwRNzimRuDWCwZpm3UKbQIU="
+        },
+        {
+          "title": "alternative.me",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnTukCYBYAWwxId9zx2qrvDIty4r9UxM_rqPePmrVtQ41mEdi3-MQTbC2boP8U1lo2gvx-K3Xmlcux7g9yC_kC0ir8DbeCthB2ryoCoigoBHiBIRa8joO8kB7zb7lAr20kxEtNv8MFSMUqrzCnYA=="
+        },
+        {
+          "title": "fxempire.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFwihOLWpLD9pMLwJHHkH4GW829g975yXx0Qy_s8CZSabgdjB3xCyvZGSOBr3LEGSxFXoWKNP4Zh720ksuqWfb7Rpm0-4n2XNnqfIqqvr_PpYUrjSyxy3nVkn_eHANBtiecK_TMgmrVQ_c90BnQfSkFE9llc0k4mXDUH9G_xRelMOR2Ak3t9UwWJw3KjBPG6kv0PfG0RHXosb2vQDnwqxMF0q7bf2qEeeRcJsVzW2f7"
+        },
+        {
+          "title": "pluang.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG-GHSQ_1DHmx4NrUwEJPO4hTY8LzjyMl2DvVMeuSYE5jPA6odcv5PmHMXu58-0vWY20XoUtwzXdhFsgXc6IFUFBsUIWkQ7s_0YXsQ1dv7G6l3M19YS4nVpexjDBWSJm7W_fmjbDd8N5QPwu1zvqm5_wHNXyM97zjfmxt8r5dnGtskZDTsrV-SacHd6MMdB"
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEPJYpWXMyyXtQMNr8xBmM0Avy8Uq3P6rivkvIeAGlcSrtz0awt5NzwF3IdFEG75UyqhkzJGA8WRciZYwMGwUqxEwHnWD8vtvtqMJoCCHkrQdADN0QkfCDv6BcU00iTTYBL52pUv1rjV30G7gc8bVZITu9mYYIS2ebWEN4jfGRSnqf4WLrJqOTjZffuJ32WoCS7kEt7cH6t1mF54dxv6UiYPAadq-iZBIK1e8EpQg=="
+        },
+        {
+          "title": "invezz.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1FIMdUgKgtnaMuKctMnaxGmLTL53dBwqfJ9XiDkOcC2cfAm3C0HmuNsgG3xzPuIf4Lqc2l-d6CISt_P7YwwLNZtwKcTn4-CxB3b80O4w_fBIXiZ17WVMdIbwBUzX8xmWH6JLmfBqcXId43OMT0hUUNQMIAafCP827UPUWSAIH3O0ICLVUYcjlab91s_pfPuotvgGjpSfdX3pSrdjepkZk4hsdf2T3ARj8wvxqI7tCSxO45g=="
+        },
+        {
+          "title": "bitkub.com",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHEmsaX20ZnazSrkUaBfN3hwaakEIQQGxcsAYoTkYph6bE2jQcPm7iBc-ZJajDfTrK6f6wXAMdLSN8BkO2SqXLD1NccqkoRGQ1gAXFmazzblU0Bc1TdaUMEay9S9hhk5sG0iqECZy8TGnE8N_93XKCnn7blVXTBHl8aLKViGvqGbxsAb_0JWjWM_JKTy0qru2qLzOUZ8JCNwqLvF5a2hqUx"
+        },
+        {
+          "title": "coinstats.app",
+          "uri": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEzK6a3ep2IuVvb59kLwaGisXod3jKb6L2nZCwlFdS4lhVk8u1tMFZUFYrCNH_qh2s1XCaT7xWuVzkC-ZMK8noRB9Mb8ymEapyqgP2s3bO1cu5cHQALozNb_r2sLiI1_PmcY1mB4Ek7CRGbioc="
+        }
+      ],
+      "grounding": {
+        "keys": [
+          "groundingChunks",
+          "groundingSupports",
+          "searchEntryPoint",
+          "webSearchQueries"
+        ],
+        "chunks": 11,
+        "supports": 23
+      },
+      "usage": {
+        "promptTokenCount": 4255,
+        "candidatesTokenCount": 1457,
+        "totalTokenCount": 11940
+      }
     }
   ],
   "attempts": {
-    "1796601600000": 1
+    "1796601600000": 1,
+    "1796616000000": 1
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -26514,9 +26691,9 @@
         "conviction": 75,
         "reason": "Rebond technique anticip\u00e9 apr\u00e8s une capitulation historique et des liquidations de leviers massives. Stop plac\u00e9 sous le plus bas de la m\u00e8che de krach.",
         "exitBy": 1796706000000,
-        "lastBar": 1796608800000,
-        "markR": 0.6279,
-        "markPrice": 47074.7
+        "lastBar": 1796612400000,
+        "markR": 0.6501,
+        "markPrice": 47164.3
       },
       {
         "id": "XRPUSDT-1796443200000",
@@ -26531,9 +26708,9 @@
         "conviction": 80,
         "reason": "Levier fondamental unique : XRPL a d\u00e9j\u00e0 test\u00e9 ses signatures r\u00e9sistantes au quantique sur testnet. RSI de 13,5 indiquant une survente extr\u00eame propice au rebond.",
         "exitBy": 1796706000000,
-        "lastBar": 1796608800000,
-        "markR": 0.4286,
-        "markPrice": 0.777
+        "lastBar": 1796612400000,
+        "markR": 0.4306,
+        "markPrice": 0.7772
       },
       {
         "id": "ETHUSDT-1796500800000",
@@ -26548,9 +26725,9 @@
         "conviction": 65,
         "reason": "Achat sur capitulation extr\u00eame avec un stop \u00e0 1.5x ATR sous la cl\u00f4ture (1207$), prot\u00e9geant sous le creux r\u00e9cent \u00e0 1242$. Objectif de rebond \u00e0 court terme fix\u00e9 \u00e0 1480$.",
         "exitBy": 1796677200000,
-        "lastBar": 1796608800000,
-        "markR": 1.3054,
-        "markPrice": 1465.8
+        "lastBar": 1796612400000,
+        "markR": 1.3121,
+        "markPrice": 1466.56
       }
     ],
     "trades": [
@@ -27547,19 +27724,19 @@
     ],
     "entryAfterAnalysisSince": 1794345072692
   },
-  "generatedAt": 1796615179755,
+  "generatedAt": 1796616145161,
   "model": "gemini-3.5-flash",
   "horizonHours": 24,
   "stats": {
-    "analyses": 200,
-    "totalTokens": 2398470,
+    "analyses": 201,
+    "totalTokens": 2410410,
     "direction": {
-      "scored": 970,
-      "called": 526,
-      "neutral": 444,
-      "hits": 337,
-      "hitRate": 0.6407,
-      "brier": 0.2365,
+      "scored": 975,
+      "called": 530,
+      "neutral": 445,
+      "hits": 341,
+      "hitRate": 0.6434,
+      "brier": 0.2364,
       "brierRandom": 0.25
     },
     "breakouts": {
@@ -27572,10 +27749,10 @@
       },
       "taken_NO_GO": {
         "count": 7,
-        "closed": 5,
+        "closed": 6,
         "wins": 3,
-        "avgR": 1.9325,
-        "totalR": 9.6625
+        "avgR": 1.5372,
+        "totalR": 9.223
       },
       "rejected_GO": {
         "count": 27,
@@ -27602,10 +27779,10 @@
       },
       "NO_GO": {
         "count": 34,
-        "closed": 30,
+        "closed": 31,
         "wins": 8,
-        "avgR": 0.8116,
-        "totalR": 24.3484
+        "avgR": 0.7713,
+        "totalR": 23.9089
       }
     },
     "portfolio": {
@@ -27615,14 +27792,14 @@
       "avgR": 0.251,
       "totalR": 13.8039,
       "open": 3,
-      "equityMarked": 581.789289,
-      "returnPct": 16.3579
+      "equityMarked": 581.96249,
+      "returnPct": 16.3925
     }
   },
   "lastRun": {
-    "at": 1796615179755,
-    "status": "waiting",
+    "at": 1796616145161,
+    "status": "ok",
     "error": null,
-    "barClose": 1796612400000
+    "barClose": 1796616000000
   }
 }
