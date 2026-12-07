@@ -58,7 +58,8 @@ Déroulé d'un scan (`scanner/main.py`, `scan_once`) :
 | `scanner/diagnose.py` | Entonnoir de rejet et sensibilité des seuils (hors ligne). |
 | `scanner/check_docs.py` | Vérifie que le README correspond à la réalité (CI). |
 | `scanner/build_offline.py`, `build_preview.py` | Dashboards autonomes générés localement (non versionnés). |
-| `scanner/network_security.py`, `html_security.py` | Liste blanche réseau, protection des scripts inline. |
+| `scanner/network_security.py`, `html_security.py` | Liste blanche réseau (données de marché ; ordres limités à `demo-fapi.binance.com`), protection des scripts inline. |
+| `scanner/binance_exec.py` | Copie du portefeuille optimisé sur l'environnement de test Binance, rapprochement et mesure de l'écart. |
 | `.github/workflows/` | `scanner.yml`, `tests.yml`, `security.yml`. |
 | `.github/scripts/publish_data.py` | Publication contrôlée des fichiers générés. |
 | `frontend/` | `index.html`, `app.js`, `styles.css`, `_headers`, `data/`. |
@@ -97,6 +98,7 @@ Déroulé d'un scan (`scanner/main.py`, `scan_once`) :
 | `trend-combo-paper.json` | Second portefeuille (4H + renfort 1H) : `book4h`, `book1h` (même forme que la Tendance 4H), capital commun, courbe et statistiques. |
 | `ai-combo.json` | Analyste IA dédié au second portefeuille (même forme que `ai-analyst.json`, avis `breakout4h` / `breakout1h`). |
 | `trend-opti-paper.json` | Troisième portefeuille (4H + 1H optimisé), même forme que `trend-combo-paper.json`. |
+| `execution-testnet.json` | Copie sur l'environnement de test Binance : `legs` (ouvertes), `closed` (écarts, R simulé / réel, frais), `events`, `stats`, `positionCheck`, `account` (solde fictif), `lastRun`. Aucune clé ni signature. |
 | `frontend/data/badge.json` | Badge d'état (heure UTC, santé). |
 
 Champs principaux d'une proposition : `id`, `symbol`, `direction`, `timeframe`, `quality`, `score`,
@@ -120,7 +122,7 @@ Les champs de définition (prix, niveaux, biais, horaires) sont **immuables** ap
 
 | Workflow | Déclencheurs | Contenu |
 |---|---|---|
-| `scanner.yml` | `workflow_dispatch` (source `manual`/`cron`), push sur `scanner/**`, `config/**` | Job **scan** (lecture seule + `id-token: write` pour GCP) : scan BTC, simulation Tendance 4H, analyste IA, validation, artefact. Job **publish** (`contents: write`) : copie de la liste blanche de fichiers, commit `github-actions[bot]`, push avec reprise. `SCAN_TRIGGER=schedule` si `source=cron`. |
+| `scanner.yml` | `workflow_dispatch` (source `manual`/`cron`), push sur `scanner/**`, `config/**` | Job **scan** (lecture seule + `id-token: write` pour GCP) : scan BTC, simulation Tendance 4H, analyste IA, portefeuilles, copie sur l'environnement de test Binance, validation, artefact. Job **publish** (`contents: write`) : copie de la liste blanche de fichiers, commit `github-actions[bot]`, push avec reprise. `SCAN_TRIGGER=schedule` si `source=cron`. |
 | `tests.yml` | push, pull request, manuel | Outils QA verrouillés par hash, contrôles frontend, pytest (3.11, 3.12), compilation, validation des données, cohérence du README. |
 | `security.yml` | push, pull request, manuel, planification hebdomadaire GitHub (non fiable sur ce dépôt) | Bandit, pip-audit, contrôles frontend, actionlint, gitleaks (binaires vérifiés par SHA-256). |
 | Dependabot | hebdomadaire | Mises à jour pip et GitHub Actions. |
@@ -242,6 +244,30 @@ de pertes), tout en brut et en net.
   `rules` (`slots-<maxSameSide>-h1-<h1SlotWeight>`) identifie les règles de l'état : s'il diffère de la
   configuration, l'état repart de `startCapital` et l'ancien passage est résumé dans `previousRuns`
   (5 derniers). Le renfort 1H exige toujours une position 4H du même sens.
+
+### 8.9 Exécution sur l'environnement de test Binance (`scanner/binance_exec.py`)
+- Étape séparée du workflow après le portefeuille optimisé (`continue-on-error`, 3 min max). Secrets GitHub
+  `BINANCE_TOKEN_DEMO` (API Key) et `BINANCE_TESTNET_API_SECRET` (Secret Key), injectés dans cette seule étape sous
+  `BINANCE_TESTNET_API_KEY` / `BINANCE_TESTNET_API_SECRET` ; sans eux,
+  `lastRun.status = "not-configured"`. Test de connexion manuel : workflow `binance-testnet-smoke.yml`
+  (`workflow_dispatch`, un ordre minimal + stop posé puis annulé + fermeture, n'écrit rien). Configuration `executionTestnet` (`enabled`, `scale` ]0 ; 50],
+  `maxOrderNotionalUsdt`, `leverage` 1-20), validée par `Config.validate` (exige `trendOpti.enabled`).
+- Client signé HMAC-SHA256 (bibliothèque standard), horloge recalée sur `/fapi/v1/time`, sans redirection, réponse
+  bornée. `validate_trading_url` n'autorise que `https://demo-fapi.binance.com` et une liste fermée de routes
+  (ordres, ordres conditionnels `/fapi/v1/algoOrder` et `/fapi/v1/openAlgoOrders`, positions, solde, levier, mode de
+  position, exécutions) : aucune route de retrait, l'hôte réel est refusé.
+- Rapprochement à chaque passage : positions ouvertes de la simulation depuis `startedAt` (clé `<livre>-<id>`) ↔
+  `legs` ↔ positions Binance. Entrée `MARKET` (quantité = simulation × `scale`, arrondie au pas, contrôles minimum et
+  plafond), puis `STOP_MARKET` conditionnel `reduceOnly` au stop simulé (arrondi au pas de prix). Sortie simulée :
+  annulation du stop puis `MARKET reduceOnly`. Stop exécuté par Binance (`algoStatus` TRIGGERED / FINISHED) : jambe
+  close (`STOP_BINANCE`), jamais rouverte. Stop refusé : fermeture immédiate (`STOP_REJECTED`).
+- Identifiants client dérivés du hachage de la jambe (`newClientOrderId`, `clientAlgoId`), ordre recherché avant envoi :
+  une relance ne double jamais un ordre. Mode de position « one-way » exigé (sinon `error`, aucun ordre). Écart entre
+  positions Binance et jambes : `positionCheck.ok = false`, statut `degraded`, aucune correction automatique.
+- Résultat réel d'une jambe : `(sens × (sortie − entrée) × quantité − frais) / (riskPerUnit × quantité)`, prix et
+  frais tirés de `/fapi/v1/userTrades`. Écarts d'entrée et de sortie en % (positif = défavorable).
+- Essai local : `python -m scanner.binance_exec --keys-file <fichier hors dépôt> --dry-run` (lit Binance, affiche le
+  plan, n'envoie aucun ordre et n'écrit rien).
 
 ## 9. Replay / backtest (`scanner/replay.py`)
 

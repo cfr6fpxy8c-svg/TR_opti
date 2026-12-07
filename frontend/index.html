@@ -221,6 +221,25 @@
     <div class="signal-grid" id="op-grid"></div>
   </section>
 
+  <section class="section" id="ex-section">
+    <div class="section-head"><div><h2>Exécution Binance (environnement de test)</h2>
+      <p class="muted small" id="ex-subtitle">Copie des trades de ce portefeuille sur le compte de démonstration Binance (fonds fictifs), pour mesurer l’écart avec la simulation.</p></div></div>
+    <div class="grid grid-status">
+      <div class="card stat"><span class="stat-label">État</span><span class="stat-value" id="ex-status">—</span><span class="stat-sub" id="ex-status-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Positions copiées</span><span class="stat-value" id="ex-open">—</span><span class="stat-sub" id="ex-open-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Écart moyen (R par trade)</span><span class="stat-value" id="ex-delta">—</span><span class="stat-sub" id="ex-delta-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Frais Binance</span><span class="stat-value" id="ex-fees">—</span><span class="stat-sub" id="ex-anomalies">—</span></div>
+    </div>
+    <div class="card table-wrap">
+      <table class="table compact" id="ex-table">
+        <thead><tr><th>Clôturé le</th><th>Livre</th><th>Symbole</th><th>Sens</th><th>Entrée simu / Binance</th>
+          <th>Sortie simu / Binance</th><th>Motif</th><th>R simu</th><th>R Binance</th><th>Remarques</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty small hidden" id="ex-empty">Aucun trade copié clôturé pour le moment.</div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="section-head"><h2>Historique des trades</h2></div>
     <div class="card table-wrap">

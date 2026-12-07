@@ -615,7 +615,45 @@ const opti = { state: null };
 
 async function refreshOpti() {
   opti.state = await loadJSON("trend-opti-paper.json").catch(() => null);
+  opti.exec = await loadJSON("execution-testnet.json").catch(() => null);
   renderOpti();
+  renderExec();
+}
+
+const EXEC_STATUS = { ok: "OK", degraded: "Dégradé", error: "Erreur", "not-configured": "Non configuré" };
+const EXEC_REASONS = { STOP: "Stop (simu)", TRAIL: "Sortie suiveuse", STOP_BINANCE: "Stop Binance",
+  STOP_REJECTED: "Stop refusé", SIM_CLOSED: "Fermé par la simu" };
+
+function renderExec() {
+  const x = opti.exec;
+  if (!x || !x.version) {
+    $("ex-status").textContent = "En attente";
+    $("ex-status-sub").textContent = "démarre au prochain passage du moteur";
+    return;
+  }
+  const s = x.stats || {}, run = x.lastRun || {};
+  const errors = asList(run.errors);
+  $("ex-status").textContent = EXEC_STATUS[run.status] || String(run.status ?? "—");
+  $("ex-status-sub").textContent = `${fmtAgo(run.at)}${errors.length ? ` · ${errors.join(" · ")}` : ""}`;
+  $("ex-subtitle").textContent = `Copie ×${Number(x.scale)} des trades de ce portefeuille sur le compte de démonstration Binance`
+    + ` (fonds fictifs) depuis le ${fmtTime(x.startedAt)}${x.account ? ` · solde test ${fmtPrice(x.account.balanceUsdt)} USDT` : ""}.`;
+  $("ex-open").textContent = String(Number(s.open ?? 0));
+  $("ex-open-sub").textContent = `${Number(s.closed ?? 0)} clôturées · ${Number(s.skipped ?? 0)} non copiées`;
+  $("ex-delta").textContent = s.avgDeltaR == null ? "—" : `${fmtSigned(s.avgDeltaR)}R`;
+  $("ex-delta-sub").textContent = s.avgEntryGapPct == null ? "—"
+    : `écart entrée ${fmtSigned(s.avgEntryGapPct, 3, " %")} · sortie ${fmtSigned(s.avgExitGapPct, 3, " %")} (positif = défavorable)`;
+  $("ex-fees").textContent = `${fmtPrice(s.feesUsdt)} USDT`;
+  $("ex-anomalies").textContent = `${Number(s.anomalies ?? 0)} anomalie(s)`;
+  const rows = asList(x.closed).slice().reverse().slice(0, 50).map(l => `<tr>
+      <td>${fmtTime(l.closedAt)}</td><td>${escapeHtml(l.book)}</td><td>${escapeHtml(l.symbol)}</td>
+      <td class="${sideClass(l.side)}">${escapeHtml(sideWord(l.side))}</td>
+      <td>${fmtPrice(l.simEntry)} / ${fmtPrice(l.entryFill)}</td>
+      <td>${fmtPrice(l.simExit)} / ${fmtPrice(l.exitFill)}${l.exitEstimated ? " (estimé)" : ""}</td>
+      <td>${escapeHtml(EXEC_REASONS[l.exitReason] || l.exitReason || (l.status === "skipped" ? "Non copié" : "—"))}</td>
+      <td>${l.rSim == null ? "—" : `${fmtSigned(l.rSim)}R`}</td><td>${l.rReal == null ? "—" : `${fmtSigned(l.rReal)}R`}</td>
+      <td class="small">${escapeHtml([l.reason, ...asList(l.anomalies)].filter(Boolean).join(" · "))}</td></tr>`);
+  document.querySelector("#ex-table tbody").innerHTML = rows.join("");
+  $("ex-empty").classList.toggle("hidden", rows.length > 0);
 }
 
 function optiCard(sym, b4, b1) {

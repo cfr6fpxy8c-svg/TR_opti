@@ -130,6 +130,15 @@ jobs:
         run: python -m scanner.trend_opti
         continue-on-error: true
 
+      - name: Mirror the optimised portfolio on the Binance futures demo (fictitious funds)
+        id: exectestnet
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          BINANCE_TESTNET_API_KEY: ${{ secrets.BINANCE_TOKEN_DEMO }}
+          BINANCE_TESTNET_API_SECRET: ${{ secrets.BINANCE_TESTNET_API_SECRET }}
+        run: python -m scanner.binance_exec
+
       - name: Validate published JSON
         run: python -m scanner.validate_data
 
@@ -152,6 +161,7 @@ jobs:
             data/trend-combo-paper.json
             data/ai-combo.json
             data/trend-opti-paper.json
+            data/execution-testnet.json
             frontend/data/signals.json
             frontend/data/performance.json
             frontend/data/system-status.json
@@ -163,6 +173,7 @@ jobs:
             frontend/data/trend-combo-paper.json
             frontend/data/ai-combo.json
             frontend/data/trend-opti-paper.json
+            frontend/data/execution-testnet.json
             frontend/data/badge.json
 
       - name: Propagate scan failure

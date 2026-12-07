@@ -269,3 +269,25 @@ que le § 15, avec trois réglages issus de la recherche (choisis sur 2019 → 1
 - Étude du 2 décembre 2026 (moteur d'audit, prix de règlement du financement, `research/results/opti-v2-2026-12-02`) :
   règle de la demi-place 698 000 € (pire baisse −51 %) contre 521 000 € (−51 %) avec 1 place par renfort ;
   vérification 11/2024 → 11/2026 : 2 374 € contre 1 867 €, et 1 797 € contre 1 443 € avec frais doublés.
+
+## 17. Exécution sur l'environnement de test Binance (fonds fictifs)
+
+Objectif : vérifier que les trades du portefeuille « 4H + 1H optimisé » (§ 16) peuvent être exécutés tels quels
+chez Binance, et mesurer l'écart entre la simulation et l'exécution. La simulation reste la référence :
+l'exécution la suit, ne la modifie jamais, et une panne de Binance n'a aucun effet sur elle.
+
+- **Environnement** : compte de démonstration Binance des contrats perpétuels USDT (fonds fictifs). Aucun accès
+  au compte réel n'est possible : seule l'adresse de démonstration est autorisée.
+- **Taille** : 10 fois la simulation (équivalent d'un capital de 5 000 USDT), pour rester loin des minimums de Binance.
+  Un ordre sous le minimum ou au-dessus de 10 000 USDT n'est pas copié ; le motif est affiché.
+- **Copie** : chaque nouvelle position de la simulation (4H ou renfort 1H) est ouverte au passage suivant du moteur
+  (environ 1 minute après l'ouverture de la bougie), avec un stop posé chez Binance au niveau du stop simulé.
+  Quand la simulation sort (sortie suiveuse ou stop), le stop est annulé et la position fermée au marché.
+  Les positions ouvertes avant le démarrage de la copie ne sont pas copiées.
+- **Écart** : si Binance exécute le stop alors que la simulation garde la position, la position n'est pas rouverte ;
+  l'écart est signalé. Un stop refusé par Binance entraîne la fermeture immédiate : jamais de position sans stop.
+- **Mesures** : par trade, prix d'entrée et de sortie simulés et réels, écarts en % (positif = défavorable),
+  résultat en R simulé et réel, frais Binance, délais ; au total, l'écart moyen en R. Les prix de l'environnement de
+  test diffèrent du marché réel : l'écart de prix y est indicatif ; la mécanique (ordres, arrondis, stops, délais)
+  est l'objet du test.
+- **Affichage** : section « Exécution Binance (environnement de test) » dans l'onglet « 4H + 1H optimisé ».

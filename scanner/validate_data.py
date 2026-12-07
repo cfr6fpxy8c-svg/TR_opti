@@ -23,7 +23,7 @@ def main() -> int:
     files = ["signals.json", "performance.json", "system-status.json",
              "market-snapshots.json", "latest-chart.json", "universe-snapshot.json",
              "trend4h-paper.json", "ai-analyst.json", "trend-combo-paper.json", "ai-combo.json",
-             "trend-opti-paper.json"]
+             "trend-opti-paper.json", "execution-testnet.json"]
     payloads: dict[str, object] = {}
     for name in files:
         path = data / name
@@ -94,6 +94,13 @@ def main() -> int:
             errors.append(f"{name}: book4h and book1h must be objects")
         elif combo.get("version"):
             print(f"{name}: equity {combo.get('stats', {}).get('equityMarked')}")
+
+    if "execution-testnet.json" in payloads:
+        ex = payloads["execution-testnet.json"]
+        if ex.get("version") and not all(isinstance(ex.get(k), list) for k in ("legs", "closed", "events")):
+            errors.append("execution-testnet.json: legs, closed and events must be lists")
+        elif ex.get("version"):
+            print(f"execution-testnet.json: {(ex.get('lastRun') or {}).get('status')}, {len(ex['legs'])} open")
 
     if "ai-combo.json" in payloads and not isinstance(payloads["ai-combo.json"].get("analyses"), list):
         errors.append("ai-combo.json: analyses must be a list")

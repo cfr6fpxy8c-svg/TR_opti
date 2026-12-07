@@ -99,6 +99,7 @@ DEFAULTS: dict[str, Any] = {
         "h1SlotWeight": 0.5,
         "trendEma": 300, "h1ChannelBars": 160, "h1TrailBars": 40, "h1StopAtr": 2.0, "h1KlineLimit": 1000,
     },
+    "executionTestnet": {"enabled": False, "scale": 10, "maxOrderNotionalUsdt": 10000, "leverage": 5},
 }
 
 
@@ -193,6 +194,23 @@ class Config:
         errors.extend(self._validate_ai_analyst())
         errors.extend(self._validate_trend_combo())
         errors.extend(self._validate_trend_opti())
+        errors.extend(self._validate_execution_testnet())
+        return errors
+
+    def _validate_execution_testnet(self) -> list[str]:
+        c = self.get("executionTestnet", {})
+        if not c.get("enabled", False):
+            return []
+        errors = []
+        if not self.get("trendOpti.enabled", False):
+            errors.append("executionTestnet mirrors trendOpti, which must be enabled")
+        num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+        if not num(c.get("scale")) or not 0 < c["scale"] <= 50:
+            errors.append("executionTestnet.scale must be > 0 and <= 50")
+        if not num(c.get("maxOrderNotionalUsdt")) or not 0 < c["maxOrderNotionalUsdt"] <= 100000:
+            errors.append("executionTestnet.maxOrderNotionalUsdt must be > 0 and <= 100000")
+        if not isinstance(c.get("leverage"), int) or isinstance(c.get("leverage"), bool) or not 1 <= c["leverage"] <= 20:
+            errors.append("executionTestnet.leverage must be an integer between 1 and 20")
         return errors
 
     def _validate_trend_opti(self) -> list[str]:

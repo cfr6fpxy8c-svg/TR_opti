@@ -252,5 +252,12 @@
     "h1StopAtr": 2.0,
     "h1KlineLimit": 1000,
     "_doc": "Troisieme portefeuille en simulation (trend-opti-paper.json), independant des deux autres : memes regles que trendCombo avec 3 reglages issus de la recherche : tendance BTC 4H vs EMA trendEma, au plus maxSameSide places occupees dans le meme sens (4H et 1H comptes ensemble ; une position 4H = 1 place, un renfort 1H = h1SlotWeight place, 0,5 depuis l'etude du 02/12/2026), risque risk4hPct / risk1hPct. Changer maxSameSide ou h1SlotWeight redemarre le portefeuille a startCapital. Pas d'analyste IA."
+  },
+  "executionTestnet": {
+    "enabled": true,
+    "scale": 10,
+    "maxOrderNotionalUsdt": 10000,
+    "leverage": 5,
+    "_doc": "Copie du portefeuille optimise sur l'environnement de test (demo) Binance USDT-M, fonds fictifs uniquement (demo-fapi.binance.com, l'API reelle est refusee). Taille = simulation x scale ; un ordre au-dessus de maxOrderNotionalUsdt n'est pas copie. Cles en secrets GitHub BINANCE_TOKEN_DEMO (API Key) et BINANCE_TESTNET_API_SECRET (Secret Key) ; sans cles : not-configured. Ecrit data/execution-testnet.json."
   }
 }

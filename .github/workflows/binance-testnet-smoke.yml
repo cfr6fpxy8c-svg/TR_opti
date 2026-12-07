@@ -1,0 +1,33 @@
+name: binance-testnet-smoke
+
+# Manual connection test on the Binance futures DEMO account (fictitious funds):
+# one minimum-size BTC order, a stop placed then cancelled, then the position is closed.
+# The client refuses any host other than demo-fapi.binance.com. Writes and commits nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scanner-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Connection and order-route test on the demo account
+        env:
+          BINANCE_TESTNET_API_KEY: ${{ secrets.BINANCE_TOKEN_DEMO }}
+          BINANCE_TESTNET_API_SECRET: ${{ secrets.BINANCE_TESTNET_API_SECRET }}
+        run: python -m scanner.binance_exec --smoke-test

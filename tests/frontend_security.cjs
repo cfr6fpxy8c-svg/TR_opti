@@ -88,5 +88,15 @@ for (const id of ["op-grid", "#op-trades-table tbody", "#op-evaluations-table tb
   assert.ok(!get(id).innerHTML.includes("<img"), id);
 }
 assert.ok(get("op-grid").innerHTML.includes("<svg"), "opti: chart drawn");
+// Binance testnet mirror: every field comes from the exchange or the mirror state.
+run(`opti.exec = { version: 1, scale: hostile, startedAt: 1, account: { balanceUsdt: hostile },
+    lastRun: { at: 1, status: hostile, errors: [hostile] },
+    stats: { open: hostile, closed: hostile, skipped: hostile, avgDeltaR: hostile, avgEntryGapPct: hostile,
+      avgExitGapPct: hostile, feesUsdt: hostile, anomalies: hostile },
+    closed: [{ closedAt: 1, book: hostile, symbol: hostile, side: hostile, simEntry: hostile, entryFill: hostile,
+      simExit: hostile, exitFill: hostile, exitReason: hostile, reason: hostile, rSim: hostile, rReal: hostile,
+      anomalies: [hostile], status: hostile }] };
+  renderExec();`);
+assert.ok(!get("#ex-table tbody").innerHTML.includes("<img"), "exec table escaped");
 assert.ok(!context.compromised);
 console.log("Frontend security checks passed: trend cards, trade history, evaluations, rules.");
