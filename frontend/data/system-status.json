@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1796610600000,
-    "executedAt": 1796610663639,
+    "scheduledAt": 1796611500000,
+    "executedAt": 1796611545098,
     "trigger": "schedule",
-    "jitterSeconds": 63.6,
-    "durationMs": 10973,
+    "jitterSeconds": 45.1,
+    "durationMs": 11320,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -39,13 +39,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1796610599999,
-      "ageSeconds": 63.6
+      "newestCandleCloseMs": 1796611499999,
+      "ageSeconds": 45.1
     },
     "activeSignals": 0
   },
-  "lastSuccessfulScan": 1796610663639,
-  "nextExpectedScanAt": 1796611500000,
+  "lastSuccessfulScan": 1796611545098,
+  "nextExpectedScanAt": 1796612400000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1796566545006,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1796566500000 actual=1796566544998 (jitter 45.0s)"
-    },
-    {
-      "ts": 1796566556201,
-      "level": "info",
-      "msg": "derivatives: funding rates for 964 symbols"
-    },
-    {
-      "ts": 1796566556397,
-      "level": "info",
-      "msg": "rejected 1x score_below_threshold (e.g. score 42.2 < 50)"
-    },
-    {
-      "ts": 1796566556397,
-      "level": "info",
-      "msg": "SIGNAL BTCUSDT LONG C score=60.5 trigger=47338.043216856 TP=51446.0 SL=45866.7467111759 RR=2.7921"
-    },
     {
       "ts": 1796567460649,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1796610674587,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1796611545105,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1796611500000 actual=1796611545098 (jitter 45.1s)"
+    },
+    {
+      "ts": 1796611556164,
+      "level": "info",
+      "msg": "derivatives: funding rates for 964 symbols"
+    },
+    {
+      "ts": 1796611556380,
+      "level": "info",
+      "msg": "rejected 2x score_below_threshold (e.g. score 46.6 < 50)"
+    },
+    {
+      "ts": 1796611556380,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
