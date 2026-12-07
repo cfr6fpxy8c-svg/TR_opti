@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "lastScan": {
     "scheduledAt": 1796637600000,
-    "executedAt": 1796637681738,
-    "trigger": "schedule",
-    "jitterSeconds": 81.7,
-    "durationMs": 11002,
+    "executedAt": 1796638053026,
+    "trigger": "push",
+    "jitterSeconds": 453.0,
+    "durationMs": 11432,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -40,11 +40,11 @@
     "dataFreshness": {
       "label": "LIVE",
       "newestCandleCloseMs": 1796637599999,
-      "ageSeconds": 81.7
+      "ageSeconds": 453.0
     },
     "activeSignals": 1
   },
-  "lastSuccessfulScan": 1796637681738,
+  "lastSuccessfulScan": 1796638053026,
   "nextExpectedScanAt": 1796638500000,
   "scanScheduleUtcMinutes": [
     0,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1796594477353,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1796594400000 actual=1796594477345 (jitter 77.3s)"
-    },
-    {
-      "ts": 1796594487811,
-      "level": "info",
-      "msg": "derivatives: funding rates for 964 symbols"
-    },
-    {
-      "ts": 1796594488006,
-      "level": "info",
-      "msg": "rejected 1x score_below_threshold (e.g. score 46.2 < 50)"
-    },
-    {
-      "ts": 1796594488006,
-      "level": "info",
-      "msg": "SIGNAL BTCUSDT SHORT C score=52.5 trigger=46448.7476341203 TP=44820.5 SL=47122.2618293985 RR=2.4175"
-    },
     {
       "ts": 1796595344931,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1796637692711,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1796638053033,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1796637600000 actual=1796638053026 (jitter 453.0s)"
+    },
+    {
+      "ts": 1796638064163,
+      "level": "info",
+      "msg": "derivatives: funding rates for 964 symbols"
+    },
+    {
+      "ts": 1796638064410,
+      "level": "info",
+      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
+    },
+    {
+      "ts": 1796638064410,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
