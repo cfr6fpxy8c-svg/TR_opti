@@ -27,7 +27,7 @@ def run_job(gcp: Gcp, cfg: Config, log=print, client=None, now_ms=None) -> int:
     state = gcp.download(binance_exec.FILE)
     if state is not None:
         persist.write_data_file(binance_exec.FILE, json.loads(state))
-    st = binance_exec.run(cfg, client, now_ms, log=log)
+    st = binance_exec.run(cfg, client, now_ms, log=log, force=True)
     if st is None:
         return 0
     gcp.upload(binance_exec.FILE, json.dumps(st, allow_nan=False).encode("utf-8"))

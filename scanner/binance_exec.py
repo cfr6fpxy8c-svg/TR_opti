@@ -446,9 +446,10 @@ def load_keys(env=None, keys_file: str | None = None) -> tuple[str, str]:
 
 
 def run(cfg: Config, client: TestnetClient | None = None, now_ms: int | None = None, log=print,
-        env=None, keys_file: str | None = None, dry_run: bool = False) -> dict | None:
+        env=None, keys_file: str | None = None, dry_run: bool = False, force: bool = False) -> dict | None:
+    """``force``: the Cloud Run job only runs when GitHub decided to call it, so it ignores ``enabled``."""
     now = now_ms or int(time.time() * 1000)
-    if not cfg.get("executionTestnet.enabled", False):
+    if not force and not cfg.get("executionTestnet.enabled", False):
         log("execution-testnet: disabled")
         return None
     state = persist.load_json(FILE, None)

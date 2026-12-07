@@ -68,7 +68,8 @@ def test_job_reads_the_bucket_runs_the_copy_and_writes_its_state_back(store):
     op, ex = Opener(), FakeBinance()
     gcp = Gcp("tok", op, sleep=lambda s: None)
     op.bucket[bx.SOURCE] = json.dumps(paper()).encode()
-    assert binance_exec_job.run_job(gcp, cfg(), log=lambda *_: None, client=ex, now_ms=T0) == 0
+    # The image's own `enabled` flag is ignored: GitHub is the only switch.
+    assert binance_exec_job.run_job(gcp, cfg(enabled=False), log=lambda *_: None, client=ex, now_ms=T0) == 0
     op.bucket[bx.SOURCE] = json.dumps(paper([pos()])).encode()
     binance_exec_job.run_job(gcp, cfg(), log=lambda *_: None, client=ex, now_ms=T0 + H)
     st = json.loads(op.bucket[bx.FILE])

@@ -257,7 +257,9 @@ de pertes), tout en brut et en net.
 - Clés Binance dans Secret Manager (`binance-testnet-api-key`, `binance-testnet-api-secret`), exposées au seul job
   sous `BINANCE_TESTNET_API_KEY` / `BINANCE_TESTNET_API_SECRET` ; sans elles, `lastRun.status = "not-configured"`.
   Test de connexion : `gcloud run jobs execute tr-binance-exec --args=--smoke-test` (un ordre minimal, stop posé puis
-  annulé, fermeture ; n'écrit rien). Configuration `executionTestnet` (`enabled`, `scale` ]0 ; 50],
+  annulé, fermeture ; n'écrit rien). Seul `executionTestnet.enabled` côté GitHub décide de lancer le job, qui ignore
+  sa propre copie de ce drapeau ; les autres réglages (`scale`, plafond, levier) sont lus dans l'image du job :
+  les modifier impose de redéployer le job. Configuration `executionTestnet` (`enabled`, `scale` ]0 ; 50],
   `maxOrderNotionalUsdt`, `leverage` 1-20), validée par `Config.validate` (exige `trendOpti.enabled`).
 - Client signé HMAC-SHA256 (bibliothèque standard), horloge recalée sur `/fapi/v1/time`, sans redirection, réponse
   bornée. `validate_trading_url` n'autorise que `https://demo-fapi.binance.com` et une liste fermée de routes
