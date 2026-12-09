@@ -95,9 +95,10 @@ Déroulé d'un scan (`scanner/main.py`, `scan_once`) :
 | `universe-snapshot.json` | Tableau de l'univers scanné. |
 | `trend4h-paper.json` | État de la simulation Tendance 4H : capital, positions, ordres en attente, trades, cassures évaluées, situation par crypto (`watch`), courbe de capital, statistiques, dernier passage. |
 | `ai-analyst.json` | Analyste IA en test : avis par clôture 4H, notation, statistiques, dernier passage. |
-| `trend-combo-paper.json` | Second portefeuille (4H + renfort 1H) : `book4h`, `book1h` (même forme que la Tendance 4H), capital commun, courbe et statistiques. |
+| `trend-combo-paper.json` | Dernier état figé de l'ancien portefeuille combo, positions ouvertes incluses. |
 | `ai-combo.json` | Analyste IA dédié au second portefeuille (même forme que `ai-analyst.json`, avis `breakout4h` / `breakout1h`). |
 | `trend-opti-paper.json` | Troisième portefeuille (4H + 1H optimisé), même forme que `trend-combo-paper.json`. |
+| `trend-opti-atr15-paper.json` | Simulation indépendante à 1,5 ATR et valeur de référence au démarrage ; jamais utilisée par l'exécution Binance. |
 | `execution-testnet.json` | Copie sur l'environnement de test Binance : `legs` (ouvertes), `closed` (écarts, R simulé / réel, frais), `events`, `stats`, `positionCheck`, `account` (solde fictif), `lastRun`. Aucune clé ni signature. |
 | `frontend/data/badge.json` | Badge d'état (heure UTC, santé). |
 
@@ -217,9 +218,10 @@ de pertes), tout en brut et en net.
   retirés ; 1 200 analyses conservées.
 
 ### 8.7 Second portefeuille 4H + renfort 1H (`scanner/trend_combo.py`, `scanner/ai_combo.py`)
+- Simulation combo arrêtée ; dernier état conservé. Ses fonctions de calcul restent utilisées par l'optimisé.
 - Modules distincts, copies volontaires de `trend4h.py` et `ai_analyst.py` : la simulation et l'IA de la
-  Tendance 4H ne sont ni import\u00e9es ni modifi\u00e9es. \u00c9tapes s\u00e9par\u00e9es du workflow (`continue-on-error`), avec
-  leur propre jeton GCP (`gcp2`).
+  Tendance 4H ne sont ni import\u00e9es ni modifi\u00e9es. Le moteur combo n'est plus lancé par le workflow ;
+  l'étape de son analyste reste en place mais désactivée par la configuration.
 - `trend_combo` : bougies 4H (`trend4h.klineLimit`) et 1H (`trendCombo.h1KlineLimit`), un appel
   `premiumIndex`. Livre 4H = r\u00e8gles `trend4h` avec `risk4hPct` ; livre 1H = m\u00eames filtres avec
   `h1ChannelBars` / `h1TrailBars` / `h1StopAtr` et `risk1hPct`, tendance BTC = derni\u00e8re bougie 4H cl\u00f4tur\u00e9e
@@ -244,6 +246,9 @@ de pertes), tout en brut et en net.
   `rules` (`slots-<maxSameSide>-h1-<h1SlotWeight>`) identifie les règles de l'état : s'il diffère de la
   configuration, l'état repart de `startCapital` et l'ancien passage est résumé dans `previousRuns`
   (5 derniers). Le renfort 1H exige toujours une position 4H du même sens.
+- `scanner/trend_opti_atr15.py` réutilise le moteur avec une copie de la configuration, des stops à 1,5 ATR
+  dans chaque livre et un fichier distinct. Il initialise sa comparaison uniquement si l'état 2 ATR est sain
+  et récent, ignore les signaux antérieurs à son démarrage et ne transmet aucun ordre à Binance.
 
 ### 8.9 Exécution sur l'environnement de test Binance (`scanner/binance_exec.py`)
 - Binance refuse les machines GitHub (HTTP 451, pays non autorisé) : les ordres partent d'un job Cloud Run à Paris.

@@ -47,7 +47,7 @@ const shadowCell = (sh) => {
   return "entrée à l’ouverture suivante";
 };
 
-const state = { trend: null, ai: null, embeddedLoaded: false };
+const state = { trend: null, embeddedLoaded: false };
 
 /* ------------------------------------------------------------------ data */
 // Data is read from the repo so the static host need not redeploy on every scan commit.
@@ -69,7 +69,6 @@ async function loadJSON(name) {
 async function refreshData() {
   try {
     state.trend = await loadJSON("trend4h-paper.json");
-    state.ai = await loadJSON("ai-analyst.json").catch(() => null);
     state.embeddedLoaded = false;
     $("preview-notice").classList.add("hidden");
   } catch (err) {
@@ -119,7 +118,7 @@ function renderSystem(t) {
 }
 
 // Last 4H candles with the levels that matter for this crypto (all values are coerced to numbers).
-function miniChart(w, pos, p) {
+function miniChart(w, pos, p, marketOnly = false) {
   const rows = (Array.isArray(w?.candles) ? w.candles : [])
     .map(r => Array.isArray(r) ? r.slice(0, 5).map(Number) : [])
     .filter(r => r.length === 5 && r.every(Number.isFinite));
@@ -128,7 +127,7 @@ function miniChart(w, pos, p) {
   const step = (W - 2 * PAD) / n;
   const channel = Math.min(n, Number(p.channelBars) + 1 || n);
   const entryIdx = pos ? Math.max(0, rows.findIndex(r => r[0] >= Number(pos.entryTime))) : 0;
-  const levels = (pos
+  const levels = (marketOnly ? [] : pos
     ? [[pos.entryPrice, "lvl-entry", entryIdx], [pos.stop, "lvl-stop", entryIdx], [pos.trailLevel, "lvl-trail", entryIdx]]
     : [[w.channelHigh, "lvl-trail", n - channel], [w.channelLow, "lvl-stop", n - channel]])
     .map(([v, cls, from]) => [Number(v), cls, from]).filter(([v]) => v != null && Number.isFinite(v) && v > 0);
@@ -145,11 +144,11 @@ function miniChart(w, pos, p) {
   }).join("");
   const lines = levels.map(([v, cls, from]) =>
     `<line class="${cls}" x1="${(PAD + from * step).toFixed(1)}" x2="${W - PAD}" y1="${y(v)}" y2="${y(v)}"/>`).join("");
-  const legend = pos
+  const legend = marketOnly ? "" : pos
     ? `<span class="lg-entry">entrée</span><span class="lg-stop">stop</span><span class="lg-trail">sortie suiveuse</span>`
     : `<span class="lg-trail">seuil d’achat</span><span class="lg-stop">seuil de vente</span>`;
   return `<svg class="mini-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Bougies 4H">${candles}${lines}</svg>
-    <div class="mini-legend">${n} bougies 4H · ${legend}</div>`;
+    <div class="mini-legend">${n} bougies 4H${legend ? ` · ${legend}` : ""}</div>`;
 }
 const levelNote = (level, price, dir, allowed) => {
   if (!allowed) return "bloqué par le filtre tendance";
@@ -230,99 +229,7 @@ function trendCard(sym, t, p) {
         <span class="setup-state ${badgeCls}">${escapeHtml(badge)}</span></div>
       ${miniChart(w, pos, p)}
       ${body}
-      ${aiCardView(sym)}
     </article>`;
-}
-
-/* ------------------------------------------------------- analyste IA */
-const DIRECTION_LABELS = { UP: ["hausse", "dir-l"], DOWN: ["baisse", "dir-s"], NEUTRAL: ["neutre", "muted"] };
-const aiAnalyses = () => Array.isArray(state.ai?.analyses) ? state.ai.analyses : [];
-const httpsUrl = (u) => typeof u === "string" && /^https:\/\//.test(u) ? u : null;
-const decisionHtml = (b) => b ? `<b class="${b.decision === "GO" ? "dir-l" : "dir-s"}">${b.decision === "GO" ? "GO" : "NO-GO"}</b> (${Number(b.probTarget)} % d’atteindre +2R)` : "—";
-
-function aiCardView(sym) {
-  const a = aiAnalyses().slice(-1)[0];
-  const v = a?.assets?.[sym];
-  if (!v || typeof v !== "object") return "";
-  const [label, cls] = DIRECTION_LABELS[v.direction] || ["—", "muted"];
-  const open = (Array.isArray(state.ai?.portfolio?.positions) ? state.ai.portfolio.positions : []).find(x => x.symbol === sym);
-  return `<div class="ai-view"><div><span class="ai-tag">Avis IA</span> ${fmtTime(a.barClose)} ·
-      <b class="${cls}">${label} sur 24 h</b> · P(hausse) ${Number(v.probUp)} %${v.breakout ? ` · cassure : ${decisionHtml(v.breakout)}` : ""}</div>
-      <p>${escapeHtml(v.breakout?.reason || v.reason)}${v.risks ? ` <span class="muted">Risques : ${escapeHtml(v.risks)}</span>` : ""}</p>
-      ${aiTradeLine(v.trade)}${open ? `<p><b>Position IA ouverte</b> : ${escapeHtml(sideWord(open.side))} depuis ${fmtPrice(open.entryPrice)} · stop ${fmtPrice(open.stop)}${open.target != null ? ` · objectif ${fmtPrice(open.target)}` : ""} · ${fmtSigned(open.markR)}R</p>` : ""}</div>`;
-}
-
-const AI_EXIT_LABELS = { STOP: "stop", TARGET: "objectif", TIME: "durée max" };
-const AI_TRADE_STATUS = { opened: "ouvert dans le portefeuille IA", "skipped-open": "ignoré : position IA déjà ouverte",
-  "invalid-stop": "rejeté : stop incohérent", "invalid-target": "rejeté : objectif incohérent",
-  "cancelled-gap": "annulé : le prix d’ouverture dépassait le stop", expired: "expiré" };
-function aiTradeLine(t) {
-  if (!t || typeof t !== "object") return "";
-  if (t.action === "NONE") return `<p><b>Trade IA</b> : aucun${t.reason ? ` — ${escapeHtml(t.reason)}` : ""}</p>`;
-  return `<p><b>Trade IA</b> : <b class="${t.action === "LONG" ? "dir-l" : "dir-s"}">${escapeHtml(sideWord(t.action))}</b>
-    (conviction ${Number(t.conviction)} %) · stop ${fmtPrice(t.stop)}${t.target != null ? ` · objectif ${fmtPrice(t.target)}` : ""}
-    · ${Number(t.maxHoldHours)} h max${t.status ? ` · <i>${escapeHtml(AI_TRADE_STATUS[t.status] || t.status)}</i>` : ""}
-    ${t.reason ? `— ${escapeHtml(t.reason)}` : ""}</p>`;
-}
-
-function aiBreakoutCell(e) {
-  const a = aiAnalyses().find(x => x.barClose === e.barClose);
-  const b = a?.assets?.[e.symbol]?.breakout;
-  return b ? `<span title="${escapeHtml(b.reason)}">${decisionHtml(b)}</span>` : "—";
-}
-
-function renderAi() {
-  const ai = state.ai;
-  const run = ai?.lastRun || {};
-  const STATUS = { ok: "analyse faite", "up-to-date": "à jour", "not-configured": "non configuré",
-    "skipped-late": "clôture trop ancienne, ignorée", "gave-up": "échecs répétés sur cette clôture",
-    error: "erreur", "no-data": "pas de données" };
-  const last = aiAnalyses().slice(-1)[0];
-  $("ai-status").textContent = !ai?.version ? "L’analyste démarrera au prochain passage."
-    : `Modèle ${ai.model || "—"} · dernier passage ${fmtAgo(run.at)} : ${STATUS[run.status] || run.status || "—"}`
-      + `${run.error ? ` (${run.error})` : ""} · dernière analyse ${last ? fmtTime(last.barClose) : "aucune"}.`;
-  $("ai-macro").textContent = last?.macro ? `Macro : ${last.macro}` : "";
-  const d = ai?.stats?.direction || {};
-  $("ai-direction").textContent = d.scored
-    ? `Directions à 24 h notées : ${Number(d.scored)} · réussite ${Math.round(100 * Number(d.hitRate))} % sur ${Number(d.called)} avis hausse/baisse`
-      + ` (${Number(d.neutral)} neutres) · score de Brier ${Number(d.brier).toFixed(3)} (hasard = 0,250, plus bas = mieux).`
-    : "Directions à 24 h : premières notes 24 h après la première analyse.";
-  const m = ai?.stats?.breakouts || {};
-  const cell = (g) => g && g.count
-    ? `${Number(g.count)} cassure(s) · ${g.closed ? `moyenne ${fmtSigned(g.avgR)}R sur ${Number(g.closed)} terminée(s)` : "en cours"}` : "—";
-  document.querySelector("#ai-matrix tbody").innerHTML = [["taken", "Nous : prise"], ["rejected", "Nous : écartée"]]
-    .map(([k, label]) => `<tr><th>${label}</th><td>${cell(m[`${k}_GO`])}</td><td>${cell(m[`${k}_NO_GO`])}</td></tr>`).join("");
-  const queries = Array.isArray(last?.queries) ? last.queries : [];
-  const ps = ai?.stats?.portfolio;
-  const sys = state.trend?.stats || {};
-  $("ai-portfolio").textContent = ps
-    ? `Portefeuille IA : ${fmtEur(ps.equityMarked)} (${fmtSigned(ps.returnPct, 2, " %")}) · ${Number(ps.trades)} trade(s) clos`
-      + `${ps.trades ? `, ${Math.round(100 * Number(ps.winRate))} % gagnants, moyenne ${fmtSigned(ps.avgR)}R` : ""} · ${Number(ps.open)} ouvert(s)`
-      + ` — Système : ${fmtEur(sys.equityMarked)} (${fmtSigned(sys.returnPct, 2, " %")}).`
-    : "Portefeuille IA : démarre avec la prochaine analyse.";
-  const pf = ai?.portfolio || {};
-  const rows = [
-    ...(Array.isArray(pf.positions) ? pf.positions : []).map(x => ({ ...x, open: true })),
-    ...(Array.isArray(pf.trades) ? pf.trades : []).slice().reverse(),
-  ].slice(0, 100);
-  $("ai-trades-empty").classList.toggle("hidden", rows.length > 0);
-  document.querySelector("#ai-trades-table tbody").innerHTML = rows.map(x => `<tr>
-      <td>${fmtTime(x.entryTime)}</td>
-      <td><b>${escapeHtml(x.symbol)}</b></td>
-      <td class="${sideClass(x.side)}">${escapeHtml(sideWord(x.side))}</td>
-      <td>${fmtPrice(x.entryPrice)}</td>
-      <td>${fmtPrice(x.stop)}</td>
-      <td>${x.target != null ? fmtPrice(x.target) : "—"}</td>
-      <td>${x.open ? "en cours" : `${fmtPrice(x.exitPrice)} · ${escapeHtml(AI_EXIT_LABELS[x.exitReason] || x.exitReason)}`}</td>
-      <td>${fmtSigned(x.open ? x.markR : x.rNet)}R</td>
-      <td title="${escapeHtml(x.reason)}">${Number(x.conviction)} %</td>
-    </tr>`).join("");
-  const sources = Array.isArray(last?.sources) ? last.sources : [];
-  $("ai-sources").innerHTML = [
-    queries.length ? `Recherches Google : ${queries.map(q => `<a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q)}</a>`).join(" · ")}` : "",
-    sources.length ? `Sources : ${sources.filter(s => httpsUrl(s?.uri)).map(s => `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title || "source")}</a>`).join(" · ")}`
-      : queries.length ? "Sources : non transmises par Google pour cette analyse." : "",
-  ].filter(Boolean).map(x => `<p>${x}</p>`).join("");
 }
 
 function renderTrend() {
@@ -383,7 +290,6 @@ function renderTrend() {
       <td>${e.trendAligned == null ? "—" : (e.trendAligned ? "dans le sens" : "contre")}</td>
       <td>${e.taken ? "<b>Prise</b>" : escapeHtml(`Écartée : ${reasons.join(", ")}`)}</td>
       <td>${shadowCell(e.shadow)}</td>
-      <td>${aiBreakoutCell(e)}</td>
     </tr>`;
   }).join("");
   const ss = t.shadowStats || {};
@@ -392,7 +298,6 @@ function renderTrend() {
     : `${label} : aucune`;
   $("trend-shadow-summary").textContent = `${line("Cassures prises", ss.taken)} · ${line("Cassures écartées", ss.rejected)}. `
     + "Résultats en R après frais, hors financement.";
-  renderAi();
 
   const symbolList = symbols.length ? symbols.map(escapeHtml).join(", ") : "—";
   $("trend-rules-list").innerHTML = [
@@ -409,9 +314,8 @@ function renderTrend() {
 }
 
 /* ------------------------------------------- 4H + renfort 1H (second portfolio) */
-const combo = { state: null, ai: null };
+const combo = { state: null };
 const BOOK_LABELS = { "4h": "4H", "1h": "renfort 1H" };
-const cbAnalyses = () => Array.isArray(combo.ai?.analyses) ? combo.ai.analyses : [];
 const asList = (v) => Array.isArray(v) ? v : [];
 
 function selectTab(name) {
@@ -424,8 +328,7 @@ function selectTab(name) {
 }
 
 async function refreshCombo() {
-  combo.state = await loadJSON("trend-combo-paper.json").catch(() => null);
-  combo.ai = await loadJSON("ai-combo.json").catch(() => null);
+  combo.state = await loadJSON("trend-opti-atr15-paper.json").catch(() => null);
   renderCombo();
 }
 
@@ -450,17 +353,6 @@ function comboCard(sym, b4, b1) {
   else if (p4 && w1) lines.push(`<p><b>Renfort 1H</b> : en attente d\u2019une cl\u00f4ture 1H ${p4.side === "LONG"
     ? `au-dessus de ${fmtPrice(w1.channelHigh)}` : `sous ${fmtPrice(w1.channelLow)}`} (plus ${p4.side === "LONG" ? "haut" : "bas"} des 160 derni\u00e8res bougies 1H, avec les 3 filtres)</p>`);
   else lines.push("<p><b>Renfort 1H</b> : possible seulement pendant une position 4H, dans le m\u00eame sens.</p>");
-  const a = cbAnalyses().slice(-1)[0];
-  const v = a?.assets?.[sym];
-  if (v && typeof v === "object") {
-    const [label, cls] = DIRECTION_LABELS[v.direction] || ["\u2014", "muted"];
-    const views = ["4h", "1h"].filter(f => v[`breakout${f}`])
-      .map(f => ` \u00b7 cassure ${BOOK_LABELS[f]} : ${decisionHtml(v[`breakout${f}`])}`).join("");
-    lines.push(`<div class="ai-view"><div><span class="ai-tag">Avis IA</span> ${fmtTime(a.barClose)} \u00b7
-      <b class="${cls}">${label} sur 24 h</b> \u00b7 P(hausse) ${Number(v.probUp)} %${views}</div>
-      <p>${escapeHtml(v.breakout1h?.reason || v.breakout4h?.reason || v.reason)}${v.risks ? ` <span class="muted">Risques : ${escapeHtml(v.risks)}</span>` : ""}</p>
-      ${aiTradeLine(v.trade)}</div>`);
-  }
   const badge = p4 && p1 ? ["4H + renfort", p4.side === "LONG" ? "long" : "short"]
     : p4 ? [`${sideWord(p4.side)} 4H`, p4.side === "LONG" ? "long" : "short"] : ["Pas de trade", ""];
   return `<article class="card setup-card">
@@ -471,72 +363,43 @@ function comboCard(sym, b4, b1) {
     </article>`;
 }
 
-function cbAiCell(frame, e) {
-  const a = cbAnalyses().find(x => x.barClose === e.barClose);
-  const b = a?.assets?.[e.symbol]?.[`breakout${frame}`];
-  return b ? `<span title="${escapeHtml(b.reason)}">${decisionHtml(b)}</span>` : "\u2014";
-}
-
-function renderComboAi() {
-  const ai = combo.ai;
-  const run = ai?.lastRun || {};
-  const STATUS = { ok: "analyse faite", "up-to-date": "\u00e0 jour", waiting: "en attente d\u2019une cl\u00f4ture 4H ou d\u2019une cassure",
-    "not-configured": "non configur\u00e9", "skipped-late": "cl\u00f4ture trop ancienne, ignor\u00e9e",
-    "gave-up": "\u00e9checs r\u00e9p\u00e9t\u00e9s sur cette cl\u00f4ture", error: "erreur", "no-data": "pas de donn\u00e9es" };
-  const last = cbAnalyses().slice(-1)[0];
-  $("cb-ai-status").textContent = !ai?.version ? "L\u2019analyste de ce portefeuille d\u00e9marrera au prochain passage."
-    : `Mod\u00e8le ${ai.model || "\u2014"} \u00b7 dernier passage ${fmtAgo(run.at)} : ${STATUS[run.status] || run.status || "\u2014"}`
-      + `${run.error ? ` (${run.error})` : ""} \u00b7 derni\u00e8re analyse ${last ? fmtTime(last.barClose) : "aucune"}.`;
-  $("cb-ai-macro").textContent = last?.macro ? `Macro : ${last.macro}` : "";
-  const d = ai?.stats?.direction || {};
-  $("cb-ai-direction").textContent = d.scored
-    ? `Directions \u00e0 24 h not\u00e9es : ${Number(d.scored)} \u00b7 r\u00e9ussite ${Math.round(100 * Number(d.hitRate))} % sur ${Number(d.called)} avis hausse/baisse`
-      + ` (${Number(d.neutral)} neutres) \u00b7 score de Brier ${Number(d.brier).toFixed(3)} (hasard = 0,250, plus bas = mieux).`
-    : "Directions \u00e0 24 h : premi\u00e8res notes 24 h apr\u00e8s la premi\u00e8re analyse.";
-  const ps = ai?.stats?.portfolio;
-  const sys = combo.state?.stats || {};
-  $("cb-ai-portfolio").textContent = ps
-    ? `Portefeuille IA : ${fmtEur(ps.equityMarked)} (${fmtSigned(ps.returnPct, 2, " %")}) \u00b7 ${Number(ps.trades)} trade(s) clos`
-      + `${ps.trades ? `, ${Math.round(100 * Number(ps.winRate))} % gagnants, moyenne ${fmtSigned(ps.avgR)}R` : ""} \u00b7 ${Number(ps.open)} ouvert(s)`
-      + ` \u2014 4H + renfort 1H : ${fmtEur(sys.equityMarked)} (${fmtSigned(sys.returnPct, 2, " %")}).`
-    : "Portefeuille IA : d\u00e9marre avec la prochaine analyse.";
-  const pf = ai?.portfolio || {};
-  const rows = [...asList(pf.positions).map(x => ({ ...x, open: true })), ...asList(pf.trades).slice().reverse()].slice(0, 100);
-  $("cb-ai-trades-empty").classList.toggle("hidden", rows.length > 0);
-  document.querySelector("#cb-ai-trades-table tbody").innerHTML = rows.map(x => `<tr>
-      <td>${fmtTime(x.entryTime)}</td>
-      <td><b>${escapeHtml(x.symbol)}</b></td>
-      <td class="${sideClass(x.side)}">${escapeHtml(sideWord(x.side))}</td>
-      <td>${fmtPrice(x.entryPrice)}</td>
-      <td>${fmtPrice(x.stop)}</td>
-      <td>${x.target != null ? fmtPrice(x.target) : "\u2014"}</td>
-      <td>${x.open ? "en cours" : `${fmtPrice(x.exitPrice)} \u00b7 ${escapeHtml(AI_EXIT_LABELS[x.exitReason] || x.exitReason)}`}</td>
-      <td>${fmtSigned(x.open ? x.markR : x.rNet)}R</td>
-      <td title="${escapeHtml(x.reason)}">${Number(x.conviction)} %</td>
-    </tr>`).join("");
-  const m = ai?.stats?.breakouts || {};
-  const cell = (g) => g && g.count
-    ? `${Number(g.count)} cassure(s) \u00b7 ${g.closed ? `moyenne ${fmtSigned(g.avgR)}R sur ${Number(g.closed)} termin\u00e9e(s)` : "en cours"}` : "\u2014";
-  document.querySelector("#cb-ai-matrix tbody").innerHTML = [["taken", "Nous : prise"], ["rejected", "Nous : \u00e9cart\u00e9e"]]
-    .map(([k, label]) => `<tr><th>${label}</th><td>${cell(m[`${k}_GO`])}</td><td>${cell(m[`${k}_NO_GO`])}</td></tr>`).join("");
-  const queries = asList(last?.queries);
-  const sources = asList(last?.sources);
-  $("cb-ai-sources").innerHTML = [
-    queries.length ? `Recherches Google : ${queries.map(q => `<a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q)}</a>`).join(" \u00b7 ")}` : "",
-    sources.length ? `Sources : ${sources.filter(s => httpsUrl(s?.uri)).map(s => `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title || "source")}</a>`).join(" \u00b7 ")}`
-      : queries.length ? "Sources : non transmises par Google pour cette analyse." : "",
-  ].filter(Boolean).map(x => `<p>${x}</p>`).join("");
-}
-
 function renderCombo() {
   const c = combo.state;
   const notice = $("cb-notice");
   if (!c || !c.version) {
-    notice.textContent = "Ce portefeuille d\u00e9marrera au prochain passage du moteur : aucune donn\u00e9e pour le moment.";
+    notice.textContent = c
+      ? "Simulation non démarrée : le capital initial prévu est de 500 €. Les données apparaîtront après déploiement et premier passage réussi."
+      : "Données 1,5 ATR indisponibles : impossible de vérifier si la simulation a démarré.";
     notice.classList.remove("hidden");
-    renderComboAi();
+    $("cb-subtitle").textContent = c
+      ? "Capital initial prévu : 500 € fictifs · simulation indépendante · aucun ordre Binance."
+      : "Simulation indépendante · état indisponible · aucun ordre Binance.";
+    for (const id of ["cb-equity", "cb-equity-sub", "cb-open", "cb-open-sub", "cb-trades", "cb-trades-sub", "cb-dd", "cb-started"]) {
+      $(id).textContent = "—";
+    }
+    for (const selector of ["#cb-trades-table tbody", "#cb-evaluations-table tbody"]) {
+      document.querySelector(selector).innerHTML = "";
+    }
+    $("cb-trades-empty").classList.add("hidden");
+    $("cb-evaluations-empty").classList.add("hidden");
+    $("cb-shadow-summary").textContent = "";
+    $("cb-rules-list").innerHTML = "";
+    const ref = opti.state;
+    const book = ref?.book4h || {};
+    const symbols = asList(book.params?.symbols);
+    $("cb-grid").innerHTML = symbols.map(sym => {
+      const watch = book.watch?.[sym];
+      if (!watch) return "";
+      return `<article class="card setup-card"><h3>${escapeHtml(String(sym).replace(/USDT$/, ""))}</h3>
+        ${miniChart(watch, null, book.params, true)}
+        <p class="small muted">Marché 4H issu du 2 ATR (${fmtTime(ref.generatedAt)}) · aucune position 1,5 ATR affichée.</p></article>`;
+    }).join("");
+    $("cb-market-notice").textContent = symbols.length
+      ? "En attente des données 1,5 ATR : graphiques de marché issus du 2 ATR, sans ses positions ni ses niveaux."
+      : "Graphiques indisponibles : données de marché du 2 ATR absentes.";
     return;
   }
+  $("cb-market-notice").textContent = "";
   const b4 = c.book4h || {}, b1 = c.book1h || {};
   const p = c.params || {};
   const s = c.stats || {};
@@ -545,10 +408,12 @@ function renderCombo() {
   notice.textContent = errors.length ? `Dernier passage d\u00e9grad\u00e9 : ${errors.join(" \u00b7 ")}` : "";
   notice.classList.toggle("hidden", !errors.length);
   $("cb-subtitle").textContent = `Capital fictif de d\u00e9part ${fmtEur(c.startCapital)} \u00b7 risque ${Number(p.risk4hPct)} % par trade 4H`
-    + ` et ${Number(p.risk1hPct)} % par renfort 1H \u00b7 ind\u00e9pendant de la Tendance 4H \u00b7 aucun ordre r\u00e9el.`;
-  const solo = state.trend?.stats;
+    + ` et ${Number(p.risk1hPct)} % par renfort 1H \u00b7 stop 1,5 ATR \u00b7 renfort = \u00bd place \u00b7 aucune ex\u00e9cution Binance.`;
   $("cb-equity").textContent = fmtEur(s.equityMarked);
-  $("cb-equity-sub").textContent = `${fmtSigned(s.returnPct, 2, " %")}${solo ? ` \u00b7 Tendance 4H seule : ${fmtSigned(solo.returnPct, 2, " %")}` : ""}`;
+  const baseline = Number(c.comparison?.referenceStartEquity);
+  const reference = Number(opti.state?.stats?.equityMarked);
+  const refReturn = baseline > 0 && reference > 0 ? 100 * (reference / baseline - 1) : null;
+  $("cb-equity-sub").textContent = `${fmtSigned(s.returnPct, 2, " %")}${refReturn == null ? "" : ` · 2 ATR depuis ce départ : ${fmtSigned(refReturn, 2, " %")}`}`;
   $("cb-open").textContent = `${Number(s4.openPositions ?? 0)} 4H \u00b7 ${Number(s1.openPositions ?? 0)} 1H`;
   $("cb-open-sub").textContent = s.exposure != null ? `exposition ${Number(s.exposure).toFixed(2)}\u00d7 le capital` : "\u2014";
   $("cb-trades").textContent = `${Number(s4.trades ?? 0)} 4H \u00b7 ${Number(s1.trades ?? 0)} 1H`;
@@ -588,7 +453,6 @@ function renderCombo() {
       <td>${e.relVolume != null ? `${Number(e.relVolume).toFixed(2)}\u00d7` : "\u2014"}</td>
       <td>${e.taken ? "<b>Prise</b>" : escapeHtml(`\u00c9cart\u00e9e : ${asList(e.reasons).join(", ")}`)}</td>
       <td>${shadowCell(e.shadow)}</td>
-      <td>${cbAiCell(e.frame, e)}</td>
     </tr>`).join("");
   const line = (label, g) => g && g.count
     ? `${label} : ${Number(g.count)} (${Number(g.closed)} termin\u00e9e(s)${g.closed ? `, moyenne ${fmtSigned(g.avgR)}R, total ${fmtSigned(g.totalR)}R` : ""})`
@@ -599,12 +463,11 @@ function renderCombo() {
 
   const bp = b4.params || {};
   $("cb-rules-list").innerHTML = [
-    `Livre 4H : exactement les r\u00e8gles de la Tendance 4H (canal ${Number(bp.channelBars)}, sortie suiveuse ${Number(bp.trailBars)}, stop ${Number(bp.stopAtr)} \u00d7 ATR, 3 filtres), risque ${Number(p.risk4hPct)} % par trade.`,
+    `Livre 4H : canal ${Number(bp.channelBars)}, sortie suiveuse ${Number(bp.trailBars)}, stop ${Number(bp.stopAtr)} \u00d7 ATR, filtre BTC EMA ${Number(p.trendEma)}, volume et financement ; risque ${Number(p.risk4hPct)} % par trade.`,
     `Renfort 1H : cl\u00f4ture 1H au-del\u00e0 du plus haut / plus bas des ${Number(p.h1ChannelBars)} bougies 1H, avec les m\u00eames 3 filtres (tendance BTC lue en 4H), uniquement pendant une position 4H ouverte dans le m\u00eame sens, risque ${Number(p.risk1hPct)} % par trade.`,
     `Renfort 1H : stop ${Number(p.h1StopAtr)} \u00d7 ATR 1H, sortie suiveuse sur les ${Number(p.h1TrailBars)} derni\u00e8res bougies 1H.`,
-    `Capital commun de ${fmtEur(c.startCapital)}, gains r\u00e9investis ; m\u00eames frais, glissement et financement que la Tendance 4H.`,
+    `Maximum ${Number(p.maxSameSide)} places par sens ; un renfort occupe ${Number(p.h1SlotWeight)} place. Capital fictif ${fmtEur(c.startCapital)} ; frais, glissement et financement simul\u00e9s.`,
   ].map(x => `<li>${x}</li>`).join("");
-  renderComboAi();
 }
 
 $("tab-main").addEventListener("click", () => selectTab("main"));
@@ -617,6 +480,7 @@ async function refreshOpti() {
   opti.state = await loadJSON("trend-opti-paper.json").catch(() => null);
   opti.exec = await loadJSON("execution-testnet.json").catch(() => null);
   renderOpti();
+  renderCombo();
   renderExec();
 }
 
@@ -635,7 +499,7 @@ function renderExec() {
   const errors = asList(run.errors);
   $("ex-status").textContent = EXEC_STATUS[run.status] || String(run.status ?? "—");
   $("ex-status-sub").textContent = `${fmtAgo(run.at)}${errors.length ? ` · ${errors.join(" · ")}` : ""}`;
-  $("ex-subtitle").textContent = `Copie des trades du portefeuille « 4H + 1H optimisé » (taille ×${Number(x.scale)}) sur le compte de démonstration Binance`
+  $("ex-subtitle").textContent = `Copie des trades de l’optimisé 2 ATR (taille ×${Number(x.scale)}) sur le compte de démonstration Binance`
     + ` (fonds fictifs) depuis le ${fmtTime(x.startedAt)}${x.account ? ` · solde test ${fmtPrice(x.account.balanceUsdt)} USDT` : ""}.`;
   $("ex-open").textContent = String(Number(s.open ?? 0));
   $("ex-open-sub").textContent = `${Number(s.closed ?? 0)} clôturées · ${Number(s.skipped ?? 0)} non copiées`;
@@ -711,10 +575,8 @@ function renderOpti() {
   $("op-subtitle").textContent = `Capital fictif de d\u00e9part ${fmtEur(c.startCapital)} \u00b7 risque ${Number(p.risk4hPct)} % par trade 4H`
     + ` et ${Number(p.risk1hPct)} % par renfort 1H \u00b7 ${slotTxt}`
     + ` \u00b7 ind\u00e9pendant des deux autres \u00b7 aucun ordre r\u00e9el.`;
-  const others = [["Tendance 4H", state.trend?.stats], ["4H + renfort 1H", combo.state?.stats]]
-    .filter(([, x]) => x).map(([label, x]) => `${label} : ${fmtSigned(x.returnPct, 2, " %")}`).join(" \u00b7 ");
   $("op-equity").textContent = fmtEur(s.equityMarked);
-  $("op-equity-sub").textContent = `${fmtSigned(s.returnPct, 2, " %")}${others ? ` \u00b7 ${others}` : ""}`;
+  $("op-equity-sub").textContent = fmtSigned(s.returnPct, 2, " %");
   $("op-open").textContent = `${Number(s4.openPositions ?? 0)} 4H \u00b7 ${Number(s1.openPositions ?? 0)} 1H`;
   $("op-open-sub").textContent = s.exposure != null ? `exposition ${Number(s.exposure).toFixed(2)}\u00d7 le capital` : "\u2014";
   $("op-trades").textContent = `${Number(s4.trades ?? 0)} 4H \u00b7 ${Number(s1.trades ?? 0)} 1H`;

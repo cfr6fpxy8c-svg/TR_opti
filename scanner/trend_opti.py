@@ -223,13 +223,20 @@ def combine(state: dict | None, cfg: Config, candles4: dict, candles1: dict, fun
     return st
 
 
-def run(cfg: Config, client=None, now_ms: int | None = None, log=print) -> dict | None:
+def run(cfg: Config, client=None, now_ms: int | None = None, log=print, *, filename: str = FILE,
+        fresh_after_start: bool = False, initial_metadata: dict | None = None) -> dict | None:
     if not cfg.get("trendOpti.enabled", False):
         log("trend-opti: disabled")
         return None
     p4, p1 = book_params(cfg)
     now = now_ms or int(time.time() * 1000)
-    state = persist.load_json(FILE, None)  # raises rather than wiping an unreadable history
+    state = persist.load_json(filename, None)  # raises rather than wiping an unreadable history
+    if fresh_after_start and (not state or state.get("version") != STATE_VERSION):
+        state = combine(None, cfg, {}, {}, {}, now)
+        if initial_metadata:
+            state.update(copy.deepcopy(initial_metadata))
+        for book in ("book4h", "book1h"):
+            state[book]["lastBarClose"] = {sym: now for sym in p4["symbols"]}
     if client is None:
         from .main import make_client
         client = make_client(cfg)
@@ -263,7 +270,7 @@ def run(cfg: Config, client=None, now_ms: int | None = None, log=print) -> dict 
     else:
         new = combine(state, cfg, candles4, candles1, funding, now)
     new["lastRun"] = {"at": now, "status": "ok" if not errors else "degraded", "errors": errors[:10]}
-    persist.write_data_file(FILE, new)
+    persist.write_data_file(filename, new)
     s = new.get("stats", {})
     log(f"trend-opti: equity {s.get('equityMarked')} | open {s.get('openPositions')} | trades {s.get('trades')}"
         + (f" | errors: {'; '.join(errors)}" if errors else ""))

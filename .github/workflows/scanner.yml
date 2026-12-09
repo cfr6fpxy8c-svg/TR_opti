@@ -98,11 +98,6 @@ jobs:
           GCP_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
         run: python -m scanner.ai_analyst
 
-      - name: Run Tendance 4H + renfort 1H (second paper portfolio)
-        id: trendcombo
-        run: python -m scanner.trend_combo
-        continue-on-error: true
-
       - name: Authenticate to Google Cloud for the combo analyst (keyless)
         id: gcp2
         if: env.GCP_CONFIGURED == 'true'
@@ -128,6 +123,12 @@ jobs:
       - name: Run 4H + 1H optimise (third paper portfolio)
         id: trendopti
         run: python -m scanner.trend_opti
+        continue-on-error: true
+
+      - name: Run optimised portfolio with 1.5 ATR (paper only)
+        id: trendcombo
+        if: steps.trendopti.outcome == 'success'
+        run: python -m scanner.trend_opti_atr15
         continue-on-error: true
 
       - name: Authenticate to Google Cloud for the Binance demo copy (keyless)
@@ -175,6 +176,7 @@ jobs:
             data/trend-combo-paper.json
             data/ai-combo.json
             data/trend-opti-paper.json
+            data/trend-opti-atr15-paper.json
             data/execution-testnet.json
             frontend/data/signals.json
             frontend/data/performance.json
@@ -187,6 +189,7 @@ jobs:
             frontend/data/trend-combo-paper.json
             frontend/data/ai-combo.json
             frontend/data/trend-opti-paper.json
+            frontend/data/trend-opti-atr15-paper.json
             frontend/data/execution-testnet.json
             frontend/data/badge.json
 

@@ -228,7 +228,7 @@
     "_doc": "Analyste IA en test (aucun effet sur les trades). A chaque cloture 4H, Gemini (Vertex AI, recherche Google) recoit nos faits sans notre verdict et donne une direction 24 h + P(hausse) par crypto et GO / NO_GO sur chaque cassure. Projet et jeton : secrets GitHub GCP_* (Workload Identity Federation). Pas d'analyse si la cloture date de plus de maxDelayMinutes."
   },
   "trendCombo": {
-    "enabled": true,
+    "enabled": false,
     "aiEnabled": false,
     "startCapital": 500,
     "risk4hPct": 1.0,
@@ -252,6 +252,10 @@
     "h1StopAtr": 2.0,
     "h1KlineLimit": 1000,
     "_doc": "Troisieme portefeuille en simulation (trend-opti-paper.json), independant des deux autres : memes regles que trendCombo avec 3 reglages issus de la recherche : tendance BTC 4H vs EMA trendEma, au plus maxSameSide places occupees dans le meme sens (4H et 1H comptes ensemble ; une position 4H = 1 place, un renfort 1H = h1SlotWeight place, 0,5 depuis l'etude du 02/12/2026), risque risk4hPct / risk1hPct. Changer maxSameSide ou h1SlotWeight redemarre le portefeuille a startCapital. Pas d'analyste IA."
+  },
+  "trendOptiAtr15": {
+    "enabled": true,
+    "_doc": "Simulation indépendante de l'optimisé : stop initial 1,5 ATR en 4H et 1H ; aucun ordre Binance."
   },
   "executionTestnet": {
     "enabled": true,

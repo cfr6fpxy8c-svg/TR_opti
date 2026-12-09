@@ -142,8 +142,9 @@ Indicateurs de performance :
 
 ## 9. Dashboard
 
-Une seule page, consacrée à la Tendance 4H (voir § 13). Les résultats du scanner BTC 15 min restent
-publiés dans `data/` mais ne sont plus affichés.
+Une seule page présente la Tendance 4H, les simulations optimisées à 2 ATR et 1,5 ATR, et la copie
+Binance démo de l'optimisé 2 ATR. Les résultats du scanner BTC 15 min restent publiés dans `data/`
+mais ne sont plus affichés. L'analyste IA est en pause et n'est plus affiché ; ses données restent conservées.
 
 - État du système : santé du moteur (OK / dégradé / en retard après 45 min / hors ligne après 3 h),
   dernier passage, prochain passage, prochaine clôture 4H.
@@ -155,7 +156,12 @@ publiés dans `data/` mais ne sont plus affichés.
   expliquant pourquoi aucun trade n'est pris (pas de cassure, filtre tendance, volume, financement,
   dernière cassure écartée), avec le stop, la taille et le levier qu'aurait un trade immédiat.
 - Historique des trades ; cassures prises ou écartées avec le motif et leur résultat « si on était
-  entré » (trade fantôme), avec la synthèse prises / écartées ; règles en section repliée.
+  entré » (trade fantôme), avec la synthèse prises / écartées ; cassures et règles en sections repliées.
+- Pour les simulations optimisées, le graphique 4H montre les niveaux de la position 4H ouverte ;
+  les niveaux des renforts 1H sont affichés en texte. L'onglet Binance affiche les positions et trades copiés.
+- Avant le premier état 1,5 ATR, les graphiques peuvent afficher les bougies du 2 ATR sans positions ni niveaux,
+  explicitement identifiées comme données de référence. Un résultat historique est présenté séparément du suivi
+  courant, avec périodes, coûts et risques ; il ne constitue pas une prévision.
 
 Les heures sont affichées en heure de Paris.
 
@@ -237,13 +243,14 @@ pas. Son avis est consigné et noté, il ne déclenche ni ne bloque aucun trade.
 - Une conclusion demande plusieurs mois ; un mois ne donne qu'une tendance.
 - **En pause depuis le 7 décembre 2026** (les deux analystes, `aiAnalyst.enabled` et `trendCombo.aiEnabled` à `false`) :
   après un mois, directions à 24 h au niveau du hasard (Brier 0,246 et 0,242 pour 0,25), portefeuilles IA nettement
-  en dessous des règles (+8,8 % et +3,6 % contre +19 % à +32 %). Aucun appel Vertex AI n'est plus fait ; les
-  derniers résultats restent affichés. Réactivation : remettre les deux réglages à `true`.
+  en dessous des règles (+8,8 % et +3,6 % contre +19 % à +32 %). Aucun appel Vertex AI n'est plus fait ;
+  les anciens résultats restent conservés. Une réactivation nécessite de revoir les portefeuilles concernés.
 
-## 15. Second portefeuille : 4H + renfort 1H (simulation)
+## 15. Ancien portefeuille : 4H + renfort 1H (simulation arrêtée)
 
-Portefeuille fictif indépendant, affiché dans l'onglet « 4H + renfort 1H » (l'état du système reste commun
-en haut de page). La Tendance 4H (§ 13) et son analyste IA (§ 14) ne sont pas modifiés.
+Portefeuille fictif arrêté. Son dernier état, y compris les positions alors ouvertes, est conservé dans
+`trend-combo-paper.json` et accessible depuis l'onglet de la variante 1,5 ATR. Ces positions ne sont pas
+transférées à la nouvelle simulation et leur valorisation n'est plus actualisée.
 
 - **Livre 4H** : exactement les règles de la Tendance 4H, risque 1 % par trade.
 - **Renfort 1H** : clôture 1H au-delà du plus haut / plus bas des 160 bougies 1H, mêmes 3 filtres
@@ -273,6 +280,15 @@ que le § 15, avec trois réglages issus de la recherche (choisis sur 2019 → 1
 - Étude du 2 décembre 2026 (moteur d'audit, prix de règlement du financement, `research/results/opti-v2-2026-12-02`) :
   règle de la demi-place 698 000 € (pire baisse −51 %) contre 521 000 € (−51 %) avec 1 place par renfort ;
   vérification 11/2024 → 11/2026 : 2 374 € contre 1 867 €, et 1 797 € contre 1 443 € avec frais doublés.
+
+### Variante parallèle : optimisé 1,5 ATR
+
+L'onglet « Optimisé · 1,5 ATR » remplace l'ancien combo par une simulation indépendante : mêmes règles
+que l'optimisé et demi-places, mais stop initial à 1,5 ATR dans les deux livres. Elle commence avec un
+capital fictif de 500, sans reprendre les positions de l'ancien combo. Aucun ordre Binance n'en découle.
+Le tableau compare les rendements depuis son démarrage avec la valorisation disponible du portefeuille
+2 ATR à cet instant ; les relevés peuvent être légèrement décalés, la référence peut détenir des positions
+antérieures et le test n'est pas une garantie.
 
 ## 17. Exécution sur l'environnement de test Binance (fonds fictifs)
 

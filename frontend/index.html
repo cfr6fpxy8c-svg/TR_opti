@@ -6,8 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="data-source" content="https://raw.githubusercontent.com/cfr6fpxy8c-svg/TR_opti/main/frontend/data/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scanner crypto — Tendance 4H</title>
-<meta name="description" content="Simulation d'une stratégie de tendance 4H sur 5 cryptos. Analyse uniquement, aucun ordre réel.">
+<title>Scanner crypto — Stratégies en test</title>
+<meta name="description" content="Suivi de stratégies crypto simulées et de leur exécution sur Binance démo, sans fonds réels.">
 <link rel="stylesheet" href="styles.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0e14">
@@ -20,7 +20,7 @@
       <span class="brand-icon">₿</span>
       <div>
         <h1>Scanner crypto</h1>
-        <p class="brand-sub">Tendance 4H · BTC · ETH · XRP · BNB · SOL</p>
+        <p class="brand-sub">Stratégies en test · BTC · ETH · XRP · BNB · SOL</p>
       </div>
     </div>
     <div class="top-status"><span class="chip" id="trend-updated">—</span></div>
@@ -44,16 +44,17 @@
   </section>
 
   <nav class="view-tabs section" aria-label="Portefeuilles">
-    <button class="view-tab active" id="tab-main" type="button" aria-selected="true">Tendance 4H</button>
-    <button class="view-tab" id="tab-combo" type="button" aria-selected="false">4H + renfort 1H</button>
-    <button class="view-tab" id="tab-opti" type="button" aria-selected="false">4H + 1H optimisé</button>
-<button class="view-tab" id="tab-binance" type="button" aria-selected="false">Binance (test)</button>
+    <button class="view-tab active" id="tab-main" type="button" aria-selected="true">Tendance 4H · témoin</button>
+    <button class="view-tab" id="tab-combo" type="button" aria-selected="false">Optimisé · 1,5 ATR</button>
+    <button class="view-tab" id="tab-opti" type="button" aria-selected="false">Optimisé · 2 ATR</button>
+    <button class="view-tab" id="tab-binance" type="button" aria-selected="false">Binance démo · 2 ATR</button>
   </nav>
 
 <div id="view-main">
   <section id="trend-summary" class="section">
     <div class="section-head">
-      <div><h2>Capital</h2>
+      <div><h2>Tendance 4H · témoin</h2>
+        <p class="muted small">Stratégie de tendance en 4H, sans renfort 1H : un témoin plus simple pour les comparaisons.</p>
         <p class="muted small" id="trend-subtitle">Capital fictif · aucun ordre réel n’est passé.</p></div>
     </div>
     <div class="grid grid-status">
@@ -84,40 +85,17 @@
     </div>
   </section>
 
-  <details class="card section" id="trend-evaluations" open>
+  <details class="card section" id="trend-evaluations">
     <summary>Cassures détectées (prises ou écartées) et leur résultat si on était entré</summary>
     <p class="small" id="trend-shadow-summary"></p>
     <div class="table-wrap">
       <table class="table" id="trend-evaluations-table">
         <thead><tr><th>Bougie 4H</th><th>Symbole</th><th>Sens</th><th>Clôture</th><th>Volume</th>
-          <th>Sens de BTC</th><th>Décision</th><th>Résultat si pris</th><th>Avis IA</th></tr></thead>
+          <th>Sens de BTC</th><th>Décision</th><th>Résultat si pris</th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="empty small hidden" id="trend-evaluations-empty">Aucune cassure détectée depuis le démarrage.</div>
     </div>
-  </details>
-
-  <details class="card section" id="ai-analyst" open>
-    <summary>Analyste IA (test : son avis n’influence aucun trade)</summary>
-    <p class="small" id="ai-status">—</p>
-    <p class="small" id="ai-macro"></p>
-    <p class="small" id="ai-direction">—</p>
-    <p class="small"><b id="ai-portfolio">—</b></p>
-    <div class="table-wrap">
-      <table class="table compact" id="ai-trades-table">
-        <thead><tr><th>Entrée le</th><th>Symbole</th><th>Sens</th><th>Entrée</th><th>Stop</th><th>Objectif</th>
-          <th>Sortie</th><th>Résultat</th><th>Conviction</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div class="empty small hidden" id="ai-trades-empty">Aucun trade IA pour le moment.</div>
-    </div>
-    <div class="table-wrap">
-      <table class="table compact" id="ai-matrix">
-        <thead><tr><th>Qui avait raison ?</th><th>IA : GO</th><th>IA : NO-GO</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <div class="small muted" id="ai-sources"></div>
   </details>
 
   <details class="card section" id="trend-rules">
@@ -130,8 +108,12 @@
   <div class="notice hidden" id="cb-notice"></div>
   <section class="section">
     <div class="section-head">
-      <div><h2>Capital · 4H + renfort 1H</h2>
-        <p class="muted small" id="cb-subtitle">Second portefeuille fictif, indépendant de la Tendance 4H · aucun ordre réel.</p></div>
+      <div><h2>Capital · Optimisé 1,5 ATR</h2>
+        <p class="muted small">Même stratégie que l’optimisé 2 ATR, avec un stop initial à 1,5 ATR en 4H et 1H ; renfort 1H en demi-place.</p>
+        <p class="muted small" id="cb-subtitle">Capital initial prévu : 500 € fictifs · simulation indépendante · aucun ordre Binance.</p>
+        <p class="muted small">Comparaison depuis le lancement de cette simulation : les valorisations ne sont pas strictement simultanées.
+          La référence peut déjà détenir des positions ; la variante démarre sans position.
+          <a href="data/trend-combo-paper.json">Ancien portefeuille combo (données figées)</a></p></div>
     </div>
     <div class="grid grid-status">
       <div class="card stat"><span class="stat-label">Capital (positions valorisées)</span><span class="stat-value" id="cb-equity">—</span><span class="stat-sub" id="cb-equity-sub">—</span></div>
@@ -143,7 +125,8 @@
 
   <section class="section">
     <div class="section-head"><div><h2>Les 5 cryptos</h2>
-      <p class="muted small">Position 4H, renfort 1H et avis IA de ce portefeuille. Graphique : 60 dernières bougies 4H.</p></div></div>
+      <p class="muted small">Graphique 4H : entrée, stop et sortie suiveuse de la position 4H ouverte. Renfort 1H affiché en texte.</p></div></div>
+    <p class="muted small" id="cb-market-notice"></p>
     <div class="signal-grid" id="cb-grid"></div>
   </section>
 
@@ -159,45 +142,29 @@
     </div>
   </section>
 
-  <details class="card section" open>
+  <details class="card section">
     <summary>Cassures détectées (4H et 1H) et leur résultat si on était entré</summary>
     <p class="small" id="cb-shadow-summary"></p>
     <div class="table-wrap">
       <table class="table" id="cb-evaluations-table">
         <thead><tr><th>Bougie</th><th>Livre</th><th>Symbole</th><th>Sens</th><th>Clôture</th><th>Volume</th>
-          <th>Décision</th><th>Résultat si pris</th><th>Avis IA</th></tr></thead>
+          <th>Décision</th><th>Résultat si pris</th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="empty small hidden" id="cb-evaluations-empty">Aucune cassure détectée depuis le démarrage.</div>
     </div>
   </details>
 
-  <details class="card section" open>
-    <summary>Analyste IA de ce portefeuille (test : son avis n’influence aucun trade)</summary>
-    <p class="small" id="cb-ai-status">—</p>
-    <p class="small" id="cb-ai-macro"></p>
-    <p class="small" id="cb-ai-direction">—</p>
-    <p class="small"><b id="cb-ai-portfolio">—</b></p>
-    <div class="table-wrap">
-      <table class="table compact" id="cb-ai-trades-table">
-        <thead><tr><th>Entrée le</th><th>Symbole</th><th>Sens</th><th>Entrée</th><th>Stop</th><th>Objectif</th>
-          <th>Sortie</th><th>Résultat</th><th>Conviction</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div class="empty small hidden" id="cb-ai-trades-empty">Aucun trade IA pour le moment.</div>
-    </div>
-    <div class="table-wrap">
-      <table class="table compact" id="cb-ai-matrix">
-        <thead><tr><th>Qui avait raison ?</th><th>IA : GO</th><th>IA : NO-GO</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <div class="small muted" id="cb-ai-sources"></div>
-  </details>
-
   <details class="card section">
     <summary>Règles appliquées</summary>
     <ul class="small" id="cb-rules-list"></ul>
+  </details>
+  <details class="card section">
+    <summary>Résultats historiques simulés · 1,5 ATR et 2 ATR</summary>
+    <p class="small">Backtest exploratoire, capital initial de 500 unités, gains réinvestis, frais et glissement simulés. Les règles ont été sélectionnées sur des données historiques : aucune garantie ni prévision de gain futur.</p>
+    <p class="small">Sept. 2019 – 4 nov. 2026 : 1,5 ATR → 1 134 814, pire baisse 54,1 % ; 2 ATR → 698 376, pire baisse 51,0 %.</p>
+    <p class="small">Période de vérification distincte mais réutilisée pour plusieurs essais, 1 nov. 2024 – 4 nov. 2026, départ 500 : 1,5 ATR → 2 707 ; 2 ATR → 2 374. Avec frais et glissement doublés : 1 613 contre 1 797.</p>
+    <p class="small muted">Ces montants sont des unités de simulation, sans conversion EUR/USDT ; ils ne sont pas le capital du test en cours. Les pertes futures peuvent dépasser les baisses historiques.</p>
   </details>
 </div>
 
@@ -205,7 +172,8 @@
   <div class="notice hidden" id="op-notice"></div>
   <section class="section">
     <div class="section-head">
-      <div><h2>Capital · 4H + 1H optimisé</h2>
+      <div><h2>Capital · Optimisé 2 ATR</h2>
+        <p class="muted small">Stratégie de tendance 4H avec renfort 1H en demi-place et stop initial à 2 ATR ; référence copiée sur Binance démo.</p>
         <p class="muted small" id="op-subtitle">Troisième portefeuille fictif, indépendant des deux autres · aucun ordre réel.</p></div>
     </div>
     <div class="grid grid-status">
@@ -218,7 +186,7 @@
 
   <section class="section">
     <div class="section-head"><div><h2>Les 5 cryptos</h2>
-      <p class="muted small">Position 4H et renfort 1H de ce portefeuille. Graphique : 60 dernières bougies 4H.</p></div></div>
+      <p class="muted small">Graphique 4H : entrée, stop et sortie suiveuse de la position 4H ouverte. Renfort 1H affiché en texte.</p></div></div>
     <div class="signal-grid" id="op-grid"></div>
   </section>
 
@@ -234,7 +202,7 @@
     </div>
   </section>
 
-  <details class="card section" open>
+  <details class="card section">
     <summary>Cassures détectées (4H et 1H) et leur résultat si on était entré</summary>
     <p class="small" id="op-shadow-summary"></p>
     <div class="table-wrap">
@@ -247,16 +215,23 @@
     </div>
   </details>
 
-  <details class="card section" open>
+  <details class="card section">
     <summary>Règles appliquées</summary>
     <ul class="small" id="op-rules-list"></ul>
+  </details>
+  <details class="card section">
+    <summary>Résultats historiques simulés · 2 ATR et 1,5 ATR</summary>
+    <p class="small">Backtest exploratoire, capital initial de 500 unités, gains réinvestis, frais et glissement simulés. Les règles ont été sélectionnées sur des données historiques : aucune garantie ni prévision de gain futur.</p>
+    <p class="small">Sept. 2019 – 4 nov. 2026 : 2 ATR → 698 376, pire baisse 51,0 % ; 1,5 ATR → 1 134 814, pire baisse 54,1 %.</p>
+    <p class="small">Période de vérification distincte mais réutilisée pour plusieurs essais, 1 nov. 2024 – 4 nov. 2026, départ 500 : 2 ATR → 2 374 ; 1,5 ATR → 2 707. Avec frais et glissement doublés : 1 797 contre 1 613.</p>
+    <p class="small muted">Ces montants sont des unités de simulation, sans conversion EUR/USDT ; ils ne sont pas le capital du test en cours. Les pertes futures peuvent dépasser les baisses historiques.</p>
   </details>
 </div>
 
 <div id="view-binance" class="hidden">
   <section class="section">
-    <div class="section-head"><div><h2>Binance · environnement de test</h2>
-      <p class="muted small" id="ex-subtitle">Copie des trades du portefeuille « 4H + 1H optimisé » sur le compte de démonstration Binance (fonds fictifs), pour mesurer l’écart avec la simulation.</p></div></div>
+    <div class="section-head"><div><h2>Binance démo · copie 2 ATR</h2>
+      <p class="muted small" id="ex-subtitle">Copie des trades de l’optimisé 2 ATR sur Binance démo, avec des fonds fictifs, pour mesurer les écarts d’exécution.</p></div></div>
     <div class="grid grid-status">
       <div class="card stat"><span class="stat-label">État</span><span class="stat-value" id="ex-status">—</span><span class="stat-sub" id="ex-status-sub">—</span></div>
       <div class="card stat"><span class="stat-label">Positions copiées</span><span class="stat-value" id="ex-open">—</span><span class="stat-sub" id="ex-open-sub">—</span></div>

@@ -1,7 +1,7 @@
 """Third paper portfolio (4H + 1H optimise) -- independent of trend4h / trend_combo."""
 import pytest
 
-from scanner import persist, trend4h, trend_combo, trend_opti
+from scanner import persist, trend4h, trend_combo, trend_opti, trend_opti_atr15
 from scanner.config import Config
 from test_trend_combo import FakeClient, NOW, h1, h4
 
@@ -107,6 +107,59 @@ def test_run_writes_only_its_own_file(stores):
     assert (stores / "data" / trend_opti.FILE).exists()
     assert not (stores / "data" / trend4h.FILE).exists() and not (stores / "data" / trend_combo.FILE).exists()
     assert (stores / "front" / trend_opti.FILE).read_bytes() == (stores / "data" / trend_opti.FILE).read_bytes()
+
+
+def test_atr15_is_independent_and_starts_without_historical_signals(stores):
+    cfg = make_cfg(3, 0.5)
+    cfg.raw["trendOptiAtr15"] = {"enabled": True}
+    reference = trend_opti.run(cfg, FakeClient(), NOW, log=lambda *_: None)
+    before = (stores / "data" / trend_opti.FILE).read_bytes()
+    persist.write_data_file(trend_combo.FILE, {"version": 1, "positions": [{"symbol": "AAAUSDT"}]})
+    old_combo = (stores / "data" / trend_combo.FILE).read_bytes()
+    variant = trend_opti_atr15.run(cfg, FakeClient(), NOW, log=lambda *_: None)
+    assert variant["book4h"]["params"]["stopAtr"] == 1.5
+    assert variant["book1h"]["params"]["stopAtr"] == 1.5
+    assert variant["params"]["h1SlotWeight"] == 0.5
+    assert not variant["book4h"]["positions"] and not variant["book1h"]["positions"]
+    assert variant["comparison"]["referenceStartEquity"] == reference["stats"]["equityMarked"]
+    assert (stores / "data" / trend_opti.FILE).read_bytes() == before
+    assert (stores / "data" / trend_opti_atr15.FILE).exists()
+    assert (stores / "data" / trend_combo.FILE).read_bytes() == old_combo
+    assert cfg.get("trend4h.stopAtr") == cfg.get("trendOpti.h1StopAtr") == 2.0
+    again = trend_opti_atr15.run(cfg, FakeClient(), NOW + 600_000, log=lambda *_: None)
+    assert again["comparison"] == variant["comparison"]
+    assert again["startedAt"] == variant["startedAt"]
+    assert (stores / "data" / trend_opti.FILE).read_bytes() == before
+    assert (stores / "data" / trend_combo.FILE).read_bytes() == old_combo
+
+
+def test_atr15_refuses_missing_or_stale_reference(stores):
+    cfg = make_cfg(3, 0.5)
+    cfg.raw["trendOptiAtr15"] = {"enabled": True}
+    with pytest.raises(ValueError, match="référence"):
+        trend_opti_atr15.run(cfg, FakeClient(), NOW, log=lambda *_: None)
+    assert not (stores / "data" / trend_opti_atr15.FILE).exists()
+    reference = trend_opti.run(cfg, FakeClient(), NOW, log=lambda *_: None)
+    with pytest.raises(ValueError, match="référence"):
+        trend_opti_atr15.run(cfg, FakeClient(), NOW + 300_001, log=lambda *_: None)
+    reference["lastRun"]["status"] = "degraded"
+    persist.write_data_file(trend_opti.FILE, reference)
+    with pytest.raises(ValueError, match="référence"):
+        trend_opti_atr15.run(cfg, FakeClient(), NOW, log=lambda *_: None)
+    assert not (stores / "data" / trend_opti_atr15.FILE).exists()
+
+
+def test_atr15_changes_stop_distance_for_both_books():
+    cfg = make_cfg(3, 0.5)
+    normal = trend_opti.combine(None, cfg, {"AAAUSDT": h4()}, {"AAAUSDT": h1()}, {}, NOW)
+    cfg.raw["trend4h"]["stopAtr"] = 1.5
+    cfg.raw["trendOpti"]["h1StopAtr"] = 1.5
+    variant = trend_opti.combine(None, cfg, {"AAAUSDT": h4()}, {"AAAUSDT": h1()}, {}, NOW)
+    for book in ("book4h", "book1h"):
+        a = normal[book]["positions"][0]
+        b = variant[book]["positions"][0]
+        assert b["riskPerUnit"] == pytest.approx(a["riskPerUnit"] * 0.75)
+        assert b["stake"] == pytest.approx(a["stake"])
 
 
 def test_opti_config_is_validated():
