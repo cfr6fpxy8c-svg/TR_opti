@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1797157800000,
-    "executedAt": 1797157872283,
+    "scheduledAt": 1797158700000,
+    "executedAt": 1797158756934,
     "trigger": "schedule",
-    "jitterSeconds": 72.3,
-    "durationMs": 11490,
+    "jitterSeconds": 56.9,
+    "durationMs": 10221,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -39,13 +39,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1797157799999,
-      "ageSeconds": 72.3
+      "newestCandleCloseMs": 1797158699999,
+      "ageSeconds": 56.9
     },
     "activeSignals": 1
   },
-  "lastSuccessfulScan": 1797157872283,
-  "nextExpectedScanAt": 1797158700000,
+  "lastSuccessfulScan": 1797158756934,
+  "nextExpectedScanAt": 1797159600000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1797115547124,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1797115500000 actual=1797115547115 (jitter 47.1s)"
-    },
-    {
-      "ts": 1797115557097,
-      "level": "info",
-      "msg": "derivatives: funding rates for 968 symbols"
-    },
-    {
-      "ts": 1797115557260,
-      "level": "info",
-      "msg": "rejected 1x score_below_threshold (e.g. score 42.6 < 50)"
-    },
-    {
-      "ts": 1797115557260,
-      "level": "info",
-      "msg": "rejected 1x risk_model_rejected (e.g. risk model rejected: transaction cost too high (0.26R of risk per round trip > 0.25R cap))"
-    },
     {
       "ts": 1797115557260,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1797157883733,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1797158756940,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1797158700000 actual=1797158756934 (jitter 56.9s)"
+    },
+    {
+      "ts": 1797158766981,
+      "level": "info",
+      "msg": "derivatives: funding rates for 968 symbols"
+    },
+    {
+      "ts": 1797158767123,
+      "level": "info",
+      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
+    },
+    {
+      "ts": 1797158767123,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
