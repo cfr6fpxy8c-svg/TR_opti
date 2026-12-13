@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1797140700000,
-    "executedAt": 1797140746402,
+    "scheduledAt": 1797141600000,
+    "executedAt": 1797141679977,
     "trigger": "schedule",
-    "jitterSeconds": 46.4,
-    "durationMs": 11163,
+    "jitterSeconds": 80.0,
+    "durationMs": 10412,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -44,13 +44,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1797140699999,
-      "ageSeconds": 46.4
+      "newestCandleCloseMs": 1797141599999,
+      "ageSeconds": 80.0
     },
     "activeSignals": 0
   },
-  "lastSuccessfulScan": 1797140746402,
-  "nextExpectedScanAt": 1797141600000,
+  "lastSuccessfulScan": 1797141679977,
+  "nextExpectedScanAt": 1797142500000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -58,31 +58,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1797098493721,
-      "level": "info",
-      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
-    },
-    {
-      "ts": 1797098493721,
-      "level": "info",
-      "msg": "no qualifying setups this scan -- zero signals generated"
-    },
-    {
-      "ts": 1797099355399,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1797099300000 actual=1797099355392 (jitter 55.4s)"
-    },
-    {
-      "ts": 1797099365394,
-      "level": "info",
-      "msg": "derivatives: funding rates for 968 symbols"
-    },
-    {
-      "ts": 1797099365529,
-      "level": "info",
-      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
-    },
     {
       "ts": 1797099365529,
       "level": "info",
@@ -1055,6 +1030,31 @@
     },
     {
       "ts": 1797140757514,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1797141679988,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1797141600000 actual=1797141679977 (jitter 80.0s)"
+    },
+    {
+      "ts": 1797141689966,
+      "level": "info",
+      "msg": "derivatives: funding rates for 968 symbols"
+    },
+    {
+      "ts": 1797141690342,
+      "level": "info",
+      "msg": "rejected 1x symbol_cooldown (e.g. symbol cooldown (rule 12))"
+    },
+    {
+      "ts": 1797141690342,
+      "level": "info",
+      "msg": "rejected 1x score_below_threshold (e.g. score 25.1 < 50)"
+    },
+    {
+      "ts": 1797141690342,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
