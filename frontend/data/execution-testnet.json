@@ -4,12 +4,93 @@
   "source": "trend-opti-paper.json",
   "startedAt": 1796642205759,
   "scale": 1.0,
-  "legs": [],
+  "legs": [
+    {
+      "id": "4h-ETHUSDT-1797292800000",
+      "book": "4h",
+      "symbol": "ETHUSDT",
+      "side": "SHORT",
+      "simEntryTime": 1797292800000,
+      "simEntry": 1383.76,
+      "simStop": 1449.0223821834945,
+      "riskPerUnit": 65.26238218349448,
+      "simQty": 0.15168298074328654,
+      "qty": 0.151,
+      "qtyText": "0.151",
+      "openedAt": 1797292950307,
+      "status": "open",
+      "anomalies": [],
+      "entryOrderId": 16897988365,
+      "entryFill": 1382.87344,
+      "stopId": "trofc3dbc954c705e5b084e3365",
+      "entryDelayMs": 150307
+    },
+    {
+      "id": "4h-XRPUSDT-1797292800000",
+      "book": "4h",
+      "symbol": "XRPUSDT",
+      "side": "SHORT",
+      "simEntryTime": 1797292800000,
+      "simEntry": 0.7454,
+      "simStop": 0.7730440813369666,
+      "riskPerUnit": 0.027644081336966626,
+      "simQty": 358.09447018094454,
+      "qty": 358.0,
+      "qtyText": "358.0",
+      "openedAt": 1797292950307,
+      "status": "open",
+      "anomalies": [],
+      "entryOrderId": 3566250632,
+      "entryFill": 0.7451,
+      "stopId": "trofdcf9fb76af77d1198089bd2",
+      "entryDelayMs": 150307
+    },
+    {
+      "id": "4h-SOLUSDT-1797292800000",
+      "book": "4h",
+      "symbol": "SOLUSDT",
+      "side": "SHORT",
+      "simEntryTime": 1797292800000,
+      "simEntry": 55.85,
+      "simStop": 58.32841813452059,
+      "riskPerUnit": 2.4784181345205916,
+      "simQty": 3.9941576129222573,
+      "qty": 3.99,
+      "qtyText": "3.99",
+      "openedAt": 1797292950307,
+      "status": "open",
+      "anomalies": [],
+      "entryOrderId": 4263569610,
+      "entryFill": 55.78,
+      "stopId": "tro357c005401591599bf686221",
+      "entryDelayMs": 150307
+    }
+  ],
   "closed": [],
-  "events": [],
-  "leverageSet": [],
+  "events": [
+    {
+      "at": 1797292950307,
+      "kind": "open",
+      "text": "ETHUSDT SHORT 0.151 a 1382.87344 (simulation 1383.76), stop 1449.02"
+    },
+    {
+      "at": 1797292950307,
+      "kind": "open",
+      "text": "XRPUSDT SHORT 358.0 a 0.7451 (simulation 0.7454), stop 0.7730"
+    },
+    {
+      "at": 1797292950307,
+      "kind": "open",
+      "text": "SOLUSDT SHORT 3.99 a 55.78 (simulation 55.85), stop 58.32"
+    }
+  ],
+  "leverageSet": [
+    "ETHUSDT",
+    "XRPUSDT",
+    "SOLUSDT"
+  ],
   "stats": {
-    "open": 0,
+    "open": 3,
     "closed": 0,
     "skipped": 0,
     "anomalies": 0,
@@ -21,18 +102,22 @@
     "avgDeltaR": null
   },
   "lastRun": {
-    "at": 1797292003560,
+    "at": 1797292950307,
     "status": "ok",
     "errors": []
   },
   "positionCheck": {
-    "at": 1797292003560,
+    "at": 1797292950307,
     "ok": true,
-    "binance": {}
+    "binance": {
+      "ETHUSDT": -0.151,
+      "XRPUSDT": -358.0,
+      "SOLUSDT": -3.99
+    }
   },
   "account": {
-    "balanceUsdt": 4999.87791511,
-    "availableUsdt": 4999.87791511
+    "balanceUsdt": 4999.59866636,
+    "availableUsdt": 4859.45788857
   },
-  "generatedAt": 1797292003560
+  "generatedAt": 1797292950307
 }
