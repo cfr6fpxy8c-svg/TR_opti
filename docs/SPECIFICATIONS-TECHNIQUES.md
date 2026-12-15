@@ -280,6 +280,16 @@ de pertes), tout en brut et en net.
   positions Binance et jambes : `positionCheck.ok = false`, statut `degraded`, aucune correction automatique.
 - Résultat réel d'une jambe : `(sens × (sortie − entrée) × quantité − frais) / (riskPerUnit × quantité)`, prix et
   frais tirés de `/fapi/v1/userTrades`. Écarts d'entrée et de sortie en % (positif = défavorable).
+- La réconciliation lit aussi `markPrice` et `unRealizedProfit` via `positionRisk`. Une jambe seule avec
+  quantité rapprochée utilise le PnL Binance ; les jambes partageant un symbole sont estimées avec leurs
+  entrées et quantités. `valuation` contient la date, le cours, le PnL brut, le R et le drapeau `estimated`.
+  Une valorisation absente est remise à `null` et signalée. Les commissions d'entrée USDT sont chargées
+  depuis `userTrades`, conservées par jambe et incluses dans `feesUsdt` sans recompter les trades clôturés.
+- `valuation` conserve également les champs optionnels `leverage`, `marginUsdt` (`positionInitialMargin`),
+  `liquidationPrice` et `sharedSymbol`. La marge reste celle du symbole agrégé ; aucun prorata implicite.
+  `stopSnapshot` contient le prix déclencheur du stop accepté ou présent dans `openAlgoOrders`, et la date
+  du relevé ; sans confirmation, il reste `null`. Aucune nouvelle requête ni modification de cadence.
+  Une donnée d'affichage invalide est signalée sans empêcher la gestion des sorties et des protections.
 - Essai local : `python -m scanner.binance_exec --keys-file <fichier hors dépôt> --dry-run` (lit Binance, affiche le
   plan, n'envoie aucun ordre et n'écrit rien).
 

@@ -493,9 +493,15 @@ function renderExec() {
   if (!x || !x.version) {
     $("ex-status").textContent = "En attente";
     $("ex-status-sub").textContent = "démarre au prochain passage du moteur";
+    $("ex-positions-grid").innerHTML = "";
+    $("ex-cards-empty").classList.add("hidden");
+    $("ex-freshness").textContent = "Positions indisponibles : aucun relevé Binance.";
     return;
   }
   const s = x.stats || {}, run = x.lastRun || {};
+  const stale = !run.at || Date.now() - Number(run.at) > LATE_AFTER_MS;
+  $("ex-freshness").textContent = `${stale ? "Attention : relevé ancien ou absent. " : ""}`
+    + `Dernier relevé ${fmtTime(run.at)} · actualisation prévue toutes les 15 min, après un passage réussi · pas de temps réel.`;
   const errors = asList(run.errors);
   $("ex-status").textContent = EXEC_STATUS[run.status] || String(run.status ?? "—");
   $("ex-status-sub").textContent = `${fmtAgo(run.at)}${errors.length ? ` · ${errors.join(" · ")}` : ""}`;
@@ -506,7 +512,10 @@ function renderExec() {
   $("ex-delta").textContent = s.avgDeltaR == null ? "—" : `${fmtSigned(s.avgDeltaR)}R`;
   $("ex-delta-sub").textContent = s.avgEntryGapPct == null ? "—"
     : `écart entrée ${fmtSigned(s.avgEntryGapPct, 3, " %")} · sortie ${fmtSigned(s.avgExitGapPct, 3, " %")} (positif = défavorable)`;
-  $("ex-fees").textContent = `${fmtPrice(s.feesUsdt)} USDT`;
+  const feesKnown = asList(x.legs).every(l => l.entryFeesUsdt != null);
+  $("ex-fees").textContent = `${fmtPrice(feesKnown ? s.feesUsdt : null)} USDT`;
+  $("ex-latent").textContent = `${fmtSigned(s.latentPnlUsdt, 2)} USDT`;
+  $("ex-realized").textContent = `${fmtSigned(s.realizedPnlUsdt, 2)} USDT`;
   $("ex-anomalies").textContent = `${Number(s.anomalies ?? 0)} anomalie(s)`;
   const rows = asList(x.closed).slice().reverse().slice(0, 50).map(l => `<tr>
       <td>${fmtTime(l.closedAt)}</td><td>${escapeHtml(l.book)}</td><td>${escapeHtml(l.symbol)}</td>
@@ -518,13 +527,52 @@ function renderExec() {
       <td class="small">${escapeHtml([l.reason, ...asList(l.anomalies)].filter(Boolean).join(" · "))}</td></tr>`);
   document.querySelector("#ex-table tbody").innerHTML = rows.join("");
   $("ex-empty").classList.toggle("hidden", rows.length > 0);
-  const open = asList(x.legs).map(l => `<tr>
+  const cards = [];
+  const open = asList(x.legs).map(l => {
+    const book = opti.state?.[`book${l.book}`];
+    const sim = asList(book?.positions).find(p => `${l.book}-${p.id}` === l.id);
+    const valuation = l.valuation;
+    const side = l.side === "LONG" ? 1 : -1;
+    const simPnl = sim?.markPrice != null && sim.entryPrice != null && sim.qty != null
+      ? side * (Number(sim.markPrice) - Number(sim.entryPrice)) * Number(sim.qty) : null;
+    const simR = simPnl != null && Number(sim.riskPerUnit) * Number(sim.qty) > 0
+      ? simPnl / (Number(sim.riskPerUnit) * Number(sim.qty)) : null;
+    const deltaR = valuation?.rGross != null && simR != null ? Number(valuation.rGross) - simR : null;
+    const notional = valuation?.markPrice != null ? Number(valuation.markPrice) * Number(l.qty) : null;
+    cards.push(`<article class="card setup-card">
+      <div class="setup-title-row"><h3>${escapeHtml(l.symbol)}</h3>
+        <span class="setup-state ${l.side === "LONG" ? "long" : "short"}">${escapeHtml(sideWord(l.side))} · ${escapeHtml(BOOK_LABELS[l.book] || l.book)}</span></div>
+      <p class="small muted">Ouverte le ${fmtTime(l.openedAt)} · quantité ${fmtPrice(l.qty)}</p>
+      <div class="stat-value ${valuation?.pnlUsdt > 0 ? "ok" : valuation?.pnlUsdt < 0 ? "bad" : ""}">${fmtSigned(valuation?.pnlUsdt)} USDT</div>
+      <p class="small">Gain latent brut ${valuation?.estimated ? "(estimé) " : ""}· ${fmtSigned(valuation?.rGross)} R · hors frais et financement</p>
+      <div class="trade-levels">
+        <div class="trade-level"><span>Entrée Binance</span><strong>${fmtPrice(l.entryFill)}</strong></div>
+        <div class="trade-level"><span>Cours Binance</span><strong>${fmtPrice(valuation?.markPrice)}</strong></div>
+        <div class="trade-level sl"><span>SL Binance confirmé</span><strong>${fmtPrice(l.stopSnapshot?.triggerPrice)}</strong><small>Relevé ${fmtTime(l.stopSnapshot?.at)}</small></div>
+        <div class="trade-level"><span>Sortie suiveuse simulée</span><strong>${fmtPrice(sim?.trailLevel)}</strong><small>Pas un ordre Binance</small></div>
+      </div>
+      <p class="small">Valeur position : ${fmtPrice(notional)} USDT · levier Binance : ${fmtLev(valuation?.leverage)}</p>
+      <p class="small">Marge ${valuation?.sharedSymbol ? "du symbole (partagée)" : ""} : ${fmtPrice(valuation?.marginUsdt)} USDT
+        · liquidation ${valuation?.sharedSymbol ? "du symbole" : ""} : ${fmtPrice(valuation?.liquidationPrice > 0 ? valuation.liquidationPrice : null)}</p>
+      <p class="small">Commission d'entrée : ${fmtPrice(l.entryFeesUsdt)} USDT · SL simulé : ${fmtPrice(l.simStop)}</p>
+      <p class="small">Simulation : ${fmtSigned(simPnl)} USDT / ${fmtSigned(simR)} R · écart Binance − simu : ${fmtSigned(deltaR)} R</p>
+      <p class="small muted">Relevé Binance ${fmtTime(valuation?.at)} · simulation ${sim ? fmtTime(opti.state?.generatedAt) : "—"}.</p>
+      ${asList(l.anomalies).length ? `<p class="small">${escapeHtml(asList(l.anomalies).join(" · "))}</p>` : ""}
+    </article>`);
+    return `<tr>
       <td>${fmtTime(l.openedAt)}</td><td>${escapeHtml(l.book)}</td><td>${escapeHtml(l.symbol)}</td>
       <td class="${sideClass(l.side)}">${escapeHtml(sideWord(l.side))}</td><td>${fmtPrice(l.qty)}</td>
       <td>${fmtPrice(l.simEntry)} / ${fmtPrice(l.entryFill)}</td><td>${fmtPrice(l.simStop)}</td>
+      <td>${fmtPrice(sim?.trailLevel)}</td><td>${fmtPrice(sim?.markPrice)} / ${fmtPrice(valuation?.markPrice)}</td>
+      <td>${fmtSigned(simPnl)} / ${fmtSigned(valuation?.pnlUsdt)}${valuation?.estimated ? " (estimé)" : ""}</td>
+      <td>${fmtSigned(simR)} / ${fmtSigned(valuation?.rGross)}</td><td>${fmtSigned(deltaR)}</td>
+      <td>${fmtPrice(l.entryFeesUsdt)}</td><td>${sim ? fmtTime(opti.state?.generatedAt) : "—"} / ${fmtTime(valuation?.at)}</td>
       <td>${Number.isFinite(Number(l.entryDelayMs)) ? `${Math.round(Number(l.entryDelayMs) / 60000)} min` : "—"}</td>
-      <td class="small">${escapeHtml(asList(l.anomalies).join(" · "))}</td></tr>`);
+      <td class="small">${escapeHtml(asList(l.anomalies).join(" · "))}</td></tr>`;
+  });
   document.querySelector("#ex-open-table tbody").innerHTML = open.join("");
+  $("ex-positions-grid").innerHTML = cards.join("");
+  $("ex-cards-empty").classList.toggle("hidden", cards.length > 0);
   $("ex-open-empty").classList.toggle("hidden", open.length > 0);
   $("ex-events").innerHTML = asList(x.events).slice().reverse().slice(0, 50)
     .map(e => `<li>${fmtTime(e.at)} · ${escapeHtml(e.text)}</li>`).join("") || "<li>Aucun ordre pour le moment.</li>";

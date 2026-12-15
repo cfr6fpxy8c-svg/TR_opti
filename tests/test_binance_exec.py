@@ -31,8 +31,12 @@ class FakeBinance:
     def hedge_mode(self): return self.hedge
     def set_leverage(self, s, lev): self.calls.append(("leverage", s, lev))
     def balance(self): return [{"asset": "USDT", "balance": "5000", "availableBalance": "4000"}]
-    def positions(self): return [{"symbol": s, "positionAmt": str(q)} for s, q in self.pos.items()]
-    def open_stops(self): return [{"clientAlgoId": c} for c, a in self.algos.items() if a["algoStatus"] == "NEW"]
+    def positions(self):
+        return [{"symbol": s, "positionAmt": str(q), "markPrice": str(self.px),
+                 "unRealizedProfit": "0"} for s, q in self.pos.items()]
+    def open_stops(self):
+        return [{"clientAlgoId": c, "triggerPrice": a["triggerPrice"]}
+                for c, a in self.algos.items() if a["algoStatus"] == "NEW"]
     def query_stop(self, cid): return self.algos.get(cid)
 
     def market_order(self, symbol, side, qty, cid, reduce_only):
@@ -140,6 +144,77 @@ def test_new_position_is_copied_once_with_scaled_size_and_exchange_stop(store):
     assert st["lastRun"]["status"] == "ok" and st["legs"][0]["entryDelayMs"] == 60_000
     store(paper([pos()]), ex, T0 + 2 * H)
     assert sum(c[0] == "market" for c in ex.calls) == 1
+    assert st["legs"][0]["stopSnapshot"]["triggerPrice"] == 98
+
+
+@pytest.mark.parametrize("side, mark, pnl", [("LONG", 102, 10), ("SHORT", 98, 10), ("LONG", 98, -10)])
+def test_open_position_reports_exchange_pnl_and_entry_commission(store, side, mark, pnl):
+    ex = FakeBinance()
+    store(paper(), ex, T0)
+    p = pos(side=side)
+    store(paper([p]), ex, T0 + H)
+    ex.positions = lambda: [{"symbol": "BTCUSDT", "positionAmt": str(5 if side == "LONG" else -5),
+                             "markPrice": str(mark), "unRealizedProfit": str(pnl)}]
+    st = store(paper([p]), ex, T0 + 2 * H)
+    v = st["legs"][0]["valuation"]
+    assert v["pnlUsdt"] == pnl and v["rGross"] == pnl / 10
+    assert not v["estimated"]
+    assert st["stats"]["latentPnlUsdt"] == pnl
+    assert st["stats"]["feesUsdt"] == .25
+    assert st["stats"]["realizedPnlUsdt"] == 0
+    assert sum(c[0] == "market" for c in ex.calls) == 1
+
+
+def test_shared_symbol_is_estimated_per_leg_without_repeating_exchange_pnl(store):
+    ex = FakeBinance()
+    store(paper(), ex, T0)
+    p = pos()
+    store(paper([p], [p]), ex, T0 + H)
+    ex.px = 102
+    st = store(paper([p], [p]), ex, T0 + 2 * H)
+    assert len(st["legs"]) == 2
+    assert all(l["valuation"]["estimated"] for l in st["legs"])
+    assert st["stats"]["latentPnlUsdt"] == 20
+
+
+def test_missing_mark_clears_previous_valuation_and_reports_unknown_total(store):
+    ex = FakeBinance()
+    store(paper(), ex, T0)
+    p = pos()
+    store(paper([p]), ex, T0 + H)
+    ex.positions = lambda: [{"symbol": "BTCUSDT", "positionAmt": "5"}]
+    st = store(paper([p]), ex, T0 + 2 * H)
+    assert st["legs"][0]["valuation"] is None
+    assert st["stats"]["latentPnlUsdt"] is None
+    assert st["lastRun"]["status"] == "degraded"
+    assert "valorisation" in st["lastRun"]["errors"][0]
+
+
+def test_position_card_fields_preserve_exchange_values_and_shared_margin(store):
+    ex = FakeBinance()
+    store(paper(), ex, T0)
+    p = pos()
+    store(paper([p], [p]), ex, T0 + H)
+    ex.positions = lambda: [{"symbol": "BTCUSDT", "positionAmt": "10", "markPrice": "102",
+        "unRealizedProfit": "20", "leverage": "5", "positionInitialMargin": "204", "liquidationPrice": "80"}]
+    st = store(paper([p], [p]), ex, T0 + 2 * H)
+    for leg in st["legs"]:
+        assert leg["valuation"]["marginUsdt"] == 204
+        assert leg["valuation"]["sharedSymbol"] is True
+        assert leg["valuation"]["leverage"] == 5
+        assert leg["valuation"]["liquidationPrice"] == 80
+        assert leg["stopSnapshot"]["triggerPrice"] == 98
+
+
+def test_invalid_stop_display_does_not_block_simulation_exit(store):
+    ex = FakeBinance()
+    store(paper(), ex, T0)
+    st = store(paper([pos()]), ex, T0 + H)
+    ex.algos[st["legs"][0]["stopId"]]["triggerPrice"] = "invalid"
+    st = store(paper(), ex, T0 + 2 * H)
+    assert st["legs"] == []
+    assert len(st["closed"]) == 1
+    assert st["closed"][0]["stopSnapshot"] is None
 
 
 def test_positions_opened_before_the_mirror_started_are_not_copied(store):

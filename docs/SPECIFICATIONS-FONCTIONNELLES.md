@@ -159,6 +159,14 @@ mais ne sont plus affichés. L'analyste IA est en pause et n'est plus affiché ;
   entré » (trade fantôme), avec la synthèse prises / écartées ; cassures et règles en sections repliées.
 - Pour les simulations optimisées, le graphique 4H montre les niveaux de la position 4H ouverte ;
   les niveaux des renforts 1H sont affichés en texte. L'onglet Binance affiche les positions et trades copiés.
+- L'onglet Binance compare les gains latents bruts et les R de chaque position copiée avec la simulation,
+  avec cours, commission d'entrée et heure des deux relevés. Les positions Binance communes à plusieurs
+  livres sont ventilées par estimation, identifiée comme telle. Le financement et les frais de sortie futurs
+  sont exclus des gains latents ; les gains réalisés déduisent les commissions, hors financement.
+- Les positions Binance sont présentées en cartes en lecture seule ; le tableau comparatif est repliable.
+  Le levier, la marge et la liquidation ne sont affichés que lorsqu'ils sont disponibles ; la marge d'un symbole
+  partagé n'est pas attribuée à chaque renfort. Le relevé est prévu toutes les 15 minutes, non en temps réel,
+  avec avertissement après 45 minutes sans passage. Un SL confirmé chez Binance reste actif entre les relevés.
 - Avant le premier état 1,5 ATR, les graphiques peuvent afficher les bougies du 2 ATR sans positions ni niveaux,
   explicitement identifiées comme données de référence. Un résultat historique est présenté séparément du suivi
   courant, avec périodes, coûts et risques ; il ne constitue pas une prévision.

@@ -237,19 +237,32 @@
       <div class="card stat"><span class="stat-label">Positions copiées</span><span class="stat-value" id="ex-open">—</span><span class="stat-sub" id="ex-open-sub">—</span></div>
       <div class="card stat"><span class="stat-label">Écart moyen (R par trade)</span><span class="stat-value" id="ex-delta">—</span><span class="stat-sub" id="ex-delta-sub">—</span></div>
       <div class="card stat"><span class="stat-label">Frais Binance</span><span class="stat-value" id="ex-fees">—</span><span class="stat-sub" id="ex-anomalies">—</span></div>
+      <div class="card stat"><span class="stat-label">Gain latent Binance</span><span class="stat-value" id="ex-latent">—</span><span class="stat-sub">Brut (estimé si position partagée) · hors frais et financement</span></div>
+      <div class="card stat"><span class="stat-label">Gain réalisé Binance</span><span class="stat-value" id="ex-realized">—</span><span class="stat-sub">Trades copiés clôturés · commissions déduites · hors financement</span></div>
     </div>
   </section>
 
   <section class="section">
     <div class="section-head"><h2>Positions ouvertes sur Binance</h2></div>
+    <p class="muted small" id="ex-freshness"></p>
+    <div class="signal-grid" id="ex-positions-grid"></div>
+    <div class="empty small hidden" id="ex-cards-empty">Aucune position copiée en cours.</div>
+    <details class="card section">
+    <summary>Tableau comparatif détaillé</summary>
+    <p class="muted small">Gains latents bruts, non acquis : simulation à sa taille d'origine et Binance à sa quantité exécutée.
+      Les R permettent de comparer malgré l'arrondi des quantités. « Estimé » = ventilation d'une position Binance commune à plusieurs livres.
+      La sortie suiveuse est un seuil de la simulation, pas un ordre stop Binance.</p>
     <div class="card table-wrap">
       <table class="table compact" id="ex-open-table">
         <thead><tr><th>Ouverte le</th><th>Livre</th><th>Symbole</th><th>Sens</th><th>Quantité</th>
-          <th>Entrée simu / Binance</th><th>Stop</th><th>Délai d’entrée</th><th>Remarques</th></tr></thead>
+          <th>Entrée simu / Binance</th><th>SL simulé</th><th>Suiveuse simu</th><th>Cours simu / Binance</th>
+          <th>Gain latent simu / Binance (USDT)</th><th>R brut simu / Binance</th><th>Écart R (Binance − simu)</th>
+          <th>Commission entrée (USDT)</th><th>Relevé simu / Binance</th><th>Délai d’entrée</th><th>Remarques</th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="empty small hidden" id="ex-open-empty">Aucune position copiée en cours.</div>
     </div>
+    </details>
   </section>
 
   <section class="section">

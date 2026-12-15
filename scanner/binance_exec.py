@@ -19,6 +19,7 @@ from decimal import ROUND_DOWN, Decimal
 import hashlib
 import hmac
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -273,7 +274,7 @@ class Mirror:
             raise ExecError("the demo account must use one-way position mode (hedge mode is on)")
         self.paper = paper
         info = self.info = self.c.exchange_info()
-        open_stops = {o.get("clientAlgoId") for o in self.c.open_stops()}
+        open_stops = {o.get("clientAlgoId"): o for o in self.c.open_stops()}
         want = desired_legs(paper, st["startedAt"])
         known = {leg["id"] for leg in st["legs"]} | {leg["id"] for leg in st["closed"]}
         for leg in list(st["legs"]):
@@ -329,13 +330,27 @@ class Mirror:
         st["legs"].append(leg)
         try:
             self.c.stop_order(sym, "SELL" if buy else "BUY", str(qty), str(trigger), leg["stopId"])
+            leg["stopSnapshot"] = {"at": self.now, "triggerPrice": float(trigger)}
             _event(st, self.now, "open", f"{sym} {side} {qty} a {fill['price']} (simulation {pos['entryPrice']}), stop {trigger}")
         except ExecError as exc:
             # Never keep an unprotected position: close it and record why.
             leg["anomalies"].append(f"stop refuse ({exc}) : position refermee")
             self._exit(st, leg, None, "STOP_REJECTED")
 
-    def _follow(self, st: dict, leg: dict, want: dict, paper: dict, open_stops: set) -> None:
+    def _follow(self, st: dict, leg: dict, want: dict, paper: dict, open_stops: dict) -> None:
+        leg["stopSnapshot"] = None
+        leg.pop("stopSnapshotError", None)
+        stop = open_stops.get(leg["stopId"])
+        if stop and stop.get("triggerPrice") is not None:
+            try:
+                trigger = float(stop["triggerPrice"])
+                if not math.isfinite(trigger) or trigger <= 0:
+                    raise ValueError("invalid trigger price")
+                leg["stopSnapshot"] = {"at": self.now, "triggerPrice": trigger}
+            except (TypeError, ValueError) as exc:
+                leg["stopSnapshotError"] = f"prix du stop Binance indisponible : {exc}"
+                if leg["stopSnapshotError"] not in leg["anomalies"]:
+                    leg["anomalies"].append(leg["stopSnapshotError"])
         book = "book" + leg["book"]
         if leg["stopId"] not in open_stops:
             algo = self.c.query_stop(leg["stopId"])
@@ -352,6 +367,8 @@ class Mirror:
                     r = self.rule(self.info, leg["symbol"])
                     self.c.stop_order(leg["symbol"], "SELL" if leg["side"] == "LONG" else "BUY", leg["qtyText"],
                                       str(_round(leg["simStop"], r["tick"])), leg["stopId"])
+                    leg["stopSnapshot"] = {"at": self.now,
+                                           "triggerPrice": float(_round(leg["simStop"], r["tick"]))}
         if leg["id"] not in want:
             trade = sim_trade(paper, book, leg["id"].split("-", 1)[1])
             self.plan.append(f"fermer {leg['id']} ({(trade or {}).get('exitReason', 'position absente')})")
@@ -410,12 +427,57 @@ class Mirror:
         expected: dict[str, float] = {}
         for leg in st["legs"]:
             expected[leg["symbol"]] = expected.get(leg["symbol"], 0.0) + (leg["qty"] if leg["side"] == "LONG" else -leg["qty"])
-        actual = {p["symbol"]: float(p.get("positionAmt", 0)) for p in self.c.positions() if float(p.get("positionAmt", 0))}
+        rows = {p["symbol"]: p for p in self.c.positions() if float(p.get("positionAmt", 0))}
+        actual = {sym: float(p["positionAmt"]) for sym, p in rows.items()}
         problems = []
         for sym in set(expected) | set(actual):
             if abs(expected.get(sym, 0.0) - actual.get(sym, 0.0)) > 1e-9:
                 problems.append(f"{sym}: Binance {actual.get(sym, 0.0)} contre {expected.get(sym, 0.0)} attendu")
         st["positionCheck"] = {"at": self.now, "ok": not problems, "binance": actual}
+        for leg in st["legs"]:
+            if leg.get("stopSnapshotError"):
+                problems.append(f"{leg['symbol']}: {leg['stopSnapshotError']}")
+            leg["valuation"] = None
+            row = rows.get(leg["symbol"], {})
+            try:
+                mark = float(row["markPrice"])
+                if not math.isfinite(mark) or mark <= 0:
+                    raise ValueError("invalid mark price")
+                side = 1 if leg["side"] == "LONG" else -1
+                pnl = side * (mark - leg["entryFill"]) * leg["qty"]
+                single = sum(x["symbol"] == leg["symbol"] for x in st["legs"]) == 1
+                estimated = not (single and abs(actual.get(leg["symbol"], 0) - expected[leg["symbol"]]) <= 1e-9)
+                if not estimated:
+                    pnl = float(row["unRealizedProfit"])
+                    if not math.isfinite(pnl):
+                        raise ValueError("invalid unrealized profit")
+                risk = leg["riskPerUnit"] * leg["qty"]
+                leg["valuation"] = {"at": self.now, "markPrice": mark, "pnlUsdt": round(pnl, 6),
+                                    "rGross": round(pnl / risk, 4) if risk > 0 else None,
+                                    "estimated": estimated}
+                for source, target in (("leverage", "leverage"), ("positionInitialMargin", "marginUsdt"),
+                                       ("liquidationPrice", "liquidationPrice")):
+                    value = row.get(source)
+                    if value is not None:
+                        number = float(value)
+                        if not math.isfinite(number) or number < 0:
+                            raise ValueError(f"invalid {source}")
+                        leg["valuation"][target] = number
+                leg["valuation"]["sharedSymbol"] = not single
+            except (KeyError, TypeError, ValueError) as exc:
+                leg["valuation"] = None
+                problems.append(f"{leg['symbol']}: valorisation indisponible ({exc})")
+            if leg.get("entryFeesUsdt") is None:
+                try:
+                    fills = self.c.fills(leg["symbol"], leg["entryOrderId"])
+                    if not fills or any(f.get("commissionAsset") != "USDT" for f in fills):
+                        raise ExecError("commissions d'entree USDT indisponibles")
+                    fees = sum(float(f["commission"]) for f in fills)
+                    if not math.isfinite(fees) or fees < 0:
+                        raise ExecError("commissions d'entree invalides")
+                    leg["entryFeesUsdt"] = round(fees, 6)
+                except (ExecError, KeyError, TypeError, ValueError) as exc:
+                    problems.append(f"{leg['symbol']}: {exc}")
         return problems
 
 
@@ -424,10 +486,17 @@ def compute_stats(st: dict) -> dict:
     done = [x for x in st["closed"] if x.get("status") == "closed"]
     avg = lambda key: round(sum(x[key] for x in done if x.get(key) is not None) / max(1, sum(x.get(key) is not None for x in done)), 4)
     paired = [x for x in done if x.get("rReal") is not None and x.get("rSim") is not None]
+    valuations = [x.get("valuation") for x in st["legs"]]
+    entry_fees = [x.get("entryFeesUsdt") for x in st["legs"]]
     return {"open": len(st["legs"]), "closed": len(done), "skipped": sum(x.get("status") == "skipped" for x in st["closed"]),
+            "latentPnlUsdt": round(sum(v["pnlUsdt"] for v in valuations), 6) if all(valuations) else None,
+            "realizedPnlUsdt": round(sum((1 if x["side"] == "LONG" else -1) *
+                (x["exitFill"] - x["entryFill"]) * x["qty"] - x["fees"] for x in done), 6)
+                if all(all(x.get(k) is not None for k in ("exitFill", "entryFill", "qty", "fees")) for x in done) else None,
             "anomalies": sum(len(x.get("anomalies", [])) for x in [*st["legs"], *st["closed"]]),
             "avgEntryGapPct": avg("entryGapPct") if done else None, "avgExitGapPct": avg("exitGapPct") if done else None,
-            "feesUsdt": round(sum(x.get("fees", 0) for x in done), 4),
+            "feesUsdt": round(sum(x.get("fees", 0) for x in done) + sum(entry_fees), 4)
+                if all(f is not None for f in entry_fees) else None,
             "sumRReal": round(sum(x["rReal"] for x in paired), 4), "sumRSim": round(sum(x["rSim"] for x in paired), 4),
             "avgDeltaR": round(sum(x["rReal"] - x["rSim"] for x in paired) / len(paired), 4) if paired else None}
 
@@ -467,6 +536,9 @@ def run(cfg: Config, client: TestnetClient | None = None, now_ms: int | None = N
             return st
         client = TestnetClient(key, secret)
     mirror = Mirror(client, cfg, now, dry_run)
+    for leg in st["legs"]:
+        leg["valuation"] = None
+        leg["stopSnapshot"] = None
     try:
         errors = mirror.sync(st, paper) if paper.get("version") else ["simulation indisponible"]
         status = "ok" if not errors else "degraded"
@@ -482,6 +554,8 @@ def run(cfg: Config, client: TestnetClient | None = None, now_ms: int | None = N
         st["account"] = {"balanceUsdt": float(bal.get("balance")), "availableUsdt": float(bal.get("availableBalance", 0))} if bal else None
     except ExecError as exc:
         errors.append(str(exc))
+    if errors and status == "ok":
+        status = "degraded"
     st["stats"] = compute_stats(st)
     st["lastRun"] = {"at": now, "status": status, "errors": errors[:10]}
     st["generatedAt"] = now

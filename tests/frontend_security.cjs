@@ -113,6 +113,33 @@ run(`opti.exec = { version: 1, scale: hostile, startedAt: 1, account: { balanceU
   renderExec();`);
 assert.ok(!get("#ex-table tbody").innerHTML.includes("<img"), "exec table escaped");
 assert.ok(!get("#ex-open-table tbody").innerHTML.includes("<img"), "exec open table escaped");
+assert.ok(!get("ex-positions-grid").innerHTML.includes("<img"), "position cards escaped");
 assert.ok(!get("ex-events").innerHTML.includes("<img"), "exec events escaped");
+assert.equal(get("ex-fees").textContent, "— USDT", "legacy data cannot claim zero entry commissions");
+run(`opti.state = { generatedAt: 100, book4h: { positions: [{
+  id: "BTCUSDT-1", markPrice: 102, entryPrice: 100, qty: 2, riskPerUnit: 2, trailLevel: 99
+}] } };
+opti.exec = { version: 1, stats: { latentPnlUsdt: 4, realizedPnlUsdt: 0, feesUsdt: 0.1 },
+  legs: [{ id: "4h-BTCUSDT-1", book: "4h", symbol: "BTCUSDT", side: "LONG",
+    entryFill: 100, simEntry: 100, qty: 2, entryFeesUsdt: 0.1,
+    valuation: { at: 110, markPrice: 102, pnlUsdt: 4, rGross: 1, estimated: false } }],
+  closed: [], events: [] }; renderExec();`);
+assert.match(get("#ex-open-table tbody").innerHTML, /\+4\.00 \/ \+4\.00/);
+assert.match(get("#ex-open-table tbody").innerHTML, /\+1\.00 \/ \+1\.00/);
+assert.match(get("ex-latent").textContent, /\+4\.00 USDT/);
+assert.match(get("ex-positions-grid").innerHTML, /\+4\.00 USDT/);
+assert.match(get("ex-positions-grid").innerHTML, /SL Binance confirmé/);
+assert.match(get("ex-positions-grid").innerHTML, /Sortie suiveuse simulée/);
+assert.ok(!get("ex-positions-grid").innerHTML.includes("<button"), "positions are read-only");
+assert.match(get("ex-freshness").textContent, /relevé ancien ou absent/);
+assert.match(get("ex-freshness").textContent, /15 min/);
+run(`opti.exec.legs[0].valuation = null; opti.state.book4h.positions = []; renderExec();`);
+assert.ok(!get("#ex-open-table tbody").innerHTML.includes("NaN"), "missing comparison remains unknown");
+assert.match(get("ex-positions-grid").innerHTML, /— USDT/);
+run(`opti.exec.legs = []; opti.exec.lastRun = { at: Date.now(), status: "ok" }; renderExec();`);
+assert.equal(get("ex-positions-grid").innerHTML, "", "no stale cards when positions close");
+assert.ok(!get("ex-freshness").textContent.includes("relevé ancien"), "fresh snapshot");
+run(`opti.exec.version = 0; renderExec();`);
+assert.match(get("ex-freshness").textContent, /aucun relevé Binance/);
 assert.ok(!context.compromised);
 console.log("Frontend security checks passed: trend cards, trade history, evaluations, rules.");
