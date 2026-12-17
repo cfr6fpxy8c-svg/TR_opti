@@ -4,7 +4,8 @@
   "source": "trend-opti-paper.json",
   "startedAt": 1796642205759,
   "scale": 1.0,
-  "legs": [
+  "legs": [],
+  "closed": [
     {
       "id": "4h-ETHUSDT-1797292800000",
       "book": "4h",
@@ -18,27 +19,30 @@
       "qty": 0.151,
       "qtyText": "0.151",
       "openedAt": 1797292950307,
-      "status": "open",
+      "status": "closed",
       "anomalies": [],
       "entryOrderId": 16897988365,
-      "entryFill": 1382.87344,
+      "entryFill": 1382.8734437086093,
       "stopId": "trofc3dbc954c705e5b084e3365",
       "entryDelayMs": 150307,
-      "valuation": {
-        "at": 1797508011641,
-        "markPrice": 1431.97,
-        "pnlUsdt": -7.41358,
-        "rGross": -0.7523,
-        "estimated": false,
-        "marginUsdt": 43.245494,
-        "liquidationPrice": 34220.32330736,
-        "sharedSymbol": false
-      },
+      "valuation": null,
       "stopSnapshot": {
-        "at": 1797508011641,
+        "at": 1797508946178,
         "triggerPrice": 1449.02
       },
-      "entryFeesUsdt": 0.083526
+      "entryFeesUsdt": 0.083526,
+      "closedAt": 1797508946178,
+      "exitReason": "TRAIL",
+      "exitFill": 1432.94,
+      "exitEstimated": false,
+      "fees": 0.170075,
+      "rReal": -0.7844,
+      "exitDelayMs": 146178,
+      "simExit": 1434.01,
+      "simReason": "TRAIL",
+      "rSim": -0.7955,
+      "entryGapPct": 0.0641,
+      "exitGapPct": -0.0746
     },
     {
       "id": "4h-XRPUSDT-1797292800000",
@@ -53,27 +57,30 @@
       "qty": 358.0,
       "qtyText": "358.0",
       "openedAt": 1797292950307,
-      "status": "open",
+      "status": "closed",
       "anomalies": [],
       "entryOrderId": 3566250632,
-      "entryFill": 0.7451,
+      "entryFill": 0.7450999999999999,
       "stopId": "trofdcf9fb76af77d1198089bd2",
       "entryDelayMs": 150307,
-      "valuation": {
-        "at": 1797508011641,
-        "markPrice": 0.76584753,
-        "pnlUsdt": -7.427616,
-        "rGross": -0.7505,
-        "estimated": false,
-        "marginUsdt": 54.83468315,
-        "liquidationPrice": 14.59494663,
-        "sharedSymbol": false
-      },
+      "valuation": null,
       "stopSnapshot": {
-        "at": 1797508011641,
+        "at": 1797508946178,
         "triggerPrice": 0.773
       },
-      "entryFeesUsdt": 0.106698
+      "entryFeesUsdt": 0.106698,
+      "closedAt": 1797508946178,
+      "exitReason": "TRAIL",
+      "exitFill": 0.7675,
+      "exitEstimated": false,
+      "fees": 0.216604,
+      "rReal": -0.8322,
+      "exitDelayMs": 146178,
+      "simExit": 0.7675,
+      "simReason": "TRAIL",
+      "rSim": -0.8366,
+      "entryGapPct": 0.0402,
+      "exitGapPct": 0.0
     },
     {
       "id": "4h-SOLUSDT-1797292800000",
@@ -88,30 +95,32 @@
       "qty": 3.99,
       "qtyText": "3.99",
       "openedAt": 1797292950307,
-      "status": "open",
+      "status": "closed",
       "anomalies": [],
       "entryOrderId": 4263569610,
       "entryFill": 55.78,
       "stopId": "tro357c005401591599bf686221",
       "entryDelayMs": 150307,
-      "valuation": {
-        "at": 1797508011641,
-        "markPrice": 56.94258013,
-        "pnlUsdt": -4.638695,
-        "rGross": -0.4691,
-        "estimated": false,
-        "marginUsdt": 45.44017895,
-        "liquidationPrice": 1291.66219008,
-        "sharedSymbol": false
-      },
+      "valuation": null,
       "stopSnapshot": {
-        "at": 1797508011641,
+        "at": 1797508946178,
         "triggerPrice": 58.32
       },
-      "entryFeesUsdt": 0.089025
+      "entryFeesUsdt": 0.089025,
+      "closedAt": 1797508946178,
+      "exitReason": "TRAIL",
+      "exitFill": 57.07,
+      "exitEstimated": false,
+      "fees": 0.180109,
+      "rReal": -0.5387,
+      "exitDelayMs": 146178,
+      "simExit": 57.02,
+      "simReason": "TRAIL",
+      "rSim": -0.4987,
+      "entryGapPct": 0.1253,
+      "exitGapPct": 0.0877
     }
   ],
-  "closed": [],
   "events": [
     {
       "at": 1797292950307,
@@ -127,6 +136,21 @@
       "at": 1797292950307,
       "kind": "open",
       "text": "SOLUSDT SHORT 3.99 a 55.78 (simulation 55.85), stop 58.32"
+    },
+    {
+      "at": 1797508946178,
+      "kind": "close",
+      "text": "ETHUSDT SHORT ferme (TRAIL) a 1432.94, R reel -0.7844 / simulation -0.7955"
+    },
+    {
+      "at": 1797508946178,
+      "kind": "close",
+      "text": "XRPUSDT SHORT ferme (TRAIL) a 0.7675, R reel -0.8322 / simulation -0.8366"
+    },
+    {
+      "at": 1797508946178,
+      "kind": "close",
+      "text": "SOLUSDT SHORT ferme (TRAIL) a 57.07, R reel -0.5387 / simulation -0.4987"
     }
   ],
   "leverageSet": [
@@ -135,36 +159,32 @@
     "SOLUSDT"
   ],
   "stats": {
-    "open": 3,
-    "closed": 0,
+    "open": 0,
+    "closed": 3,
     "skipped": 0,
-    "latentPnlUsdt": -19.479891,
-    "realizedPnlUsdt": 0,
+    "latentPnlUsdt": 0,
+    "realizedPnlUsdt": -21.293138,
     "anomalies": 0,
-    "avgEntryGapPct": null,
-    "avgExitGapPct": null,
-    "feesUsdt": 0.2792,
-    "sumRReal": 0,
-    "sumRSim": 0,
-    "avgDeltaR": null
+    "avgEntryGapPct": 0.0765,
+    "avgExitGapPct": 0.0044,
+    "feesUsdt": 0.5668,
+    "sumRReal": -2.1553,
+    "sumRSim": -2.1308,
+    "avgDeltaR": -0.0082
   },
   "lastRun": {
-    "at": 1797508011641,
+    "at": 1797508946178,
     "status": "ok",
     "errors": []
   },
   "positionCheck": {
-    "at": 1797508011641,
+    "at": 1797508946178,
     "ok": true,
-    "binance": {
-      "ETHUSDT": -0.151,
-      "XRPUSDT": -358.0,
-      "SOLUSDT": -3.99
-    }
+    "binance": {}
   },
   "account": {
-    "balanceUsdt": 5000.00045997,
-    "availableUsdt": 4836.99870342
+    "balanceUsdt": 4978.98657069,
+    "availableUsdt": 4978.98657069
   },
-  "generatedAt": 1797508011641
+  "generatedAt": 1797508946178
 }
