@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1797543900000,
-    "executedAt": 1797543953635,
+    "scheduledAt": 1797544800000,
+    "executedAt": 1797544888558,
     "trigger": "schedule",
-    "jitterSeconds": 53.6,
-    "durationMs": 1858,
+    "jitterSeconds": 88.6,
+    "durationMs": 11143,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -28,24 +28,24 @@
       }
     ],
     "apiStats": {
-      "requests": 6,
-      "errors": 0,
-      "retries": 0,
+      "requests": 10,
+      "errors": 4,
+      "retries": 3,
       "rateLimitHits": 0,
-      "lastError": null,
-      "endpointUsed": "binance-futures",
+      "lastError": "HTTP 451 geo-restricted host=fapi.binance.com",
+      "endpointUsed": "binance-futures-mirror",
       "marketUsed": "futures"
     },
-    "apiHealth": "HEALTHY",
+    "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1797543899999,
-      "ageSeconds": 53.6
+      "newestCandleCloseMs": 1797544799999,
+      "ageSeconds": 88.6
     },
     "activeSignals": 1
   },
-  "lastSuccessfulScan": 1797543953635,
-  "nextExpectedScanAt": 1797544800000,
+  "lastSuccessfulScan": 1797544888558,
+  "nextExpectedScanAt": 1797545700000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1797499900472,
-      "level": "info",
-      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
-    },
-    {
-      "ts": 1797499900472,
-      "level": "info",
-      "msg": "no qualifying setups this scan -- zero signals generated"
-    },
-    {
-      "ts": 1797500750904,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1797500700000 actual=1797500750896 (jitter 50.9s)"
-    },
-    {
-      "ts": 1797500761493,
-      "level": "info",
-      "msg": "derivatives: funding rates for 976 symbols"
-    },
     {
       "ts": 1797500761759,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1797543955438,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1797544888567,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1797544800000 actual=1797544888558 (jitter 88.6s)"
+    },
+    {
+      "ts": 1797544899447,
+      "level": "info",
+      "msg": "derivatives: funding rates for 976 symbols"
+    },
+    {
+      "ts": 1797544899646,
+      "level": "info",
+      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
+    },
+    {
+      "ts": 1797544899646,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
