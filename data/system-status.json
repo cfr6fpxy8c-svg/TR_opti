@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1797744600000,
-    "executedAt": 1797744682848,
+    "scheduledAt": 1797745500000,
+    "executedAt": 1797745569647,
     "trigger": "schedule",
-    "jitterSeconds": 82.8,
-    "durationMs": 10230,
+    "jitterSeconds": 69.6,
+    "durationMs": 10489,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -16,14 +16,14 @@
     "symbolsValid": 1,
     "dataFailures": 0,
     "failedSymbols": [],
-    "candidates": 0,
+    "candidates": 2,
     "signalsGenerated": 0,
     "rejects": {
-      "duplicate_active": 2
+      "score_below_threshold": 2
     },
     "rejectFunnel": [
       {
-        "stage": "duplicate_active",
+        "stage": "score_below_threshold",
         "rejected": 2
       }
     ],
@@ -39,13 +39,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1797744599999,
-      "ageSeconds": 82.8
+      "newestCandleCloseMs": 1797745499999,
+      "ageSeconds": 69.6
     },
     "activeSignals": 0
   },
-  "lastSuccessfulScan": 1797744682848,
-  "nextExpectedScanAt": 1797745500000,
+  "lastSuccessfulScan": 1797745569647,
+  "nextExpectedScanAt": 1797746400000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1797700553940,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1797700500000 actual=1797700553931 (jitter 53.9s)"
-    },
-    {
-      "ts": 1797700564534,
-      "level": "info",
-      "msg": "derivatives: funding rates for 980 symbols"
-    },
-    {
-      "ts": 1797700564698,
-      "level": "info",
-      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
-    },
-    {
-      "ts": 1797700564698,
-      "level": "info",
-      "msg": "no qualifying setups this scan -- zero signals generated"
-    },
     {
       "ts": 1797701475247,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1797744693043,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1797745569654,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1797745500000 actual=1797745569647 (jitter 69.6s)"
+    },
+    {
+      "ts": 1797745579930,
+      "level": "info",
+      "msg": "derivatives: funding rates for 980 symbols"
+    },
+    {
+      "ts": 1797745580101,
+      "level": "info",
+      "msg": "rejected 2x score_below_threshold (e.g. score 40.2 < 50)"
+    },
+    {
+      "ts": 1797745580101,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
