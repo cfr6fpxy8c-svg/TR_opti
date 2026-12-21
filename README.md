@@ -12,6 +12,7 @@ Chaque proposition est suivie jusqu'à son résultat. **Aucun ordre n'est passé
 
 - [Spécifications fonctionnelles](docs/SPECIFICATIONS-FONCTIONNELLES.md) — règles métier, score, paliers, cycle de vie, dashboard.
 - [Spécifications techniques](docs/SPECIFICATIONS-TECHNIQUES.md) — architecture, modules, configuration, CI/CD, sécurité, exploitation.
+- [Spécification de stratégie actions ORB](docs/STRATEGIE-ACTIONS-ORB-SPEC.md) — stratégie intraday actions, règles d'entrée/sortie, gestion du risque, validation quantitative, IBKR Paper Trading et plan d'implémentation. **Spécification de recherche uniquement : non backtestée et non validée.**
 
 ## Démarrage rapide
 
