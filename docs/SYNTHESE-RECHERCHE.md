@@ -3148,3 +3148,26 @@ Repères de période : dataEnd : 2026-12-02T00:00:00+00:00 ; full : 1970-01-01T0
 - `P14` : btc_ema=300; btc_exempt=false; channel1=280; channel4=20; channel_d=20; delay_hours=0; entry_mode="breakout"; exit_scope="both"; fee=0.0005; h1_gate="accepted4h"; h1_parent=4; h1_weight=0.5; lock_floor=0.0; lock_trigger=0.0; long_only=false; max_leverage=5.0; max_same=99; max_slots=3; momentum_bars=168; overflow_budget=0.0; overflow_risk4=0.0; own_filter=false; partial_fraction=0.5; partial_r=0.0; portfolio_arm=0.0; portfolio_giveback=0.05; portfolio_target=0.0; ranking="default"; risk1=0.01; risk4=0.02; risk_d=0.0; risk_rule="fixed"; same_scope="both"; short_scale=1.0; side_budget=0.0; slip=0.00025; stagnation_bars=0; stagnation_r=0.5; stop_atr=1.5; tighten_r=0.0; tp_r=0.0; trail1=40; trail4=10; trail_d=10; vol_cap=1.0; vol_target=0.6; volume=2.0
 - `P15` : btc_ema=300; btc_exempt=false; channel1=300; channel4=20; channel_d=20; delay_hours=0; entry_mode="breakout"; exit_scope="both"; fee=0.0005; h1_gate="accepted4h"; h1_parent=4; h1_weight=0.5; lock_floor=0.0; lock_trigger=0.0; long_only=false; max_leverage=5.0; max_same=99; max_slots=3; momentum_bars=168; overflow_budget=0.0; overflow_risk4=0.0; own_filter=false; partial_fraction=0.5; partial_r=0.0; portfolio_arm=0.0; portfolio_giveback=0.05; portfolio_target=0.0; ranking="default"; risk1=0.01; risk4=0.02; risk_d=0.0; risk_rule="fixed"; same_scope="both"; short_scale=1.0; side_budget=0.0; slip=0.00025; stagnation_bars=0; stagnation_r=0.5; stop_atr=1.5; tighten_r=0.0; tp_r=0.0; trail1=40; trail4=10; trail_d=10; vol_cap=1.0; vol_target=0.6; volume=2.0
 - `P16` : btc_ema=300; btc_exempt=false; channel1=320; channel4=20; channel_d=20; delay_hours=0; entry_mode="breakout"; exit_scope="both"; fee=0.0005; h1_gate="accepted4h"; h1_parent=4; h1_weight=0.5; lock_floor=0.0; lock_trigger=0.0; long_only=false; max_leverage=5.0; max_same=99; max_slots=3; momentum_bars=168; overflow_budget=0.0; overflow_risk4=0.0; own_filter=false; partial_fraction=0.5; partial_r=0.0; portfolio_arm=0.0; portfolio_giveback=0.05; portfolio_target=0.0; ranking="default"; risk1=0.01; risk4=0.02; risk_d=0.0; risk_rule="fixed"; same_scope="both"; short_scale=1.0; side_budget=0.0; slip=0.00025; stagnation_bars=0; stagnation_r=0.5; stop_atr=1.5; tighten_r=0.0; tp_r=0.0; trail1=40; trail4=10; trail_d=10; vol_cap=1.0; vol_target=0.6; volume=2.0
+
+
+## Test futur — sensibilité du filtre de tendance BTC (EMA 150/175/200)
+
+**Statut : À TESTER — en attente du branchement du moteur de backtest. Aucun résultat n'est disponible.**
+
+### Question
+Le filtre de tendance BTC en EMA200 bloque-t-il trop de cassures haussières d'altcoins ? Une EMA plus courte pourrait autoriser des entrées plus tôt, mais aussi augmenter les faux signaux et le drawdown.
+
+### Protocole
+- Comparer **EMA150, EMA175 et EMA200 (référence actuelle)** pour le filtre BTC.
+- Isoler le filtre : conserver strictement identiques les données, univers, signaux d'entrée/sortie, règles de volume, stops/cibles, risque, financement et coûts. Ne pas modifier d'autres paramètres dans cette campagne.
+- Utiliser uniquement des valeurs connues à la clôture du timeframe concerné ; aucune fuite temporelle. Documenter précisément le calcul de l'EMA et le timeframe BTC.
+- Enregistrer tous les signaux, y compris ceux bloqués par chaque variante, pour mesurer les opportunités refusées et les pertes évitées. Évaluer les signaux rejetés de manière contrefactuelle avec des hypothèses d'exécution réalistes, sans les compter automatiquement comme des trades exécutables.
+- Mesurer au minimum : nombre de trades et de signaux supplémentaires, taux de trades gagnants (avec intervalle d'incertitude si possible), espérance nette, profit factor, rendement net, drawdown maximal, frais/slippage/funding, exposition et concentration par actif/régime BTC.
+- Comparer sur les mêmes périodes chronologiques, avec validation hors échantillon / walk-forward ; vérifier la stabilité selon les régimes de marché et effectuer un stress de coûts doublés.
+- Comparer également à la référence actuelle sans changement de paramètre. Définir les critères de décision avant les résultats ; ne pas choisir la période gagnante sur le seul échantillon d'entraînement.
+
+### Critère de décision
+Ne retenir une EMA plus courte que si elle améliore les résultats nets hors échantillon avec une robustesse acceptable, sans dégradation disproportionnée du drawdown et après coûts. **Le seul fait d'augmenter le nombre de trades ou de débloquer le signal XRP du 24/12 ne suffit pas.**
+
+### Périmètre
+Cette campagne concerne le filtre de tendance BTC du moteur concerné. Vérifier séparément les paramètres du moteur 4H et du moteur Trend Opti : ne pas supposer qu'ils utilisent la même EMA de référence. Aucun changement de stratégie active, aucune exécution réelle et aucun backtest avant le branchement du moteur.
