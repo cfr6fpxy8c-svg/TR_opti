@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1798188300000,
-    "executedAt": 1798188355212,
+    "scheduledAt": 1798189200000,
+    "executedAt": 1798189301548,
     "trigger": "schedule",
-    "jitterSeconds": 55.2,
-    "durationMs": 10572,
+    "jitterSeconds": 101.5,
+    "durationMs": 11339,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -39,13 +39,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1798188299999,
-      "ageSeconds": 55.2
+      "newestCandleCloseMs": 1798189199999,
+      "ageSeconds": 101.5
     },
     "activeSignals": 1
   },
-  "lastSuccessfulScan": 1798188355212,
-  "nextExpectedScanAt": 1798189200000,
+  "lastSuccessfulScan": 1798189301548,
+  "nextExpectedScanAt": 1798190100000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -53,26 +53,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1798144277397,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1798144200000 actual=1798144277391 (jitter 77.4s)"
-    },
-    {
-      "ts": 1798144288081,
-      "level": "info",
-      "msg": "derivatives: funding rates for 986 symbols"
-    },
-    {
-      "ts": 1798144288487,
-      "level": "info",
-      "msg": "rejected 2x score_below_threshold (e.g. score 44.5 < 50)"
-    },
-    {
-      "ts": 1798144288487,
-      "level": "info",
-      "msg": "no qualifying setups this scan -- zero signals generated"
-    },
     {
       "ts": 1798145158043,
       "level": "info",
@@ -1050,6 +1030,26 @@
     },
     {
       "ts": 1798188365751,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1798189301556,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1798189200000 actual=1798189301548 (jitter 101.5s)"
+    },
+    {
+      "ts": 1798189312615,
+      "level": "info",
+      "msg": "derivatives: funding rates for 988 symbols"
+    },
+    {
+      "ts": 1798189312842,
+      "level": "info",
+      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
+    },
+    {
+      "ts": 1798189312842,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
