@@ -132,6 +132,87 @@ def _bucket_by_score(score: float, cfg) -> str:
     return quality_tier(score, cfg) or "below B+"
 
 
+CLOSED_TRADE_STATUSES = (WIN, LOSS, CANCELLED)
+
+
+def _has_costed_net_r(signal: dict) -> bool:
+    """Only treat net R as cost-covered when both costR and rMultipleNet exist.
+
+    Older replay rows can carry a gross R but no cost record. They must never
+    be silently mixed into a statistic labelled net.
+    """
+    return signal.get("costR") is not None and signal.get("rMultipleNet") is not None
+
+
+def _r_summary(values: list[float]) -> dict:
+    """Summarise realized R values, counting zero as non-profitable."""
+    values = [float(r) for r in values if r is not None]
+    profitable = [r for r in values if r > 0]
+    non_positive = [r for r in values if r <= 0]
+    gain = sum(profitable)
+    loss = abs(sum(non_positive))
+    return {
+        "sampleSize": len(values),
+        "profitableTrades": len(profitable),
+        "nonPositiveTrades": len(non_positive),
+        "profitabilityRatePct": _pct(len(profitable), len(values)),
+        "avgR": round(sum(values) / len(values), 4) if values else None,
+        "sumR": round(sum(values), 4),
+        "profitFactor": round(gain / loss, 4) if loss > 0 else None,
+    }
+
+
+def _cost_coverage(rows: list[dict]) -> dict:
+    """Return explicit cost-coverage counts for a set of eligible closed trades."""
+    covered = [s for s in rows if _has_costed_net_r(s)]
+    by_source: dict[str, dict] = {}
+    groups: dict[str, list[dict]] = defaultdict(list)
+    for signal in rows:
+        groups[str(signal.get("dataSource") or "unknown")].append(signal)
+    for source, source_rows in sorted(groups.items()):
+        source_covered = [s for s in source_rows if _has_costed_net_r(s)]
+        by_source[source] = {
+            "eligibleTrades": len(source_rows),
+            "coveredTrades": len(source_covered),
+            "missingTrades": len(source_rows) - len(source_covered),
+            "coveragePct": _pct(len(source_covered), len(source_rows)),
+        }
+    return {
+        "eligibleTrades": len(rows),
+        "coveredTrades": len(covered),
+        "missingTrades": len(rows) - len(covered),
+        "coveragePct": _pct(len(covered), len(rows)),
+        "byDataSource": by_source,
+    }
+
+
+def _closed_trade_stats(items: list[dict]) -> dict:
+    """Statistics for all trades that actually entered and later exited.
+
+    TP/SL outcomes stay separate from max-duration exits in the legacy fields.
+    This additional view includes CANCELLED time exits using their recorded R.
+    EXPIRED signals never entered and AMBIGUOUS trades have no reliable exit,
+    so neither belongs in these realized-trade totals.
+    """
+    closed = [s for s in items if s.get("status") in CLOSED_TRADE_STATUSES]
+    costed = [s for s in closed if _has_costed_net_r(s)]
+    return {
+        "trades": len(closed),
+        "takeProfitExits": sum(1 for s in closed if s.get("status") == WIN),
+        "stopLossExits": sum(1 for s in closed if s.get("status") == LOSS),
+        "timeExitCount": sum(1 for s in closed
+                             if s.get("status") == CANCELLED
+                             and s.get("outcome") == "max_holding_duration_exceeded"),
+        "otherCancelledCount": sum(1 for s in closed
+                                   if s.get("status") == CANCELLED
+                                   and s.get("outcome") != "max_holding_duration_exceeded"),
+        "gross": _r_summary([s.get("rMultiple") for s in closed
+                             if s.get("rMultiple") is not None]),
+        "net": _r_summary([s["rMultipleNet"] for s in costed]),
+        "netCoverage": _cost_coverage(closed),
+    }
+
+
 def _agg(items: list[dict]) -> dict:
     wins = [s for s in items if s["status"] == WIN]
     losses = [s for s in items if s["status"] == LOSS]
@@ -153,26 +234,30 @@ def _agg(items: list[dict]) -> dict:
     for s in items:
         if s.get("entryPrice") and s.get("triggerPrice") and s["triggerPrice"] > 0:
             slips.append(abs(s["entryPrice"] - s["triggerPrice"]) / s["triggerPrice"] * 100.0)
-    slippage = {"avgPct": round(sum(slips) / len(slips), 4) if slips else None,
-                "maxPct": round(max(slips), 4) if slips else None,
-                "fills": len(slips)}
+    # This is entry-vs-trigger deviation (usually zero by construction),
+    # NOT measured exchange execution slippage. No execution fill feed is used.
+    slippage = {
+        "avgPct": round(sum(slips) / len(slips), 4) if slips else None,
+        "maxPct": round(max(slips), 4) if slips else None,
+        "fills": len(slips),
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": False,
+    }
 
     # ---- net-of-cost view -------------------------------------------------
-    # costR is written by the lifecycle engine (see costs.py). Signals closed
-    # before costing existed simply have no costR and fall back to gross, so
-    # historical books stay readable instead of silently reading as zero-cost.
+    # Never substitute gross R for missing net R. Old replay rows frequently
+    # predate cost modelling; report their coverage instead of mixing bases.
     resolved = [s for s in items if s["status"] in (WIN, LOSS)]
-
-    def _net(s):
-        return s.get("rMultipleNet") if s.get("rMultipleNet") is not None else s.get("rMultiple")
-
-    net_rs = [r for r in (_net(s) for s in resolved) if r is not None]
+    costed_resolved = [s for s in resolved if _has_costed_net_r(s)]
+    net_rs = [float(s["rMultipleNet"]) for s in costed_resolved]
     net_wins = sum(1 for r in net_rs if r > 0)
     net_losses = sum(1 for r in net_rs if r <= 0)
     net_gross_win = sum(r for r in net_rs if r > 0)
     net_gross_loss = abs(sum(r for r in net_rs if r <= 0))
-    cost_rs = [s.get("costR") for s in resolved if s.get("costR") is not None]
-    costs_modelled = len(cost_rs) > 0
+    cost_rs = [float(s["costR"]) for s in costed_resolved]
+    net_coverage = _cost_coverage(resolved)
+    costs_modelled = bool(resolved) and net_coverage["coveredTrades"] == len(resolved)
+    costs_partially_modelled = 0 < net_coverage["coveredTrades"] < len(resolved)
 
     return {
         "total": len(items),
@@ -196,14 +281,18 @@ def _agg(items: list[dict]) -> dict:
         "slippage": slippage,
         # net of fees + funding. Reported ALONGSIDE gross, never instead of it.
         "costsModelled": costs_modelled,
+        "costsPartiallyModelled": costs_partially_modelled,
+        "netCoverage": net_coverage,
         "avgCostR": round(sum(cost_rs) / len(cost_rs), 4) if cost_rs else None,
         "totalCostR": round(sum(cost_rs), 3) if cost_rs else None,
-        "netWins": net_wins if costs_modelled else None,
-        "netLosses": net_losses if costs_modelled else None,
-        "winRateNet": _pct(net_wins, net_wins + net_losses) if costs_modelled else None,
-        "expectancyNetR": round(sum(net_rs) / len(net_rs), 3) if (net_rs and costs_modelled) else None,
+        "netSampleSize": len(net_rs),
+        "netWins": net_wins if net_rs else None,
+        "netLosses": net_losses if net_rs else None,
+        "winRateNet": _pct(net_wins, net_wins + net_losses) if net_rs else None,
+        "expectancyNetR": round(sum(net_rs) / len(net_rs), 3) if net_rs else None,
         "profitFactorNet": (round(net_gross_win / net_gross_loss, 3)
-                            if (net_gross_loss > 0 and costs_modelled) else None),
+                            if (net_gross_loss > 0 and net_rs) else None),
+        "closedTradeStats": _closed_trade_stats(items),
     }
 
 
@@ -223,25 +312,28 @@ def compute_performance(signals: list[dict], cfg, now_ms: int,
     r_chrono = [s.get("rMultiple") for s in resolved if s.get("rMultiple") is not None]
     base["maxDrawdownR"] = _max_drawdown_r(r_chrono) if r_chrono else None
 
-    # Feed the Monte Carlo the NET series when costs were modelled: a path
-    # built from gross R describes a market with no fees, which is not the
-    # market these signals would have traded in.
-    if base.get("costsModelled"):
-        r_paths = [s.get("rMultipleNet") if s.get("rMultipleNet") is not None
-                   else s.get("rMultiple") for s in resolved]
-        r_paths = [r for r in r_paths if r is not None]
+    # Never mix costed-net and gross rows inside one risk distribution.
+    # Use net only when every TP/SL-resolved trade has a costed net R; otherwise
+    # keep the complete gross sample and expose incomplete net coverage above.
+    net_resolved = [s for s in resolved if _has_costed_net_r(s)]
+    net_complete = bool(resolved) and len(net_resolved) == len(resolved)
+    if net_complete:
+        r_paths = [float(s["rMultipleNet"]) for s in net_resolved]
         basis = "net"
     else:
         r_paths, basis = r_chrono, "gross"
-    base["monteCarlo"] = _monte_carlo(r_paths, block=cfg.get("performance.monteCarloBlockLength"))
+    base["monteCarlo"] = _monte_carlo(
+        r_paths, block=cfg.get("performance.monteCarloBlockLength"))
     if base["monteCarlo"]:
         base["monteCarlo"]["basis"] = basis
-        # A field named *Net must never be populated from the gross series.
-        # When costs were not modelled there is no net figure to report, and
-        # null is the honest answer -- silently echoing the gross drawdown
-        # under a "net" label understates the real cost of trading.
-        base["monteCarloNet"] = (_max_drawdown_r(r_paths)
-                                 if (r_paths and basis == "net") else None)
+        base["monteCarlo"]["netCoverage"] = {
+            "eligibleTrades": len(resolved),
+            "coveredTrades": len(net_resolved),
+            "coveragePct": _pct(len(net_resolved), len(resolved)),
+            "complete": net_complete,
+        }
+    # The scalar with a Net suffix is emitted only for a complete net sample.
+    base["monteCarloNet"] = (_max_drawdown_r(r_paths) if net_complete and r_paths else None)
 
     # empirical score calibration: historical win rate per quality bucket with
     # Wilson 95% CI -- descriptive statistics, NOT probabilities of future wins
@@ -269,14 +361,17 @@ def compute_performance(signals: list[dict], cfg, now_ms: int,
     base["byRegime"] = breakdown(lambda s: s.get("marketRegime", "unknown"))
     base["bySymbol"] = breakdown(lambda s: s["symbol"])
     base["byScoreRange"] = breakdown(lambda s: _bucket_by_score(s.get("score", 0), cfg))
+    base["byDataSource"] = breakdown(lambda s: str(s.get("dataSource") or "unknown"))
     base["window"] = {"since": since_ms, "until": until_ms, "signalsInWindow": len(window)}
     base["generatedAt"] = now_ms
     base["disclaimer"] = (
-        "Win rate = wins / (wins + losses); waiting/expired/ambiguous/cancelled "
-        "signals are excluded from the denominator. Gross figures (winRate, "
-        "expectancyR, profitFactor, sharpeR, monteCarlo) EXCLUDE fees and "
-        "funding; the *Net figures include them and are the ones to read. The "
-        "confluence score is a quality ranking, not a probability. Past "
+        "Legacy winRate/expectancyR/profitFactor/sharpeR remain TP/SL-only for "
+        "continuity; closedTradeStats additionally includes max-duration exits "
+        "(CANCELLED) with their recorded R. Net metrics use only rows with both "
+        "costR and rMultipleNet, and netCoverage reports missing cost records; "
+        "net and gross samples are never silently mixed. slippage.avgPct is "
+        "entry-vs-trigger deviation, NOT actual exchange execution slippage. "
+        "The confluence score is a quality ranking, not a probability. Past "
         "performance does not guarantee future results."
     )
     return base
