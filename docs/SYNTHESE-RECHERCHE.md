@@ -3188,3 +3188,8 @@ L'index [research/alerts/README.md](../research/alerts/README.md) répertorie le
 ## Audit des cassures et métriques — 28 décembre 2026
 
 Le [rapport d'audit des cassures prises/rejetées et correction des métriques](AUDIT-CASSURES-ET-METRIQUES-2026-12-28.md) conserve les chiffres du snapshot, l'analyse des filtres tendance/volume/financement, la correction des métriques de sorties par durée maximale et le protocole de comparaison des paramètres. Les stratégies actives et leurs paramètres n'ont pas été modifiés ; aucune nouvelle campagne de backtest n'a été exécutée.
+
+
+## Analyse externe Polairyx — 28 décembre 2026
+
+Le [rapport de recherche Polairyx](RECHERCHE-POLAIRYX-2026-12-28.md) identifie trois familles candidates à vérifier sans lancer de backtest : surprise macro + confirmation du prix/taux, extrêmes COT + confirmation de retournement, et filtre de régime macro pour les stratégies techniques existantes. Les deux registres marché contiennent désormais POL-01 comme candidat documenté mais non testé. Les règles proposées ne sont pas déclarées rentables ; il faut d'abord vérifier disponibilité des données historiques point-in-time et l'absence d'essai équivalent dans les résultats locaux non publiés. Aucun paramètre actif n'a été changé.
