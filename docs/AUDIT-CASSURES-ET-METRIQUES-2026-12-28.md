@@ -85,4 +85,6 @@ Période du portefeuille visible : 4 novembre – 27 décembre 2026.
 4. Pour chaque comparaison, conserver l'ensemble des signaux acceptés et rejetés, les R réalisés par durée maximale, les frais, le financement, une hypothèse de slippage séparée, le drawdown, la performance par actif/régime et une période chronologique hors échantillon. Tester aussi des coûts ×2.
 5. Ne choisir aucune valeur sur la base de cette seule fenêtre. Préenregistrer les variantes et critères avant de comparer ; ne pas sélectionner EMA, ATR ou volume parmi de nombreuses valeurs sur les mêmes données et présenter le meilleur résultat comme robuste.
 
-**Statut :** analyse des snapshots terminée ; correction du moteur de métriques et tests ajoutés. Aucun nouveau backtest n'a été exécuté, aucun paramètre actif n'a été modifié. Le statut des tests CI doit être vérifié séparément ; le code n'a pas pu être cloné localement dans cette session.
+**Statut :** analyse des snapshots terminée ; correction du moteur de métriques et tests ajoutés. La suite CI a passé **321 tests** sous Python 3.11 et 3.12. Aucun nouveau backtest n'a été exécuté, aucun paramètre actif n'a été modifié. Le scan papier déclenché par le changement de code est suivi séparément ; il ne s'agit pas d'une modification de stratégie.
+
+Le workflow de sécurité a également signalé des vulnérabilités de dépendance connues dans `filelock 4.2.7` depuis `requirements-security.txt`. Ce constat est distinct des changements de métriques ; les dépendances n'ont pas été modifiées dans le cadre de cet audit.
