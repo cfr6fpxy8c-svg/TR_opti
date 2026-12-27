@@ -3180,3 +3180,7 @@ Les historiques détaillés sont maintenant séparés par marché :
 - [Archive de l’alerte du 27 décembre 2026](../research/alerts/2026-12-27.md)
 
 L’entrée EMA150/EMA175/EMA200 reste un **test futur documenté, non exécuté**. L’alerte du 27/12 l’a répétée à tort comme question du jour : elle ne doit plus être comptée comme une stratégie nouvelle. Toute alerte quotidienne doit être archivée, même lorsque la décision est « aucun candidat nouveau », « doublon » ou « preuves insuffisantes ». Les écritures automatiques sont limitées à la documentation de recherche et aux registres ; elles n’autorisent aucune modification du moteur, de la stratégie active, des secrets, ni aucun backtest.
+
+## Index exhaustif des alertes quotidiennes — audit rétroactif du 27/12/2026
+
+L'index [research/alerts/README.md](../research/alerts/README.md) répertorie les exécutions confirmées du 20 au 27 décembre 2026. Les archives manquantes du 20 au 26 ont été ajoutées et les deux registres complétés. Plusieurs anciennes sorties détaillées ne sont plus récupérables via l'historique consulté : ces dates sont marquées « archive partielle / contenu original non récupéré », pas réécrites comme des transcriptions. Aucune piste inconnue n'est supposée.
