@@ -82,3 +82,57 @@ class TestWinRate:
     def test_disclaimer_present(self, cfg):
         perf = compute_performance([], cfg, T0)
         assert "not a probability" in perf["disclaimer"]
+
+    def test_closed_trade_stats_include_time_exits_with_realized_r(self, cfg):
+        rows = [
+            make_signal(id="tp", status="WIN", rMultiple=2.0, costR=0.1,
+                        rMultipleNet=1.9, dataSource="manual"),
+            make_signal(id="sl", status="LOSS", rMultiple=-1.0, costR=0.1,
+                        rMultipleNet=-1.1, dataSource="manual"),
+            make_signal(id="timeout-win", status="CANCELLED",
+                        outcome="max_holding_duration_exceeded",
+                        rMultiple=0.5, costR=0.1, rMultipleNet=0.4,
+                        dataSource="manual"),
+            make_signal(id="timeout-loss", status="CANCELLED",
+                        outcome="max_holding_duration_exceeded",
+                        rMultiple=-0.2, costR=0.1, rMultipleNet=-0.3,
+                        dataSource="manual"),
+            make_signal(id="expired", status="EXPIRED", dataSource="manual"),
+        ]
+        perf = compute_performance(rows, cfg, T0 + 100 * MS_15M)
+        closed = perf["closedTradeStats"]
+        assert perf["resolvedTrades"] == 2  # legacy TP/SL metric remains stable
+        assert closed["trades"] == 4
+        assert closed["timeExitCount"] == 2
+        assert closed["gross"]["sampleSize"] == 4
+        assert closed["gross"]["sumR"] == pytest.approx(1.3)
+        assert closed["net"]["sampleSize"] == 4
+        assert closed["net"]["sumR"] == pytest.approx(0.9)
+        assert closed["netCoverage"]["coveragePct"] == 100.0
+
+
+    def test_missing_cost_rows_are_not_filled_with_gross_net_values(self, cfg):
+        rows = [
+            make_signal(id="old-gross-only", status="WIN", rMultiple=2.0,
+                        dataSource="replay"),
+            make_signal(id="costed-loss", status="LOSS", rMultiple=-1.0,
+                        costR=0.1, rMultipleNet=-1.1, dataSource="manual"),
+        ]
+        perf = compute_performance(rows, cfg, T0 + 100 * MS_15M)
+        assert perf["netSampleSize"] == 1
+        assert perf["expectancyNetR"] == pytest.approx(-1.1)
+        assert perf["costsModelled"] is False
+        assert perf["costsPartiallyModelled"] is True
+        assert perf["netCoverage"]["eligibleTrades"] == 2
+        assert perf["netCoverage"]["coveredTrades"] == 1
+        assert perf["byDataSource"]["replay"]["netCoverage"]["coveredTrades"] == 0
+        assert perf["byDataSource"]["manual"]["netCoverage"]["coveredTrades"] == 1
+        assert perf["monteCarlo"] is None or perf["monteCarlo"]["basis"] == "gross"
+        assert perf["monteCarloNet"] is None
+
+
+    def test_report_does_not_call_trigger_deviation_execution_slippage(self, cfg):
+        perf = compute_performance(_book(), cfg, T0 + 100 * MS_15M)
+        assert perf["slippage"]["measurement"] == "entry_price_vs_trigger_price_deviation"
+        assert perf["slippage"]["actualExecutionSlippageAvailable"] is False
+
