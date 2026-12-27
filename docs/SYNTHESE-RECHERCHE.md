@@ -3193,3 +3193,8 @@ Le [rapport d'audit des cassures prises/rejetées et correction des métriques](
 ## Analyse externe Polairyx — 28 décembre 2026
 
 Le [rapport de recherche Polairyx](RECHERCHE-POLAIRYX-2026-12-28.md) identifie trois familles candidates à vérifier sans lancer de backtest : surprise macro + confirmation du prix/taux, extrêmes COT + confirmation de retournement, et filtre de régime macro pour les stratégies techniques existantes. Les deux registres marché contiennent désormais POL-01 comme candidat documenté mais non testé. Les règles proposées ne sont pas déclarées rentables ; il faut d'abord vérifier disponibilité des données historiques point-in-time et l'absence d'essai équivalent dans les résultats locaux non publiés. Aucun paramètre actif n'a été changé.
+
+
+## Dossier IA — audit du code existant et pistes à valider (28/12/2026)
+
+Le dossier [`research/ia/README.md`](../research/ia/README.md) documente les modules IA déjà présents, leur désactivation actuelle, l'estimation des coûts historiques, les cas d'usage proposés et le protocole d'évaluation. Décision : conserver `ai_analyst.py` et `ai_combo.py` comme référence, ne pas réactiver leur analyse généraliste par bougie ; tester d'abord un filtre contextuel étroit, déclenché par un candidat ou un événement, puis un modèle tabulaire numérique. Le modèle ne peut ni générer d'ordre ni contrôler le risque. Aucun paramètre de trading n'a été changé et aucun backtest IA nouveau n'a été exécuté.
