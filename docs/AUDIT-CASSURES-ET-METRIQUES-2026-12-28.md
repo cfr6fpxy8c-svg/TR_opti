@@ -90,3 +90,21 @@ Période du portefeuille visible : 4 novembre – 27 décembre 2026.
 Le workflow de sécurité a également signalé des vulnérabilités de dépendance connues dans `filelock 4.2.7` depuis `requirements-security.txt`. Ce constat est distinct des changements de métriques ; les dépendances n'ont pas été modifiées dans le cadre de cet audit.
 
 Le workflow [BTC scan — run 5325](https://github.com/cfr6fpxy8c-svg/TR_opti/actions/runs/52186920801) s'est terminé avec succès et a régénéré les rapports : `data/performance.json` et `frontend/data/performance.json` exposent maintenant `closedTradeStats`, `netCoverage` et `byDataSource`. Comme le dépôt déclenche aussi son workflow habituel de scan/paper sur un push de code, ce run a exécuté les mises à jour des portefeuilles papier et la copie habituelle sur **Binance Futures démo**. Cela peut synchroniser l'état de test/démo, mais n'envoie pas d'ordres sur le compte réel ; les règles et paramètres des stratégies n'ont pas changé.
+
+
+## 5. Remédiation de l'audit de dépendances — 28 décembre 2026
+
+Le workflow de sécurité n° 46 avait échoué à l'étape `pip-audit` avec 30 avis connus rattachés à `filelock 4.2.7`. Les avis renvoyaient à une correction à partir de `4.3.0` (par exemple [CVE-2026-144352 sur OSV](https://osv.dev/vulnerability/CVE-2026-144352)). La cause était donc une dépendance transitive de l'outillage CI, et non 30 défauts du code métier du scanner.
+
+Correctif appliqué :
+- [`requirements-security.in`](../requirements-security.in) impose désormais `filelock==4.7.0` ;
+- [`requirements-security.txt`](../requirements-security.txt) verrouille cette version et ses empreintes SHA-256 publiées par PyPI ; la version 4.7.0 a été publiée avec provenance attestée le 18 décembre 2026 ([PyPI](https://pypi.org/project/filelock/4.7.0/)).
+- Commits : [`7148394`](https://github.com/cfr6fpxy8c-svg/TR_opti/commit/71483940a9b760ed7cc36ce98fd1afd3107de60d) (lock vérifié), [`f62ad25`](https://github.com/cfr6fpxy8c-svg/TR_opti/commit/f62ad25c5f370268de2a39b3c256c9ec847ddaf5) (contrainte directe).
+
+### Vérification après correction
+
+- [Workflow sécurité n° 48](https://github.com/cfr6fpxy8c-svg/TR_opti/actions/runs/52187748144) : **succès**. L'installation avec `--require-hashes`, Bandit, `pip-audit`, tests anti-injection front-end, validation des workflows et scan des secrets/historique ont tous terminé avec succès.
+- [Workflow tests n° 84](https://github.com/cfr6fpxy8c-svg/TR_opti/actions/runs/52187748185) : **succès** sous Python 3.11 et 3.12.
+- `requirements.in` est explicitement documenté comme développement seulement et indique que le scanner Python n'a pas de dépendances tierces à l'exécution. La vulnérabilité concernait l'outillage d'audit CI transitif ; il fallait néanmoins la corriger pour assainir la chaîne de livraison.
+
+**Portée et limite** : l'audit de dépendances actuel ne signale plus de vulnérabilité connue dans les exigences analysées, et tous les contrôles de ce workflow ont réussi. Cela ne démontre pas l'absence de toute vulnérabilité imaginable dans l'application, les données, le compte cloud ou les règles d'exécution. Avant tout passage à l'argent réel, il faut effectuer une revue distincte de préparation à la production : permissions minimales des clés API (retraits désactivés), secrets, plafonds d'exposition et de perte, contrôle des ordres en doublon, réconciliation des positions avec le courtier, arrêt d'urgence, alertes et comportement quand les données/l'API deviennent indisponibles. **Aucun ordre réel n'a été émis par ce correctif** ; aucune stratégie ni aucun paramètre actif n'a été changé.
