@@ -3184,3 +3184,7 @@ L’entrée EMA150/EMA175/EMA200 reste un **test futur documenté, non exécuté
 ## Index exhaustif des alertes quotidiennes — audit rétroactif du 27/12/2026
 
 L'index [research/alerts/README.md](../research/alerts/README.md) répertorie les exécutions confirmées du 20 au 27 décembre 2026. Les archives manquantes du 20 au 26 ont été ajoutées et les deux registres complétés. Plusieurs anciennes sorties détaillées ne sont plus récupérables via l'historique consulté : ces dates sont marquées « archive partielle / contenu original non récupéré », pas réécrites comme des transcriptions. Aucune piste inconnue n'est supposée.
+
+## Audit des cassures et métriques — 28 décembre 2026
+
+Le [rapport d'audit des cassures prises/rejetées et correction des métriques](AUDIT-CASSURES-ET-METRIQUES-2026-12-28.md) conserve les chiffres du snapshot, l'analyse des filtres tendance/volume/financement, la correction des métriques de sorties par durée maximale et le protocole de comparaison des paramètres. Les stratégies actives et leurs paramètres n'ont pas été modifiés ; aucune nouvelle campagne de backtest n'a été exécutée.
