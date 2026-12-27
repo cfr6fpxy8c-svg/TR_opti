@@ -3171,3 +3171,12 @@ Ne retenir une EMA plus courte que si elle améliore les résultats nets hors é
 
 ### Périmètre
 Cette campagne concerne le filtre de tendance BTC du moteur concerné. Vérifier séparément les paramètres du moteur 4H et du moteur Trend Opti : ne pas supposer qu'ils utilisent la même EMA de référence. Aucun changement de stratégie active, aucune exécution réelle et aucun backtest avant le branchement du moteur.
+
+## Traçabilité des alertes quotidiennes (ajout du 27/12/2026)
+
+Les historiques détaillés sont maintenant séparés par marché :
+- [Registre de recherche crypto](../research/knowledge/REGISTRE-CRYPTO.md)
+- [Registre de recherche actions US](../research/knowledge/REGISTRE-ACTIONS-US.md)
+- [Archive de l’alerte du 27 décembre 2026](../research/alerts/2026-12-27.md)
+
+L’entrée EMA150/EMA175/EMA200 reste un **test futur documenté, non exécuté**. L’alerte du 27/12 l’a répétée à tort comme question du jour : elle ne doit plus être comptée comme une stratégie nouvelle. Toute alerte quotidienne doit être archivée, même lorsque la décision est « aucun candidat nouveau », « doublon » ou « preuves insuffisantes ». Les écritures automatiques sont limitées à la documentation de recherche et aux registres ; elles n’autorisent aucune modification du moteur, de la stratégie active, des secrets, ni aucun backtest.
