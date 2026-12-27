@@ -367,11 +367,13 @@ def compute_performance(signals: list[dict], cfg, now_ms: int,
     base["disclaimer"] = (
         "Legacy winRate/expectancyR/profitFactor/sharpeR remain TP/SL-only for "
         "continuity; closedTradeStats additionally includes max-duration exits "
-        "(CANCELLED) with their recorded R. Net metrics use only rows with both "
-        "costR and rMultipleNet, and netCoverage reports missing cost records; "
-        "net and gross samples are never silently mixed. slippage.avgPct is "
-        "entry-vs-trigger deviation, NOT actual exchange execution slippage. "
-        "The confluence score is a quality ranking, not a probability. Past "
-        "performance does not guarantee future results."
+        "(CANCELLED) with their recorded R. Gross figures (winRate, expectancyR, "
+        "profitFactor, sharpeR, monteCarlo) EXCLUDE fees and funding; net figures "
+        "include them only for rows with both costR and rMultipleNet, and "
+        "netCoverage reports missing cost records. Net and gross samples are "
+        "never silently mixed. slippage.avgPct is entry-vs-trigger deviation, "
+        "NOT actual exchange execution slippage. The confluence score is a "
+        "quality ranking, not a probability. Past performance does not "
+        "guarantee future results."
     )
     return base
