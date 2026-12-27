@@ -20,16 +20,85 @@
   "slippage": {
     "avgPct": 0.0,
     "maxPct": 0.0,
-    "fills": 307
+    "fills": 307,
+    "measurement": "entry_price_vs_trigger_price_deviation",
+    "actualExecutionSlippageAvailable": false
   },
-  "costsModelled": true,
+  "costsModelled": false,
+  "costsPartiallyModelled": true,
+  "netCoverage": {
+    "eligibleTrades": 144,
+    "coveredTrades": 92,
+    "missingTrades": 52,
+    "coveragePct": 63.9,
+    "byDataSource": {
+      "manual": {
+        "eligibleTrades": 92,
+        "coveredTrades": 92,
+        "missingTrades": 0,
+        "coveragePct": 100.0
+      },
+      "replay": {
+        "eligibleTrades": 52,
+        "coveredTrades": 0,
+        "missingTrades": 52,
+        "coveragePct": 0.0
+      }
+    }
+  },
   "avgCostR": 0.1125,
   "totalCostR": 10.347,
-  "netWins": 40,
-  "netLosses": 104,
-  "winRateNet": 27.8,
-  "expectancyNetR": -0.263,
-  "profitFactorNet": 0.658,
+  "netSampleSize": 92,
+  "netWins": 31,
+  "netLosses": 61,
+  "winRateNet": 33.7,
+  "expectancyNetR": -0.12,
+  "profitFactorNet": 0.837,
+  "closedTradeStats": {
+    "trades": 306,
+    "takeProfitExits": 40,
+    "stopLossExits": 104,
+    "timeExitCount": 162,
+    "otherCancelledCount": 0,
+    "gross": {
+      "sampleSize": 306,
+      "profitableTrades": 141,
+      "nonPositiveTrades": 165,
+      "profitabilityRatePct": 46.1,
+      "avgR": 0.0373,
+      "sumR": 11.4078,
+      "profitFactor": 1.091
+    },
+    "net": {
+      "sampleSize": 204,
+      "profitableTrades": 95,
+      "nonPositiveTrades": 109,
+      "profitabilityRatePct": 46.6,
+      "avgR": 0.0431,
+      "sumR": 8.7909,
+      "profitFactor": 1.1031
+    },
+    "netCoverage": {
+      "eligibleTrades": 306,
+      "coveredTrades": 204,
+      "missingTrades": 102,
+      "coveragePct": 66.7,
+      "byDataSource": {
+        "manual": {
+          "eligibleTrades": 204,
+          "coveredTrades": 204,
+          "missingTrades": 0,
+          "coveragePct": 100.0
+        },
+        "replay": {
+          "eligibleTrades": 102,
+          "coveredTrades": 0,
+          "missingTrades": 102,
+          "coveragePct": 0.0
+        }
+      }
+    }
+  },
   "maxWinningStreak": 4,
   "maxLosingStreak": 12,
   "maxDrawdownR": 35.388,
@@ -38,15 +107,21 @@
     "tradesPerPath": 144,
     "blockLength": 5,
     "sampling": "moving-block",
-    "terminalRp5": -67.64,
-    "terminalRp50": -37.79,
-    "terminalRp95": -7.87,
-    "maxDDp50": 44.09,
-    "maxDDp95": 72.03,
+    "terminalRp5": -57.46,
+    "terminalRp50": -27.74,
+    "terminalRp95": 3.39,
+    "maxDDp50": 36.1,
+    "maxDDp95": 62.58,
     "note": "moving-block bootstrap of historical R multiples (deterministic seed); blocks preserve loss clustering that an independent shuffle would destroy. Describes the PAST distribution, not a prediction",
-    "basis": "net"
+    "basis": "gross",
+    "netCoverage": {
+      "eligibleTrades": 144,
+      "coveredTrades": 92,
+      "coveragePct": 63.9,
+      "complete": false
+    }
   },
-  "monteCarloNet": 42.037,
+  "monteCarloNet": null,
   "scoreCalibration": {
     "A+": {
       "signals": 3,
@@ -127,16 +202,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 104
+        "fills": 104,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 47,
+        "coveredTrades": 24,
+        "missingTrades": 23,
+        "coveragePct": 51.1,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 24,
+            "coveredTrades": 24,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 23,
+            "coveredTrades": 0,
+            "missingTrades": 23,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1219,
       "totalCostR": 2.925,
-      "netWins": 8,
-      "netLosses": 39,
-      "winRateNet": 17.0,
-      "expectancyNetR": -0.597,
-      "profitFactorNet": 0.322
+      "netSampleSize": 24,
+      "netWins": 4,
+      "netLosses": 20,
+      "winRateNet": 16.7,
+      "expectancyNetR": -0.681,
+      "profitFactorNet": 0.27,
+      "closedTradeStats": {
+        "trades": 104,
+        "takeProfitExits": 8,
+        "stopLossExits": 39,
+        "timeExitCount": 57,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 104,
+          "profitableTrades": 40,
+          "nonPositiveTrades": 64,
+          "profitabilityRatePct": 38.5,
+          "avgR": -0.1319,
+          "sumR": -13.715,
+          "profitFactor": 0.7172
+        },
+        "net": {
+          "sampleSize": 60,
+          "profitableTrades": 23,
+          "nonPositiveTrades": 37,
+          "profitabilityRatePct": 38.3,
+          "avgR": -0.1579,
+          "sumR": -9.4762,
+          "profitFactor": 0.6662
+        },
+        "netCoverage": {
+          "eligibleTrades": 104,
+          "coveredTrades": 60,
+          "missingTrades": 44,
+          "coveragePct": 57.7,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 60,
+              "coveredTrades": 60,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 44,
+              "coveredTrades": 0,
+              "missingTrades": 44,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "SHORT": {
       "total": 284,
@@ -160,16 +304,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 203
+        "fills": 203,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 97,
+        "coveredTrades": 68,
+        "missingTrades": 29,
+        "coveragePct": 70.1,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 68,
+            "coveredTrades": 68,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 29,
+            "coveredTrades": 0,
+            "missingTrades": 29,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1091,
       "totalCostR": 7.422,
-      "netWins": 32,
-      "netLosses": 65,
-      "winRateNet": 33.0,
-      "expectancyNetR": -0.101,
-      "profitFactorNet": 0.858
+      "netSampleSize": 68,
+      "netWins": 27,
+      "netLosses": 41,
+      "winRateNet": 39.7,
+      "expectancyNetR": 0.078,
+      "profitFactorNet": 1.117,
+      "closedTradeStats": {
+        "trades": 202,
+        "takeProfitExits": 32,
+        "stopLossExits": 65,
+        "timeExitCount": 105,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 202,
+          "profitableTrades": 101,
+          "nonPositiveTrades": 101,
+          "profitabilityRatePct": 50.0,
+          "avgR": 0.1244,
+          "sumR": 25.1228,
+          "profitFactor": 1.3267
+        },
+        "net": {
+          "sampleSize": 144,
+          "profitableTrades": 72,
+          "nonPositiveTrades": 72,
+          "profitabilityRatePct": 50.0,
+          "avgR": 0.1269,
+          "sumR": 18.2671,
+          "profitFactor": 1.3211
+        },
+        "netCoverage": {
+          "eligibleTrades": 202,
+          "coveredTrades": 144,
+          "missingTrades": 58,
+          "coveragePct": 71.3,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 144,
+              "coveredTrades": 144,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 58,
+              "coveredTrades": 0,
+              "missingTrades": 58,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     }
   },
   "byQuality": {
@@ -195,16 +408,79 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 6
+        "fills": 6,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
       "costsModelled": true,
+      "costsPartiallyModelled": false,
+      "netCoverage": {
+        "eligibleTrades": 3,
+        "coveredTrades": 3,
+        "missingTrades": 0,
+        "coveragePct": 100.0,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 3,
+            "coveredTrades": 3,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          }
+        }
+      },
       "avgCostR": 0.0784,
       "totalCostR": 0.235,
+      "netSampleSize": 3,
       "netWins": 0,
       "netLosses": 3,
       "winRateNet": 0.0,
       "expectancyNetR": -1.078,
-      "profitFactorNet": 0.0
+      "profitFactorNet": 0.0,
+      "closedTradeStats": {
+        "trades": 6,
+        "takeProfitExits": 0,
+        "stopLossExits": 3,
+        "timeExitCount": 3,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 6,
+          "profitableTrades": 2,
+          "nonPositiveTrades": 4,
+          "profitabilityRatePct": 33.3,
+          "avgR": -0.3394,
+          "sumR": -2.0363,
+          "profitFactor": 0.3551
+        },
+        "net": {
+          "sampleSize": 5,
+          "profitableTrades": 2,
+          "nonPositiveTrades": 3,
+          "profitabilityRatePct": 40.0,
+          "avgR": -0.4473,
+          "sumR": -2.2363,
+          "profitFactor": 0.3088
+        },
+        "netCoverage": {
+          "eligibleTrades": 6,
+          "coveredTrades": 5,
+          "missingTrades": 1,
+          "coveragePct": 83.3,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 5,
+              "coveredTrades": 5,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 1,
+              "coveredTrades": 0,
+              "missingTrades": 1,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "A+": {
       "total": 3,
@@ -228,16 +504,73 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 2
+        "fills": 2,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
       "costsModelled": true,
+      "costsPartiallyModelled": false,
+      "netCoverage": {
+        "eligibleTrades": 1,
+        "coveredTrades": 1,
+        "missingTrades": 0,
+        "coveragePct": 100.0,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 1,
+            "coveredTrades": 1,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          }
+        }
+      },
       "avgCostR": 0.0743,
       "totalCostR": 0.074,
+      "netSampleSize": 1,
       "netWins": 0,
       "netLosses": 1,
       "winRateNet": 0.0,
       "expectancyNetR": -1.074,
-      "profitFactorNet": 0.0
+      "profitFactorNet": 0.0,
+      "closedTradeStats": {
+        "trades": 2,
+        "takeProfitExits": 0,
+        "stopLossExits": 1,
+        "timeExitCount": 1,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 2,
+          "profitableTrades": 1,
+          "nonPositiveTrades": 1,
+          "profitabilityRatePct": 50.0,
+          "avgR": 0.3393,
+          "sumR": 0.6786,
+          "profitFactor": 1.6786
+        },
+        "net": {
+          "sampleSize": 2,
+          "profitableTrades": 1,
+          "nonPositiveTrades": 1,
+          "profitabilityRatePct": 50.0,
+          "avgR": 0.2418,
+          "sumR": 0.4835,
+          "profitFactor": 1.4501
+        },
+        "netCoverage": {
+          "eligibleTrades": 2,
+          "coveredTrades": 2,
+          "missingTrades": 0,
+          "coveragePct": 100.0,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 2,
+              "coveredTrades": 2,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            }
+          }
+        }
+      }
     },
     "B": {
       "total": 37,
@@ -261,16 +594,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 28
+        "fills": 28,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 18,
+        "coveredTrades": 11,
+        "missingTrades": 7,
+        "coveragePct": 61.1,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 11,
+            "coveredTrades": 11,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 7,
+            "coveredTrades": 0,
+            "missingTrades": 7,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.0764,
       "totalCostR": 0.84,
-      "netWins": 6,
-      "netLosses": 12,
-      "winRateNet": 33.3,
-      "expectancyNetR": -0.034,
-      "profitFactorNet": 0.951
+      "netSampleSize": 11,
+      "netWins": 4,
+      "netLosses": 7,
+      "winRateNet": 36.4,
+      "expectancyNetR": 0.015,
+      "profitFactorNet": 1.021,
+      "closedTradeStats": {
+        "trades": 28,
+        "takeProfitExits": 6,
+        "stopLossExits": 12,
+        "timeExitCount": 10,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 28,
+          "profitableTrades": 15,
+          "nonPositiveTrades": 13,
+          "profitabilityRatePct": 53.6,
+          "avgR": 0.1524,
+          "sumR": 4.2677,
+          "profitFactor": 1.3355
+        },
+        "net": {
+          "sampleSize": 20,
+          "profitableTrades": 11,
+          "nonPositiveTrades": 9,
+          "profitabilityRatePct": 55.0,
+          "avgR": 0.0884,
+          "sumR": 1.767,
+          "profitFactor": 1.2118
+        },
+        "netCoverage": {
+          "eligibleTrades": 28,
+          "coveredTrades": 20,
+          "missingTrades": 8,
+          "coveragePct": 71.4,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 20,
+              "coveredTrades": 20,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 8,
+              "coveredTrades": 0,
+              "missingTrades": 8,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "B+": {
       "total": 10,
@@ -294,16 +696,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 6
+        "fills": 6,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 3,
+        "coveredTrades": 1,
+        "missingTrades": 2,
+        "coveragePct": 33.3,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 1,
+            "coveredTrades": 1,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 2,
+            "coveredTrades": 0,
+            "missingTrades": 2,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.0616,
       "totalCostR": 0.062,
+      "netSampleSize": 1,
       "netWins": 0,
-      "netLosses": 3,
+      "netLosses": 1,
       "winRateNet": 0.0,
-      "expectancyNetR": -1.021,
-      "profitFactorNet": 0.0
+      "expectancyNetR": -1.062,
+      "profitFactorNet": 0.0,
+      "closedTradeStats": {
+        "trades": 6,
+        "takeProfitExits": 0,
+        "stopLossExits": 3,
+        "timeExitCount": 3,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 6,
+          "profitableTrades": 3,
+          "nonPositiveTrades": 3,
+          "profitabilityRatePct": 50.0,
+          "avgR": -0.1092,
+          "sumR": -0.6554,
+          "profitFactor": 0.7815
+        },
+        "net": {
+          "sampleSize": 4,
+          "profitableTrades": 3,
+          "nonPositiveTrades": 1,
+          "profitabilityRatePct": 75.0,
+          "avgR": 0.264,
+          "sumR": 1.056,
+          "profitFactor": 1.9947
+        },
+        "netCoverage": {
+          "eligibleTrades": 6,
+          "coveredTrades": 4,
+          "missingTrades": 2,
+          "coveragePct": 66.7,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 4,
+              "coveredTrades": 4,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 2,
+              "coveredTrades": 0,
+              "missingTrades": 2,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "C": {
       "total": 380,
@@ -327,16 +798,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 265
+        "fills": 265,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 119,
+        "coveredTrades": 76,
+        "missingTrades": 43,
+        "coveragePct": 63.9,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 76,
+            "coveredTrades": 76,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 43,
+            "coveredTrades": 0,
+            "missingTrades": 43,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1202,
       "totalCostR": 9.136,
-      "netWins": 34,
-      "netLosses": 85,
-      "winRateNet": 28.6,
-      "expectancyNetR": -0.251,
-      "profitFactorNet": 0.671
+      "netSampleSize": 76,
+      "netWins": 27,
+      "netLosses": 49,
+      "winRateNet": 35.5,
+      "expectancyNetR": -0.077,
+      "profitFactorNet": 0.893,
+      "closedTradeStats": {
+        "trades": 264,
+        "takeProfitExits": 34,
+        "stopLossExits": 85,
+        "timeExitCount": 145,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 264,
+          "profitableTrades": 120,
+          "nonPositiveTrades": 144,
+          "profitabilityRatePct": 45.5,
+          "avgR": 0.0347,
+          "sumR": 9.1532,
+          "profitFactor": 1.0867
+        },
+        "net": {
+          "sampleSize": 173,
+          "profitableTrades": 78,
+          "nonPositiveTrades": 95,
+          "profitabilityRatePct": 45.1,
+          "avgR": 0.0446,
+          "sumR": 7.7207,
+          "profitFactor": 1.1079
+        },
+        "netCoverage": {
+          "eligibleTrades": 264,
+          "coveredTrades": 173,
+          "missingTrades": 91,
+          "coveragePct": 65.5,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 173,
+              "coveredTrades": 173,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 91,
+              "coveredTrades": 0,
+              "missingTrades": 91,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     }
   },
   "byRegime": {
@@ -362,16 +902,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 40
+        "fills": 40,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 17,
+        "coveredTrades": 8,
+        "missingTrades": 9,
+        "coveragePct": 47.1,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 8,
+            "coveredTrades": 8,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 9,
+            "coveredTrades": 0,
+            "missingTrades": 9,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1194,
       "totalCostR": 0.955,
-      "netWins": 4,
-      "netLosses": 13,
-      "winRateNet": 23.5,
-      "expectancyNetR": -0.408,
-      "profitFactorNet": 0.493
+      "netSampleSize": 8,
+      "netWins": 2,
+      "netLosses": 6,
+      "winRateNet": 25.0,
+      "expectancyNetR": -0.438,
+      "profitFactorNet": 0.475,
+      "closedTradeStats": {
+        "trades": 39,
+        "takeProfitExits": 4,
+        "stopLossExits": 13,
+        "timeExitCount": 22,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 39,
+          "profitableTrades": 15,
+          "nonPositiveTrades": 24,
+          "profitabilityRatePct": 38.5,
+          "avgR": -0.0153,
+          "sumR": -0.5978,
+          "profitFactor": 0.9628
+        },
+        "net": {
+          "sampleSize": 18,
+          "profitableTrades": 8,
+          "nonPositiveTrades": 10,
+          "profitabilityRatePct": 44.4,
+          "avgR": 0.0123,
+          "sumR": 0.2218,
+          "profitFactor": 1.0291
+        },
+        "netCoverage": {
+          "eligibleTrades": 39,
+          "coveredTrades": 18,
+          "missingTrades": 21,
+          "coveragePct": 46.2,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 18,
+              "coveredTrades": 18,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 21,
+              "coveredTrades": 0,
+              "missingTrades": 21,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "RANGING": {
       "total": 88,
@@ -395,16 +1004,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 58
+        "fills": 58,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 28,
+        "coveredTrades": 26,
+        "missingTrades": 2,
+        "coveragePct": 92.9,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 26,
+            "coveredTrades": 26,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 2,
+            "coveredTrades": 0,
+            "missingTrades": 2,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1142,
       "totalCostR": 2.968,
+      "netSampleSize": 26,
       "netWins": 8,
-      "netLosses": 20,
-      "winRateNet": 28.6,
-      "expectancyNetR": -0.304,
-      "profitFactorNet": 0.614
+      "netLosses": 18,
+      "winRateNet": 30.8,
+      "expectancyNetR": -0.251,
+      "profitFactorNet": 0.675,
+      "closedTradeStats": {
+        "trades": 58,
+        "takeProfitExits": 8,
+        "stopLossExits": 20,
+        "timeExitCount": 30,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 58,
+          "profitableTrades": 26,
+          "nonPositiveTrades": 32,
+          "profitabilityRatePct": 44.8,
+          "avgR": -0.0365,
+          "sumR": -2.1168,
+          "profitFactor": 0.9132
+        },
+        "net": {
+          "sampleSize": 55,
+          "profitableTrades": 22,
+          "nonPositiveTrades": 33,
+          "profitabilityRatePct": 40.0,
+          "avgR": -0.1064,
+          "sumR": -5.8532,
+          "profitFactor": 0.7704
+        },
+        "netCoverage": {
+          "eligibleTrades": 58,
+          "coveredTrades": 55,
+          "missingTrades": 3,
+          "coveragePct": 94.8,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 55,
+              "coveredTrades": 55,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 3,
+              "coveredTrades": 0,
+              "missingTrades": 3,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "TRENDING_DOWN": {
       "total": 270,
@@ -428,16 +1106,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 187
+        "fills": 187,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 91,
+        "coveredTrades": 58,
+        "missingTrades": 33,
+        "coveragePct": 63.7,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 58,
+            "coveredTrades": 58,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 33,
+            "coveredTrades": 0,
+            "missingTrades": 33,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1108,
       "totalCostR": 6.424,
-      "netWins": 26,
-      "netLosses": 65,
-      "winRateNet": 28.6,
-      "expectancyNetR": -0.227,
-      "profitFactorNet": 0.7
+      "netSampleSize": 58,
+      "netWins": 21,
+      "netLosses": 37,
+      "winRateNet": 36.2,
+      "expectancyNetR": -0.018,
+      "profitFactorNet": 0.975,
+      "closedTradeStats": {
+        "trades": 187,
+        "takeProfitExits": 26,
+        "stopLossExits": 65,
+        "timeExitCount": 96,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 187,
+          "profitableTrades": 91,
+          "nonPositiveTrades": 96,
+          "profitabilityRatePct": 48.7,
+          "avgR": 0.0726,
+          "sumR": 13.5755,
+          "profitFactor": 1.1769
+        },
+        "net": {
+          "sampleSize": 131,
+          "profitableTrades": 65,
+          "nonPositiveTrades": 66,
+          "profitabilityRatePct": 49.6,
+          "avgR": 0.1101,
+          "sumR": 14.4223,
+          "profitFactor": 1.2765
+        },
+        "netCoverage": {
+          "eligibleTrades": 187,
+          "coveredTrades": 131,
+          "missingTrades": 56,
+          "coveragePct": 70.1,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 131,
+              "coveredTrades": 131,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 56,
+              "coveredTrades": 0,
+              "missingTrades": 56,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "TRENDING_UP": {
       "total": 27,
@@ -461,16 +1208,73 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 22
+        "fills": 22,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
       "costsModelled": false,
+      "costsPartiallyModelled": false,
+      "netCoverage": {
+        "eligibleTrades": 8,
+        "coveredTrades": 0,
+        "missingTrades": 8,
+        "coveragePct": 0.0,
+        "byDataSource": {
+          "replay": {
+            "eligibleTrades": 8,
+            "coveredTrades": 0,
+            "missingTrades": 8,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": null,
       "totalCostR": null,
+      "netSampleSize": 0,
       "netWins": null,
       "netLosses": null,
       "winRateNet": null,
       "expectancyNetR": null,
-      "profitFactorNet": null
+      "profitFactorNet": null,
+      "closedTradeStats": {
+        "trades": 22,
+        "takeProfitExits": 2,
+        "stopLossExits": 6,
+        "timeExitCount": 14,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 22,
+          "profitableTrades": 9,
+          "nonPositiveTrades": 13,
+          "profitabilityRatePct": 40.9,
+          "avgR": 0.0249,
+          "sumR": 0.5469,
+          "profitFactor": 1.0668
+        },
+        "net": {
+          "sampleSize": 0,
+          "profitableTrades": 0,
+          "nonPositiveTrades": 0,
+          "profitabilityRatePct": null,
+          "avgR": null,
+          "sumR": 0,
+          "profitFactor": null
+        },
+        "netCoverage": {
+          "eligibleTrades": 22,
+          "coveredTrades": 0,
+          "missingTrades": 22,
+          "coveragePct": 0.0,
+          "byDataSource": {
+            "replay": {
+              "eligibleTrades": 22,
+              "coveredTrades": 0,
+              "missingTrades": 22,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     }
   },
   "bySymbol": {
@@ -496,16 +1300,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 307
+        "fills": 307,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 144,
+        "coveredTrades": 92,
+        "missingTrades": 52,
+        "coveragePct": 63.9,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 92,
+            "coveredTrades": 92,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 52,
+            "coveredTrades": 0,
+            "missingTrades": 52,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1125,
       "totalCostR": 10.347,
-      "netWins": 40,
-      "netLosses": 104,
-      "winRateNet": 27.8,
-      "expectancyNetR": -0.263,
-      "profitFactorNet": 0.658
+      "netSampleSize": 92,
+      "netWins": 31,
+      "netLosses": 61,
+      "winRateNet": 33.7,
+      "expectancyNetR": -0.12,
+      "profitFactorNet": 0.837,
+      "closedTradeStats": {
+        "trades": 306,
+        "takeProfitExits": 40,
+        "stopLossExits": 104,
+        "timeExitCount": 162,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 306,
+          "profitableTrades": 141,
+          "nonPositiveTrades": 165,
+          "profitabilityRatePct": 46.1,
+          "avgR": 0.0373,
+          "sumR": 11.4078,
+          "profitFactor": 1.091
+        },
+        "net": {
+          "sampleSize": 204,
+          "profitableTrades": 95,
+          "nonPositiveTrades": 109,
+          "profitabilityRatePct": 46.6,
+          "avgR": 0.0431,
+          "sumR": 8.7909,
+          "profitFactor": 1.1031
+        },
+        "netCoverage": {
+          "eligibleTrades": 306,
+          "coveredTrades": 204,
+          "missingTrades": 102,
+          "coveragePct": 66.7,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 204,
+              "coveredTrades": 204,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 102,
+              "coveredTrades": 0,
+              "missingTrades": 102,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     }
   },
   "byScoreRange": {
@@ -531,16 +1404,79 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 6
+        "fills": 6,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
       "costsModelled": true,
+      "costsPartiallyModelled": false,
+      "netCoverage": {
+        "eligibleTrades": 3,
+        "coveredTrades": 3,
+        "missingTrades": 0,
+        "coveragePct": 100.0,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 3,
+            "coveredTrades": 3,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          }
+        }
+      },
       "avgCostR": 0.0784,
       "totalCostR": 0.235,
+      "netSampleSize": 3,
       "netWins": 0,
       "netLosses": 3,
       "winRateNet": 0.0,
       "expectancyNetR": -1.078,
-      "profitFactorNet": 0.0
+      "profitFactorNet": 0.0,
+      "closedTradeStats": {
+        "trades": 6,
+        "takeProfitExits": 0,
+        "stopLossExits": 3,
+        "timeExitCount": 3,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 6,
+          "profitableTrades": 2,
+          "nonPositiveTrades": 4,
+          "profitabilityRatePct": 33.3,
+          "avgR": -0.3394,
+          "sumR": -2.0363,
+          "profitFactor": 0.3551
+        },
+        "net": {
+          "sampleSize": 5,
+          "profitableTrades": 2,
+          "nonPositiveTrades": 3,
+          "profitabilityRatePct": 40.0,
+          "avgR": -0.4473,
+          "sumR": -2.2363,
+          "profitFactor": 0.3088
+        },
+        "netCoverage": {
+          "eligibleTrades": 6,
+          "coveredTrades": 5,
+          "missingTrades": 1,
+          "coveragePct": 83.3,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 5,
+              "coveredTrades": 5,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 1,
+              "coveredTrades": 0,
+              "missingTrades": 1,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "A+": {
       "total": 3,
@@ -564,16 +1500,73 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 2
+        "fills": 2,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
       "costsModelled": true,
+      "costsPartiallyModelled": false,
+      "netCoverage": {
+        "eligibleTrades": 1,
+        "coveredTrades": 1,
+        "missingTrades": 0,
+        "coveragePct": 100.0,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 1,
+            "coveredTrades": 1,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          }
+        }
+      },
       "avgCostR": 0.0743,
       "totalCostR": 0.074,
+      "netSampleSize": 1,
       "netWins": 0,
       "netLosses": 1,
       "winRateNet": 0.0,
       "expectancyNetR": -1.074,
-      "profitFactorNet": 0.0
+      "profitFactorNet": 0.0,
+      "closedTradeStats": {
+        "trades": 2,
+        "takeProfitExits": 0,
+        "stopLossExits": 1,
+        "timeExitCount": 1,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 2,
+          "profitableTrades": 1,
+          "nonPositiveTrades": 1,
+          "profitabilityRatePct": 50.0,
+          "avgR": 0.3393,
+          "sumR": 0.6786,
+          "profitFactor": 1.6786
+        },
+        "net": {
+          "sampleSize": 2,
+          "profitableTrades": 1,
+          "nonPositiveTrades": 1,
+          "profitabilityRatePct": 50.0,
+          "avgR": 0.2418,
+          "sumR": 0.4835,
+          "profitFactor": 1.4501
+        },
+        "netCoverage": {
+          "eligibleTrades": 2,
+          "coveredTrades": 2,
+          "missingTrades": 0,
+          "coveragePct": 100.0,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 2,
+              "coveredTrades": 2,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            }
+          }
+        }
+      }
     },
     "B": {
       "total": 37,
@@ -597,16 +1590,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 28
+        "fills": 28,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 18,
+        "coveredTrades": 11,
+        "missingTrades": 7,
+        "coveragePct": 61.1,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 11,
+            "coveredTrades": 11,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 7,
+            "coveredTrades": 0,
+            "missingTrades": 7,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.0764,
       "totalCostR": 0.84,
-      "netWins": 6,
-      "netLosses": 12,
-      "winRateNet": 33.3,
-      "expectancyNetR": -0.034,
-      "profitFactorNet": 0.951
+      "netSampleSize": 11,
+      "netWins": 4,
+      "netLosses": 7,
+      "winRateNet": 36.4,
+      "expectancyNetR": 0.015,
+      "profitFactorNet": 1.021,
+      "closedTradeStats": {
+        "trades": 28,
+        "takeProfitExits": 6,
+        "stopLossExits": 12,
+        "timeExitCount": 10,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 28,
+          "profitableTrades": 15,
+          "nonPositiveTrades": 13,
+          "profitabilityRatePct": 53.6,
+          "avgR": 0.1524,
+          "sumR": 4.2677,
+          "profitFactor": 1.3355
+        },
+        "net": {
+          "sampleSize": 20,
+          "profitableTrades": 11,
+          "nonPositiveTrades": 9,
+          "profitabilityRatePct": 55.0,
+          "avgR": 0.0884,
+          "sumR": 1.767,
+          "profitFactor": 1.2118
+        },
+        "netCoverage": {
+          "eligibleTrades": 28,
+          "coveredTrades": 20,
+          "missingTrades": 8,
+          "coveragePct": 71.4,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 20,
+              "coveredTrades": 20,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 8,
+              "coveredTrades": 0,
+              "missingTrades": 8,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "B+": {
       "total": 10,
@@ -630,16 +1692,85 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 6
+        "fills": 6,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 3,
+        "coveredTrades": 1,
+        "missingTrades": 2,
+        "coveragePct": 33.3,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 1,
+            "coveredTrades": 1,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 2,
+            "coveredTrades": 0,
+            "missingTrades": 2,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.0616,
       "totalCostR": 0.062,
+      "netSampleSize": 1,
       "netWins": 0,
-      "netLosses": 3,
+      "netLosses": 1,
       "winRateNet": 0.0,
-      "expectancyNetR": -1.021,
-      "profitFactorNet": 0.0
+      "expectancyNetR": -1.062,
+      "profitFactorNet": 0.0,
+      "closedTradeStats": {
+        "trades": 6,
+        "takeProfitExits": 0,
+        "stopLossExits": 3,
+        "timeExitCount": 3,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 6,
+          "profitableTrades": 3,
+          "nonPositiveTrades": 3,
+          "profitabilityRatePct": 50.0,
+          "avgR": -0.1092,
+          "sumR": -0.6554,
+          "profitFactor": 0.7815
+        },
+        "net": {
+          "sampleSize": 4,
+          "profitableTrades": 3,
+          "nonPositiveTrades": 1,
+          "profitabilityRatePct": 75.0,
+          "avgR": 0.264,
+          "sumR": 1.056,
+          "profitFactor": 1.9947
+        },
+        "netCoverage": {
+          "eligibleTrades": 6,
+          "coveredTrades": 4,
+          "missingTrades": 2,
+          "coveragePct": 66.7,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 4,
+              "coveredTrades": 4,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 2,
+              "coveredTrades": 0,
+              "missingTrades": 2,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     },
     "C": {
       "total": 380,
@@ -663,16 +1794,267 @@
       "slippage": {
         "avgPct": 0.0,
         "maxPct": 0.0,
-        "fills": 265
+        "fills": 265,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
       },
-      "costsModelled": true,
+      "costsModelled": false,
+      "costsPartiallyModelled": true,
+      "netCoverage": {
+        "eligibleTrades": 119,
+        "coveredTrades": 76,
+        "missingTrades": 43,
+        "coveragePct": 63.9,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 76,
+            "coveredTrades": 76,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          },
+          "replay": {
+            "eligibleTrades": 43,
+            "coveredTrades": 0,
+            "missingTrades": 43,
+            "coveragePct": 0.0
+          }
+        }
+      },
       "avgCostR": 0.1202,
       "totalCostR": 9.136,
-      "netWins": 34,
-      "netLosses": 85,
-      "winRateNet": 28.6,
-      "expectancyNetR": -0.251,
-      "profitFactorNet": 0.671
+      "netSampleSize": 76,
+      "netWins": 27,
+      "netLosses": 49,
+      "winRateNet": 35.5,
+      "expectancyNetR": -0.077,
+      "profitFactorNet": 0.893,
+      "closedTradeStats": {
+        "trades": 264,
+        "takeProfitExits": 34,
+        "stopLossExits": 85,
+        "timeExitCount": 145,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 264,
+          "profitableTrades": 120,
+          "nonPositiveTrades": 144,
+          "profitabilityRatePct": 45.5,
+          "avgR": 0.0347,
+          "sumR": 9.1532,
+          "profitFactor": 1.0867
+        },
+        "net": {
+          "sampleSize": 173,
+          "profitableTrades": 78,
+          "nonPositiveTrades": 95,
+          "profitabilityRatePct": 45.1,
+          "avgR": 0.0446,
+          "sumR": 7.7207,
+          "profitFactor": 1.1079
+        },
+        "netCoverage": {
+          "eligibleTrades": 264,
+          "coveredTrades": 173,
+          "missingTrades": 91,
+          "coveragePct": 65.5,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 173,
+              "coveredTrades": 173,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            },
+            "replay": {
+              "eligibleTrades": 91,
+              "coveredTrades": 0,
+              "missingTrades": 91,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "byDataSource": {
+    "manual": {
+      "total": 299,
+      "waiting": 0,
+      "triggered": 205,
+      "wins": 31,
+      "losses": 61,
+      "expired": 94,
+      "ambiguous": 0,
+      "cancelled": 112,
+      "winRate": 33.7,
+      "resolvedTrades": 92,
+      "avgRr": 2.098,
+      "avgWinR": 1.945,
+      "profitFactor": 0.988,
+      "avgScore": 60.0,
+      "avgTimeToTpMs": 8564515,
+      "avgTimeToSlMs": 6373769,
+      "expectancyR": -0.008,
+      "sharpeR": -0.006,
+      "slippage": {
+        "avgPct": 0.0,
+        "maxPct": 0.0,
+        "fills": 205,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
+      },
+      "costsModelled": true,
+      "costsPartiallyModelled": false,
+      "netCoverage": {
+        "eligibleTrades": 92,
+        "coveredTrades": 92,
+        "missingTrades": 0,
+        "coveragePct": 100.0,
+        "byDataSource": {
+          "manual": {
+            "eligibleTrades": 92,
+            "coveredTrades": 92,
+            "missingTrades": 0,
+            "coveragePct": 100.0
+          }
+        }
+      },
+      "avgCostR": 0.1125,
+      "totalCostR": 10.347,
+      "netSampleSize": 92,
+      "netWins": 31,
+      "netLosses": 61,
+      "winRateNet": 33.7,
+      "expectancyNetR": -0.12,
+      "profitFactorNet": 0.837,
+      "closedTradeStats": {
+        "trades": 204,
+        "takeProfitExits": 31,
+        "stopLossExits": 61,
+        "timeExitCount": 112,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 204,
+          "profitableTrades": 105,
+          "nonPositiveTrades": 99,
+          "profitabilityRatePct": 51.5,
+          "avgR": 0.144,
+          "sumR": 29.3754,
+          "profitFactor": 1.392
+        },
+        "net": {
+          "sampleSize": 204,
+          "profitableTrades": 95,
+          "nonPositiveTrades": 109,
+          "profitabilityRatePct": 46.6,
+          "avgR": 0.0431,
+          "sumR": 8.7909,
+          "profitFactor": 1.1031
+        },
+        "netCoverage": {
+          "eligibleTrades": 204,
+          "coveredTrades": 204,
+          "missingTrades": 0,
+          "coveragePct": 100.0,
+          "byDataSource": {
+            "manual": {
+              "eligibleTrades": 204,
+              "coveredTrades": 204,
+              "missingTrades": 0,
+              "coveragePct": 100.0
+            }
+          }
+        }
+      }
+    },
+    "replay": {
+      "total": 139,
+      "waiting": 0,
+      "triggered": 102,
+      "wins": 9,
+      "losses": 43,
+      "expired": 37,
+      "ambiguous": 0,
+      "cancelled": 50,
+      "winRate": 17.3,
+      "resolvedTrades": 52,
+      "avgRr": 1.906,
+      "avgWinR": 1.8,
+      "profitFactor": 0.377,
+      "avgScore": 59.7,
+      "avgTimeToTpMs": 5799999,
+      "avgTimeToSlMs": 6195348,
+      "expectancyR": -0.515,
+      "sharpeR": -0.484,
+      "slippage": {
+        "avgPct": 0.0,
+        "maxPct": 0.0,
+        "fills": 102,
+        "measurement": "entry_price_vs_trigger_price_deviation",
+        "actualExecutionSlippageAvailable": false
+      },
+      "costsModelled": false,
+      "costsPartiallyModelled": false,
+      "netCoverage": {
+        "eligibleTrades": 52,
+        "coveredTrades": 0,
+        "missingTrades": 52,
+        "coveragePct": 0.0,
+        "byDataSource": {
+          "replay": {
+            "eligibleTrades": 52,
+            "coveredTrades": 0,
+            "missingTrades": 52,
+            "coveragePct": 0.0
+          }
+        }
+      },
+      "avgCostR": null,
+      "totalCostR": null,
+      "netSampleSize": 0,
+      "netWins": null,
+      "netLosses": null,
+      "winRateNet": null,
+      "expectancyNetR": null,
+      "profitFactorNet": null,
+      "closedTradeStats": {
+        "trades": 102,
+        "takeProfitExits": 9,
+        "stopLossExits": 43,
+        "timeExitCount": 50,
+        "otherCancelledCount": 0,
+        "gross": {
+          "sampleSize": 102,
+          "profitableTrades": 36,
+          "nonPositiveTrades": 66,
+          "profitabilityRatePct": 35.3,
+          "avgR": -0.1762,
+          "sumR": -17.9676,
+          "profitFactor": 0.6439
+        },
+        "net": {
+          "sampleSize": 0,
+          "profitableTrades": 0,
+          "nonPositiveTrades": 0,
+          "profitabilityRatePct": null,
+          "avgR": null,
+          "sumR": 0,
+          "profitFactor": null
+        },
+        "netCoverage": {
+          "eligibleTrades": 102,
+          "coveredTrades": 0,
+          "missingTrades": 102,
+          "coveragePct": 0.0,
+          "byDataSource": {
+            "replay": {
+              "eligibleTrades": 102,
+              "coveredTrades": 0,
+              "missingTrades": 102,
+              "coveragePct": 0.0
+            }
+          }
+        }
+      }
     }
   },
   "window": {
@@ -680,6 +2062,6 @@
     "until": null,
     "signalsInWindow": 438
   },
-  "generatedAt": 1798413369097,
-  "disclaimer": "Win rate = wins / (wins + losses); waiting/expired/ambiguous/cancelled signals are excluded from the denominator. Gross figures (winRate, expectancyR, profitFactor, sharpeR, monteCarlo) EXCLUDE fees and funding; the *Net figures include them and are the ones to read. The confluence score is a quality ranking, not a probability. Past performance does not guarantee future results."
+  "generatedAt": 1798413466574,
+  "disclaimer": "Legacy winRate/expectancyR/profitFactor/sharpeR remain TP/SL-only for continuity; closedTradeStats additionally includes max-duration exits (CANCELLED) with their recorded R. Gross figures (winRate, expectancyR, profitFactor, sharpeR, monteCarlo) EXCLUDE fees and funding; net figures include them only for rows with both costR and rMultipleNet, and netCoverage reports missing cost records. Net and gross samples are never silently mixed. slippage.avgPct is entry-vs-trigger deviation, NOT actual exchange execution slippage. The confluence score is a quality ranking, not a probability. Past performance does not guarantee future results."
 }
