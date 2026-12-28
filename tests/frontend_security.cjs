@@ -114,6 +114,14 @@ run(`state.trend.watch.BTCUSDT = { price: 101, candles: [[1, 100, 102, 99, 101],
   aiView.data = aiPayload; renderAI();`);
 assert.ok(get("ai-positions-grid").innerHTML.includes("<svg"), "AI portfolio chart drawn");
 assert.ok(!get("ai-positions-grid").innerHTML.includes("<img"), "AI position reasons escaped");
+
+// When the IA has no open position, keep market charts visible without inventing trade levels.
+run(`aiPayload.portfolio.positions = [];
+  aiView.data = aiPayload; renderAI();`);
+assert.ok(get("ai-market-watch-grid").innerHTML.includes("<svg"), "AI watchlist charts visible without positions");
+assert.ok(!get("ai-market-watch-grid").innerHTML.includes("lvl-entry"), "watchlist does not invent an entry");
+assert.ok(!get("ai-market-watch-grid").innerHTML.includes("lvl-stop"), "watchlist does not invent a stop");
+assert.ok(!get("ai-market-watch-grid").innerHTML.includes("<img"), "AI watchlist reasons escaped");
 assert.ok(!get("ai-decisions-table tbody").innerHTML.includes("<img"), "AI analysis table escaped");
 assert.ok(!get("ai-trades-table tbody").innerHTML.includes("<img"), "AI trade history escaped");
 run(`aiView.data = { version: 1, portfolio: { startCapital: 500, equity: 700,
