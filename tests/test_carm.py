@@ -153,3 +153,33 @@ def test_invalid_budget_ledger_fails_closed():
     assert ok is False
     assert reason == "invalid-budget-ledger-calls"
     assert budget["requests"] is True
+
+
+def test_paid_research_is_blocked_if_remote_budget_reservation_fails(monkeypatch):
+    state = {"version": 1, "budgetLedger": {}, "research": []}
+    rows = [signal(i, net=1.5 if i % 3 == 0 else -1.0) for i in range(100)]
+    writes = []
+    calls = []
+
+    def local_write(name, payload):
+        writes.append((name, payload))
+
+    def fail_commit(env, now):
+        raise ValueError("remote push unavailable")
+
+    def unexpected_post(*args, **kwargs):
+        calls.append(True)
+        raise AssertionError("paid request must not run without durable budget state")
+
+    monkeypatch.setattr(carm_research.persist, "write_data_file", local_write)
+    monkeypatch.setattr(carm_research, "_commit_reservation", fail_commit)
+    result = carm_research.run(
+        state, rows,
+        env={"GCP_PROJECT": "opti-test1", "GCP_ACCESS_TOKEN": "dummy-token"},
+        now_ms=T0, post=unexpected_post,
+    )
+    assert result["status"] == "reservation-not-persisted"
+    assert calls == []
+    assert writes
+    assert state["budget"]["requests"] == 1
+    assert state["budget"]["reservedUsd"] == 0.04
