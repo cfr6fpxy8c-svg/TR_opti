@@ -81,6 +81,7 @@ async function refreshData() {
     $("preview-notice").classList.remove("hidden");
   }
   renderTrend();
+  renderAI();
 }
 
 /* ------------------------------------------------------------- rendering */
@@ -128,7 +129,7 @@ function miniChart(w, pos, p, marketOnly = false) {
   const channel = Math.min(n, Number(p.channelBars) + 1 || n);
   const entryIdx = pos ? Math.max(0, rows.findIndex(r => r[0] >= Number(pos.entryTime))) : 0;
   const levels = (marketOnly ? [] : pos
-    ? [[pos.entryPrice, "lvl-entry", entryIdx], [pos.stop, "lvl-stop", entryIdx], [pos.trailLevel, "lvl-trail", entryIdx]]
+    ? [[pos.entryPrice, "lvl-entry", entryIdx], [pos.stop, "lvl-stop", entryIdx], [pos.trailLevel, "lvl-trail", entryIdx], [pos.target, "lvl-target", entryIdx]]
     : [[w.channelHigh, "lvl-trail", n - channel], [w.channelLow, "lvl-stop", n - channel]])
     .map(([v, cls, from]) => [Number(v), cls, from]).filter(([v]) => v != null && Number.isFinite(v) && v > 0);
   const vals = rows.flatMap(r => [r[2], r[3]]).concat(levels.map(l => l[0]));
@@ -145,7 +146,7 @@ function miniChart(w, pos, p, marketOnly = false) {
   const lines = levels.map(([v, cls, from]) =>
     `<line class="${cls}" x1="${(PAD + from * step).toFixed(1)}" x2="${W - PAD}" y1="${y(v)}" y2="${y(v)}"/>`).join("");
   const legend = marketOnly ? "" : pos
-    ? `<span class="lg-entry">entrée</span><span class="lg-stop">stop</span><span class="lg-trail">sortie suiveuse</span>`
+    ? `<span class="lg-entry">entrée</span><span class="lg-stop">stop</span><span class="lg-trail">sortie suiveuse</span>${pos.target != null ? '<span class="lg-target">objectif</span>' : ''}`
     : `<span class="lg-trail">seuil d’achat</span><span class="lg-stop">seuil de vente</span>`;
   return `<svg class="mini-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Bougies 4H">${candles}${lines}</svg>
     <div class="mini-legend">${n} bougies 4H${legend ? ` · ${legend}` : ""}</div>`;
@@ -319,7 +320,7 @@ const BOOK_LABELS = { "4h": "4H", "1h": "renfort 1H" };
 const asList = (v) => Array.isArray(v) ? v : [];
 
 function selectTab(name) {
-  for (const tab of ["main", "combo", "opti", "binance"]) {
+  for (const tab of ["main", "combo", "opti", "binance", "ai"]) {
     const on = tab === name;
     $(`view-${tab}`).classList.toggle("hidden", !on);
     $(`tab-${tab}`).classList.toggle("active", on);
@@ -686,6 +687,161 @@ function renderOpti() {
 
 $("tab-opti").addEventListener("click", () => selectTab("opti"));
 $("tab-binance").addEventListener("click", () => selectTab("binance"));
+$("tab-ai").addEventListener("click", () => selectTab("ai"));
+
+
+/* ----------------------------------------- autonomous AI paper portfolio */
+const aiView = { data: null };
+const AI_STATE_VERSION = 2;
+const AI_STATUS_LABELS = {
+  ok: "Analyse Vertex effectuée",
+  "up-to-date": "À jour pour cette bougie 4H",
+  "no-data": "Données 4H indisponibles",
+  "not-configured": "Accès Vertex non configuré",
+  "skipped-late": "Analyse sautée : bougie trop ancienne",
+  "gave-up": "Limite d’une tentative atteinte",
+  "budget-exhausted": "Plafond mensuel atteint",
+  "request-reserved": "Appel IA réservé",
+  error: "Erreur lors de l’analyse Vertex"
+};
+const AI_EXIT_LABELS = { STOP: "Stop touché", TARGET: "Objectif atteint", TIME: "Sortie après durée maximale" };
+const fmtUsd = (v) => v == null || !Number.isFinite(Number(v))
+  ? "—" : Number(v).toLocaleString("fr-FR", { style: "currency", currency: "USD", maximumFractionDigits: 3 });
+
+async function refreshAI() {
+  aiView.data = await loadJSON("ai-analyst.json").catch(() => null);
+  renderAI();
+}
+
+function aiPositionCard(pos, params) {
+  const symbol = escapeHtml(pos.symbol || "—");
+  const side = pos.side === "LONG" ? 1 : -1;
+  const entry = Number(pos.entryPrice);
+  const mark = Number(pos.markPrice);
+  const risk = Number(pos.risk);
+  const stake = Number(pos.stake || 0);
+  const markR = Number(pos.markR || 0);
+  const latent = stake * markR;
+  const costPct = 2 * (Number(params.takerFeePct ?? 0.05) + Number(params.slippagePct ?? 0.025)) / 100;
+  const costR = risk > 0 ? costPct * entry / risk : 0;
+  const target = pos.target == null ? null : Number(pos.target);
+  const targetR = target != null && risk > 0 ? side * (target - entry) / risk : null;
+  const targetPnl = targetR != null ? stake * (targetR - costR) : null;
+  const stopR = risk > 0 ? side * (Number(pos.stop) - entry) / risk : -1;
+  const stopPnl = stake * (stopR - costR);
+  const w = (state.trend?.watch && state.trend.watch[pos.symbol]) || null;
+  const cardClass = side > 0 ? "long" : "short";
+  return `<article class="sig-card ${cardClass}">
+    <div class="sig-head"><span class="sig-symbol">${symbol}</span><span class="sig-dir">${side > 0 ? "ACHAT · LONG" : "VENTE · SHORT"}</span></div>
+    ${miniChart(w, pos, params)}
+    <div class="trade-levels">
+      <div class="trade-level entry"><span>Entrée simulée</span><strong>${fmtPrice(entry)} USDT</strong><small>${fmtTime(Number(pos.entryTime))} · conviction IA ${Number(pos.conviction || 0)} %</small></div>
+      <div class="trade-level sl"><span>Stop loss</span><strong>${fmtPrice(pos.stop)} USDT</strong><small>Résultat estimé si stop : ${fmtEur(stopPnl)} net de coûts modélisés</small></div>
+      <div class="trade-level tp"><span>Objectif</span><strong>${target == null ? "Pas de TP fixe" : fmtPrice(target) + " USDT"}</strong><small>${target == null ? "Sortie par durée maximale" : "Gain net potentiel estimé : " + fmtEur(targetPnl)}</small></div>
+    </div>
+    <div class="setup-foot"><span>Cours de référence</span><strong>${Number.isFinite(mark) ? fmtPrice(mark) + " USDT" : "—"}</strong></div>
+    <div class="setup-foot"><span>Gain latent brut estimé</span><strong class="${latent >= 0 ? "dir-l" : "dir-s"}">${fmtEur(latent)} · ${fmtSigned(markR)} R</strong></div>
+    <p class="setup-explanation">${escapeHtml(pos.reason || "Aucun motif enregistré.")}</p>
+  </article>`;
+}
+
+function renderAI() {
+  const d = aiView.data;
+  const current = Boolean(d && Number(d.version) === AI_STATE_VERSION);
+  const pf = current && d.portfolio && typeof d.portfolio === "object"
+    ? d.portfolio : { startCapital: 500, equity: 500, positions: [], trades: [] };
+  const positions = asList(pf.positions);
+  const trades = asList(pf.trades);
+  const initial = Number(pf.startCapital ?? 500);
+  const realized = Number(pf.equity ?? initial);
+  const latent = current ? positions.reduce((sum, p) => sum + Number(p.stake || 0) * Number(p.markR || 0), 0) : 0;
+  const marked = realized + latent;
+  const returnPct = initial ? 100 * (marked / initial - 1) : 0;
+  const wins = trades.filter(t => Number(t.rNet) > 0).length;
+  const last = current ? asList(d.analyses).at(-1) : null;
+  const budget = current && d.budget && typeof d.budget === "object" ? d.budget : null;
+  const run = current && d.lastRun && typeof d.lastRun === "object" ? d.lastRun : null;
+
+  $("ai-equity").textContent = current ? fmtEur(marked) : "—";
+  $("ai-equity-sub").textContent = current ? `réalisé ${fmtEur(realized)} · départ ${fmtEur(initial)}` : "en attente de la première exécution";
+  $("ai-return").textContent = current ? fmtSigned(returnPct, 2, " %") : "—";
+  $("ai-return").className = `stat-value ${current ? (returnPct >= 0 ? "dir-l" : "dir-s") : ""}`;
+  $("ai-return-sub").textContent = current ? `${fmtEur(marked - initial)} depuis le départ, dont ${fmtEur(latent)} latent brut` : "aucun résultat IA actuel";
+  $("ai-open").textContent = current ? String(positions.length) : "—";
+  $("ai-open-sub").textContent = current ? "une position maximum par crypto" : "pas encore démarré";
+  $("ai-trades").textContent = current ? String(trades.length) : "—";
+  $("ai-trades-sub").textContent = current && trades.length
+    ? `${wins} gagnants · ${Math.round(wins / trades.length * 100)} % gagnants` : "aucun trade clôturé validé";
+  $("ai-subtitle").textContent = current
+    ? `Capital initial ${fmtEur(initial)} · portefeuille papier autonome · aucun ordre réel`
+    : "En attente de la première exécution IA ; les anciennes données ne sont pas réutilisées.";
+  $("ai-last-run").textContent = current
+    ? `Dernière exécution : ${fmtTime(Number(run?.at || d.generatedAt))} · ${AI_STATUS_LABELS[run?.status] || run?.status || "statut inconnu"}`
+    : "Dernière exécution : aucune dans la nouvelle version.";
+
+  const notice = $("ai-notice");
+  let message = "";
+  if (!d) {
+    message = "Données IA indisponibles : le portefeuille démarrera après la première publication de données.";
+  } else if (!current) {
+    message = "Les données actuellement publiées appartiennent à l’ancienne version. Elles sont masquées pour repartir proprement de 500 € fictifs après le déploiement.";
+  } else if (run?.status === "budget-exhausted") {
+    message = "Le plafond de dépenses réservé au portefeuille IA est atteint : aucun nouvel appel Vertex ne sera tenté avant le mois UTC suivant.";
+  } else if (run?.status === "error") {
+    message = "Le dernier appel Vertex a échoué. Les positions déjà simulées sont conservées ; aucune position n’est fabriquée.";
+  } else if (run?.status === "not-configured") {
+    message = "Les identifiants Vertex ne sont pas disponibles dans cette exécution. Le portefeuille ne peut pas produire de nouvelles décisions IA.";
+  } else if (run?.status === "skipped-late") {
+    message = "La dernière clôture 4H a été ignorée car elle était trop ancienne ; pas d’entrée rétrospective.";
+  } else if (Number(d.generatedAt) && Date.now() - Number(d.generatedAt) > 90 * 60_000) {
+    message = `Données anciennes : dernière mise à jour ${fmtTime(Number(d.generatedAt))}. Ne prends pas les cours affichés comme un flux temps réel.`;
+  }
+  notice.textContent = message;
+  notice.classList.toggle("hidden", !message);
+  notice.classList.toggle("warn", Boolean(message));
+
+  $("ai-positions-grid").innerHTML = current ? positions.map(p => aiPositionCard(p, state.trend?.params || {})).join("") : "";
+  $("ai-open-empty").classList.toggle("hidden", !current || positions.length > 0);
+  $("ai-macro").textContent = last?.macro || (current ? "Aucune analyse enregistrée dans cette version." : "Aucune analyse actuelle à afficher.");
+
+  const assetViews = last?.assets && typeof last.assets === "object" ? Object.entries(last.assets) : [];
+  $("ai-decisions-empty").classList.toggle("hidden", assetViews.length > 0);
+  const directionLabel = { UP: "Haussier", DOWN: "Baissier", NEUTRAL: "Neutre" };
+  const actionLabel = { LONG: "ACHAT", SHORT: "VENTE", NONE: "AUCUN TRADE" };
+  $("ai-decisions-table").querySelector("tbody").innerHTML = assetViews.map(([sym, v]) => {
+    const trade = v.trade || {};
+    return `<tr>
+      <td><b>${escapeHtml(sym)}</b></td>
+      <td>${escapeHtml(directionLabel[v.direction] || "—")}</td>
+      <td>${v.probUp != null ? Number(v.probUp).toFixed(0) + " %" : "—"}</td>
+      <td>${escapeHtml(actionLabel[trade.action] || "—")}</td>
+      <td>${trade.conviction != null ? Number(trade.conviction).toFixed(0) + " %" : "—"}</td>
+      <td>${escapeHtml(v.reason || trade.reason || "—")}</td>
+    </tr>`;
+  }).join("");
+
+  const closed = current ? trades.slice().reverse() : [];
+  $("ai-trades-empty").classList.toggle("hidden", closed.length > 0);
+  $("ai-trades-table").querySelector("tbody").innerHTML = closed.slice(0, 300).map(tr => `<tr>
+    <td>${fmtTime(Number(tr.exitTime))}</td>
+    <td><b>${escapeHtml(tr.symbol)}</b></td>
+    <td class="${sideClass(tr.side)}">${escapeHtml(sideWord(tr.side))}</td>
+    <td>${fmtPrice(tr.entryPrice)}</td>
+    <td>${fmtPrice(tr.exitPrice)}</td>
+    <td>${escapeHtml(AI_EXIT_LABELS[tr.exitReason] || tr.exitReason || "—")}</td>
+    <td>${fmtDur(Number(tr.exitTime) - Number(tr.entryTime))}</td>
+    <td>${fmtSigned(tr.rNet)} R</td>
+    <td>${fmtEur(tr.pnl)}</td>
+    <td>${fmtEur(tr.equityAfter)}</td>
+  </tr>`).join("");
+
+  $("ai-budget-month").textContent = budget?.monthUtc || "—";
+  $("ai-budget-calls").textContent = budget ? `${Number(budget.calls || 0)} / ${Number(budget.maxCallsPerMonth || 200)}` : "—";
+  $("ai-budget-calls-sub").textContent = budget ? `réservation de ${fmtUsd(budget.reservedCostPerCallUsd)} par appel` : "aucune réservation disponible";
+  $("ai-budget-reserved").textContent = budget ? fmtUsd(budget.reservedUsd) : "—";
+  $("ai-budget-estimated").textContent = budget ? fmtUsd(budget.estimatedUsd) : "—";
+}
+
 
 /* --------------------------------------------------- boot */
 refreshData();
@@ -694,3 +850,5 @@ refreshCombo();
 setInterval(refreshCombo, DATA_INTERVAL_MS);
 refreshOpti();
 setInterval(refreshOpti, DATA_INTERVAL_MS);
+refreshAI();
+setInterval(refreshAI, DATA_INTERVAL_MS);
