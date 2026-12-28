@@ -104,7 +104,9 @@
     "reservedCostPerCallUsd": 0.02,
     "limitUsd": 4.0,
     "inputPricePerMillionUsd": 0.54,
-    "outputPricePerMillionUsd": 4.5
+    "outputPricePerMillionUsd": 4.5,
+    "maxInputBytesPerCall": 18000,
+    "maxOutputTokens": 2048
   },
   "portfolio": {
     "startCapital": 500.0,
@@ -113,13 +115,104 @@
     "trades": [],
     "entryAfterAnalysisSince": 1798493431149
   },
-  "generatedAt": 1798498014415,
+  "generatedAt": 1798498839847,
   "model": "gemini-3.5-flash-lite",
   "horizonHours": 24,
   "lastRun": {
-    "at": 1798498014415,
+    "at": 1798498839847,
     "status": "up-to-date",
     "error": null,
     "barClose": 1798488000000
+  },
+  "parameterPortfolio": {
+    "version": 1,
+    "mode": "adaptive-parameters-paper",
+    "startedAt": 1798498839847,
+    "startCapital": 500.0,
+    "equity": 500.0,
+    "currentParams": {
+      "channelBars": 20,
+      "trailBars": 10,
+      "stopAtr": 2,
+      "trendEma": 200,
+      "volumeLookback": 20,
+      "volumeMultiple": 2,
+      "maxFundingRate": 0.0003
+    },
+    "positions": [],
+    "pending": [],
+    "trades": [],
+    "equityCurve": [
+      {
+        "t": 1798488000000,
+        "equity": 500.0
+      }
+    ],
+    "skipped": 0,
+    "stats": {},
+    "lastRun": {
+      "at": 1798498839847,
+      "status": "initialized",
+      "reason": "No historical trades are backfilled."
+    },
+    "lastProcessedBar": 1798488000000,
+    "referenceParameters": {
+      "channelBars": 20,
+      "trailBars": 10,
+      "stopAtr": 2,
+      "trendEma": 200,
+      "volumeLookback": 20,
+      "volumeMultiple": 2,
+      "maxFundingRate": 0.0003
+    },
+    "lockedExecution": {
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "XRPUSDT",
+        "BNBUSDT",
+        "SOLUSDT"
+      ],
+      "trendSymbol": "BTCUSDT",
+      "atrPeriod": 14,
+      "riskPct": 1,
+      "maxPositions": 5,
+      "maxLeverage": 5,
+      "startCapital": 500,
+      "takerFeePct": 0.05,
+      "slippagePct": 0.025
+    },
+    "referencePortfolio": {
+      "version": 1,
+      "mode": "reference-parameters-paper",
+      "startedAt": 1798498839847,
+      "startCapital": 500.0,
+      "equity": 500.0,
+      "currentParams": {
+        "channelBars": 20,
+        "trailBars": 10,
+        "stopAtr": 2,
+        "trendEma": 200,
+        "volumeLookback": 20,
+        "volumeMultiple": 2,
+        "maxFundingRate": 0.0003
+      },
+      "positions": [],
+      "pending": [],
+      "trades": [],
+      "equityCurve": [
+        {
+          "t": 1798488000000,
+          "equity": 500.0
+        }
+      ],
+      "skipped": 0,
+      "stats": {},
+      "lastRun": {
+        "at": 1798498839847,
+        "status": "initialized",
+        "reason": "No historical trades are backfilled."
+      }
+    }
   }
 }
