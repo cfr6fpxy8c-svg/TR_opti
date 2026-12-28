@@ -18,6 +18,8 @@ Un statut « documenté » ne signifie ni implémentation, ni test réalisé, ni
 
 | `POL-01-US-CPI-CONFIRM` | Surprise CPI + confirmation des rendements courts et cassure du range post-publication | Événement macro / breakout conditionné | QQQ ou SPY proxy ; 15 min ; intraday | DOCUMENTÉ_NON_TESTÉ | [Recherche Polairyx 28/12](../../docs/RECHERCHE-POLAIRYX-2026-12-28.md) | Ne remplace pas l'ORB existant : test séparé d'un filtre fondamental/événementiel avec témoin prix seul. Pas une stratégie par titre individuel. Besoin de consensus horodaté, prix intraday et rendements réellement disponibles à la décision. Aucun backtest exécuté. |
 
+| `ALERTE-2026-12-28-US` | Approfondissement documentaire de POL-01 : surprise CPI + confirmation prix/taux sur proxy actions | Événement macro / confirmation intraday | SPY ou QQQ ; 15 min ; long-only à figer | NEEDS_MORE_EVIDENCE — approfondissement, pas nouveau candidat | [Archive 28/12](../alerts/2026-12-28.md) ; [fiche POL-01](../../docs/RECHERCHE-POLAIRYX-2026-12-28.md) ; [Fed FEDS 2025-022](https://www.federalreserve.gov/econres/feds/how-markets-process-macro-news-the-importance-of-investor-attention.htm) | L'étude Fed soutient la variation de réaction selon l'attention/régime, pas la règle de cassure ou les sorties. La version US doit rester long-only ; consensus horodaté, rendements Treasury et exécution/coûts restent bloquants. Aucun backtest. |
+
 ## Règles de tenue du registre
 
 - Ajouter une entrée pour chaque alerte actions US, y compris les alertes « aucune règle suffisamment étayée ».
