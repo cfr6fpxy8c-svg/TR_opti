@@ -113,7 +113,7 @@ def test_run_calls_the_model_once_per_close_and_records_sources(stores):
 
     def post(url, token, body, timeout):
         calls.append(body)
-        assert body["tools"] == [{"googleSearch": {}}] and token == "token"
+        assert "tools" not in body and token == "token"
         return answer(GOOD, {"webSearchQueries": ["fed today"], "groundingChunks": [
             {"web": {"uri": "https://example.org/a", "title": "A"}}, {"web": {"uri": "javascript:alert(1)"}}]})
 
@@ -123,8 +123,35 @@ def test_run_calls_the_model_once_per_close_and_records_sources(stores):
     (a,) = first["analyses"]
     assert a["assets"]["AAAUSDT"]["breakout"]["decision"] == "GO"
     assert a["queries"] == ["fed today"] and a["sources"] == [{"title": "A", "uri": "https://example.org/a"}]
+    assert "tools" not in calls[0]
     assert "taken" not in calls[0]["contents"][0]["parts"][0]["text"]
     assert (stores / "front" / ai_analyst.FILE).read_bytes() == (stores / "data" / ai_analyst.FILE).read_bytes()
+
+
+def test_run_blocks_vertex_when_monthly_reservation_limit_is_reached(stores):
+    month = ai_analyst._month_utc(BAR + 60_000)
+    persist.write_data_file(ai_analyst.FILE, {
+        "version": ai_analyst.STATE_VERSION,
+        "startedAt": BAR,
+        "analyses": [],
+        "attempts": {},
+        "budget": {
+            "monthUtc": month, "calls": 200, "reservedUsd": 4.0, "estimatedUsd": 0.0,
+            "maxCallsPerMonth": 200, "reservedCostPerCallUsd": 0.02, "limitUsd": 4.0,
+        },
+    })
+
+    def post(*_):
+        raise AssertionError("budget-exhausted must not call Vertex")
+
+    cfg = Config({"aiAnalyst": {
+        "enabled": True, "model": "gemini-3.5-flash-lite", "location": "global",
+        "maxDelayMinutes": 90, "maxAttemptsPerBar": 1, "maxCallsPerMonth": 200,
+        "reservedCostPerCallUsd": 0.02, "budgetMonthlyUsd": 4.0,
+    }})
+    st = ai_analyst.run(cfg, BAR + 60_000, log=lambda *_: None, post=post, env=ENV)
+    assert st["lastRun"]["status"] == "budget-exhausted"
+    assert st["budget"]["calls"] == 200 and st["budget"]["reservedUsd"] == 4.0
 
 
 def test_run_without_credentials_or_too_late_never_calls(stores):

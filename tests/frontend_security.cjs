@@ -4,13 +4,13 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const nodes = new Map();
-function element() {
-  return { innerHTML: "", textContent: "", className: "", style: {}, dataset: {},
+function element(id) {
+  return { id, innerHTML: "", textContent: "", className: "", style: {}, dataset: {},
     classList: { toggle() {}, add() {}, remove() {} },
     addEventListener() {}, appendChild() {}, setAttribute() {},
-    querySelector(selector) { return get(selector); }, querySelectorAll() { return []; } };
+    querySelector(selector) { return get(`${id} ${selector}`); }, querySelectorAll() { return []; } };
 }
-function get(id) { if (!nodes.has(id)) nodes.set(id, element()); return nodes.get(id); }
+function get(id) { if (!nodes.has(id)) nodes.set(id, element(id)); return nodes.get(id); }
 const context = vm.createContext({
   console, Date, Set, Map, Math, Number, String, JSON,
   document: { getElementById: get, querySelector: get, createElement: element },
@@ -87,11 +87,40 @@ const chart = run(`miniChart(
   { entryTime: 1, entryPrice: 10, stop: 9, trailLevel: 11 },
   { channelBars: 5 })`);
 for (const level of ["lvl-entry", "lvl-stop", "lvl-trail"]) assert.ok(chart.includes(level), level);
-for (const title of ["Tendance 4H · témoin", "Optimisé · 1,5 ATR", "Optimisé · 2 ATR", "Binance démo · 2 ATR"]) {
+for (const title of ["Tendance 4H · témoin", "Optimisé · 1,5 ATR", "Optimisé · 2 ATR", "Binance démo · 2 ATR", "Portefeuille IA · 500 €"]) {
   assert.ok(html.includes(title), title);
 }
-assert.ok(!html.includes("Avis IA") && !html.includes("Analyste IA"), "AI is absent from the interface");
-assert.ok(!source.includes('loadJSON("ai-analyst.json")'), "no AI dashboard fetch");
+assert.ok(html.includes('id="tab-ai"') && html.includes('id="view-ai"'), "AI portfolio tab and view exist");
+assert.ok(source.includes('loadJSON("ai-analyst.json")'), "AI dashboard fetch exists");
+
+// The new AI portfolio renderer must escape model-generated reasons, symbols and trade history.
+const aiPayload = {
+  version: 2, generatedAt: Date.now(), model: "test",
+  lastRun: { at: Date.now(), status: "ok" },
+  budget: { monthUtc: "2026-12", calls: 1, reservedUsd: 0.02, estimatedUsd: 0.01,
+    maxCallsPerMonth: 200, reservedCostPerCallUsd: 0.02 },
+  portfolio: { startCapital: 500, equity: 500,
+    positions: [{ id: "BTC-1", symbol: "BTCUSDT", side: "LONG", entryTime: 1, entryPrice: 100,
+      stop: 98, target: 105, risk: 2, stake: 5, markR: 0.5, markPrice: 101, conviction: 70, reason: attack }],
+    trades: [{ id: attack, symbol: attack, side: "SHORT", entryTime: 1, entryPrice: 100,
+      exitTime: 2, exitPrice: 99, exitReason: attack, rNet: -0.5, pnl: -2.5, equityAfter: 497.5 }] },
+  analyses: [{ macro: attack, assets: {
+    BTCUSDT: { direction: "UP", probUp: 70, reason: attack, trade: { action: "LONG", conviction: 70, reason: attack } },
+    [attack]: { direction: "DOWN", probUp: 30, reason: attack, trade: { action: "SHORT", conviction: 60, reason: attack } }
+  } }]
+};
+context.aiPayload = aiPayload;
+run(`state.trend.watch.BTCUSDT = { price: 101, candles: [[1, 100, 102, 99, 101], [2, 101, 103, 100, 102]] };
+  aiView.data = aiPayload; renderAI();`);
+assert.ok(get("ai-positions-grid").innerHTML.includes("<svg"), "AI portfolio chart drawn");
+assert.ok(!get("ai-positions-grid").innerHTML.includes("<img"), "AI position reasons escaped");
+assert.ok(!get("ai-decisions-table tbody").innerHTML.includes("<img"), "AI analysis table escaped");
+assert.ok(!get("ai-trades-table tbody").innerHTML.includes("<img"), "AI trade history escaped");
+run(`aiView.data = { version: 1, portfolio: { startCapital: 500, equity: 700,
+    positions: [{ symbol: "OLDUSDT", side: "LONG" }], trades: [{ symbol: "OLDUSDT" }] } };
+  renderAI();`);
+assert.equal(get("ai-positions-grid").innerHTML, "", "stale v1 positions are hidden");
+assert.equal(get("ai-trades-table tbody").innerHTML, "", "stale v1 trades are hidden");
 run(`combo.state.comparison = { referenceStartEquity: 1000 };
   combo.state.stats.returnPct = 5;
   opti.state.stats.equityMarked = 1100;

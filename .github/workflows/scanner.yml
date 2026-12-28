@@ -135,6 +135,16 @@ jobs:
           create_credentials_file: false
           export_environment_variables: false
 
+      - name: Run AI paper portfolio (budget-capped, no real orders)
+        id: ai_analyst
+        if: env.GCP_CONFIGURED == 'true' && steps.gcp3.outputs.access_token != ''
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
+          GCP_ACCESS_TOKEN: ${{ steps.gcp3.outputs.access_token }}
+        run: python -m scanner.ai_analyst
+
       # Binance refuses GitHub's US runners (HTTP 451): the orders are sent by a Cloud Run job in Paris.
       - name: Copy the optimised portfolio on the Binance futures demo (Cloud Run job, Paris)
         id: exectestnet
