@@ -6,6 +6,11 @@ on:
   # own schedule never delivered on this repository.
   workflow_dispatch:
     inputs:
+      factor_research:
+        description: "Run one budget-limited CARM factor research call using Vertex AI"
+        type: boolean
+        required: false
+        default: false
       source:
         description: "Dispatch origin"
         type: choice
@@ -76,9 +81,14 @@ jobs:
         run: python -m scanner.trend4h
         continue-on-error: true
 
-      - name: Authenticate to Google Cloud (keyless)
-        id: gcp
-        if: env.GCP_CONFIGURED == 'true'
+      - name: Run CARM walk-forward (shadow, local only)
+        id: carm
+        run: python -m scanner.carm
+        continue-on-error: true
+
+      - name: Authenticate to Google Cloud for explicit factor research (keyless)
+        id: gcp_research
+        if: inputs.factor_research == true && env.GCP_CONFIGURED == 'true'
         continue-on-error: true
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         with:
@@ -89,36 +99,15 @@ jobs:
           create_credentials_file: false
           export_environment_variables: false
 
-      - name: Run AI analyst (shadow, no effect on trades)
-        id: ai
-        timeout-minutes: 5
+      - name: Run CARM factor hypothesis research (manual, budgeted)
+        id: carm_research
+        if: inputs.factor_research == true && env.GCP_CONFIGURED == 'true' && steps.gcp_research.outputs.access_token != ''
+        timeout-minutes: 2
         continue-on-error: true
         env:
           GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
-          GCP_ACCESS_TOKEN: ${{ steps.gcp.outputs.access_token }}
-        run: python -m scanner.ai_analyst
-
-      - name: Authenticate to Google Cloud for the combo analyst (keyless)
-        id: gcp2
-        if: env.GCP_CONFIGURED == 'true'
-        continue-on-error: true
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
-        with:
-          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
-          service_account: ${{ secrets.GCP_SA }}
-          token_format: access_token
-          access_token_lifetime: 600s
-          create_credentials_file: false
-          export_environment_variables: false
-
-      - name: Run AI analyst for 4H + 1H (shadow, no effect on trades)
-        id: aicombo
-        timeout-minutes: 4
-        continue-on-error: true
-        env:
-          GCP_PROJECT: ${{ secrets.GCP_PROJECT }}
-          GCP_ACCESS_TOKEN: ${{ steps.gcp2.outputs.access_token }}
-        run: python -m scanner.ai_combo
+          GCP_ACCESS_TOKEN: ${{ steps.gcp_research.outputs.access_token }}
+        run: python -m scanner.carm --research-factors
 
       - name: Run 4H + 1H optimise (third paper portfolio)
         id: trendopti
@@ -178,6 +167,7 @@ jobs:
             data/trend-opti-paper.json
             data/trend-opti-atr15-paper.json
             data/execution-testnet.json
+            data/carm.json
             frontend/data/signals.json
             frontend/data/performance.json
             frontend/data/system-status.json
@@ -191,6 +181,7 @@ jobs:
             frontend/data/trend-opti-paper.json
             frontend/data/trend-opti-atr15-paper.json
             frontend/data/execution-testnet.json
+            frontend/data/carm.json
             frontend/data/badge.json
 
       - name: Propagate scan failure
