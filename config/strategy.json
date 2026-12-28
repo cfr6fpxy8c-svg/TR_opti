@@ -2,7 +2,12 @@
   "version": 1,
   "scan": {
     "intervalMinutes": 15,
-    "scheduleMinutesUtc": [0, 15, 30, 45],
+    "scheduleMinutesUtc": [
+      0,
+      15,
+      30,
+      45
+    ],
     "timezone": "UTC"
   },
   "dataSource": {
@@ -77,7 +82,7 @@
   "structure": {
     "swingLookback": 2,
     "minSwingAgeBars": 3,
-    "sweepMaxAtrMultiple": 1.0,
+    "sweepMaxAtrMultiple": 1,
     "displacementBodyAtrMultiple": 1.5,
     "equalLevelAtrTolerance": 0.1,
     "maxStructureSwings": 40
@@ -97,17 +102,17 @@
     "minAdx15m": 15,
     "minRelVolume": 1.2,
     "minAtrPercent": 0.1,
-    "maxAtrPercent": 3.0
+    "maxAtrPercent": 3
   },
   "risk": {
     "minRr": 2.5,
-    "preferredRr": 3.0,
+    "preferredRr": 3,
     "stopBufferAtrMultiple": 0.5,
     "triggerBufferAtrMultiple": 0.1,
     "entryZoneAtrMultiple": 0.5,
     "maxStopAtrMultiple": 3.5,
     "maxRunupAtrMultiple": 3.5,
-    "minStructureRoomAtrMultiple": 1.0,
+    "minStructureRoomAtrMultiple": 1,
     "minStopAtrMultiple": 0.15
   },
   "costs": {
@@ -149,10 +154,17 @@
     "minScore": 50,
     "bThreshold": 70,
     "minRr": 1.5,
-    "fallbackRr": 2.0,
+    "fallbackRr": 2,
     "cooldownMinutes": 60,
     "contextWeight": 10,
-    "standby": ["bias4h", "bias1d", "session", "sweep", "structureEvent", "fvg"],
+    "standby": [
+      "bias4h",
+      "bias1d",
+      "session",
+      "sweep",
+      "structureEvent",
+      "fvg"
+    ],
     "_standbyDoc": "Metrics still computed and displayed but scoring 0 (no stable effect, or an inverse one, in the 90-day BTC 15m study of 2026-11-03). Names: bias4h, bias1h, structureEvent, additionalBos, displacement, sweep, fvg, orderBlock, rsi, adx, volume, volatility, riskReward, bias1d, session.",
     "_doc": "Tiers: A+ >= 90, A >= 85, B+ >= 80, B >= bThreshold, C >= minScore. Target = nearest structure with RR >= minRr, else fallbackRr. One live proposal per symbol. contextWeight = 1D bias + session points, total rescaled to 100."
   },
@@ -197,20 +209,26 @@
   },
   "trend4h": {
     "enabled": true,
-    "symbols": ["BTCUSDT", "ETHUSDT", "XRPUSDT", "BNBUSDT", "SOLUSDT"],
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "XRPUSDT",
+      "BNBUSDT",
+      "SOLUSDT"
+    ],
     "trendSymbol": "BTCUSDT",
     "channelBars": 20,
     "trailBars": 10,
     "atrPeriod": 14,
-    "stopAtr": 2.0,
+    "stopAtr": 2,
     "trendEma": 200,
     "volumeLookback": 20,
-    "volumeMultiple": 2.0,
+    "volumeMultiple": 2,
     "maxFundingRate": 0.0003,
-    "riskPct": 1.0,
+    "riskPct": 1,
     "maxPositions": 5,
-    "maxLeverage": 5.0,
-    "startCapital": 500.0,
+    "maxLeverage": 5,
+    "startCapital": 500,
     "takerFeePct": 0.05,
     "slippagePct": 0.025,
     "klineLimit": 1000,
@@ -221,41 +239,41 @@
     "model": "gemini-3.5-flash-lite",
     "location": "global",
     "horizonHours": 24,
-    "maxDelayMinutes": 90,
+    "maxDelayMinutes": 120,
     "maxAttemptsPerBar": 1,
     "timeoutSeconds": 60,
     "maxOutputTokens": 2048,
     "useSearch": false,
-    "budgetMonthlyUsd": 4.0,
+    "budgetMonthlyUsd": 4,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
     "inputPricePerMillionUsd": 0.54,
-    "outputPricePerMillionUsd": 4.50,
-    "_doc": "Portefeuille autonome IA, strictement paper trading. Une analyse technique par clôture 4H, sans Google Search. Les réservations d'appels sont persistées avant Vertex ; plafond applicatif de 4 USD par mois et 200 appels maximum, avec environ 1 USD de marge sous l'objectif global de 5 USD. Ce plafond ne couvre pas les autres services GCP ni la facture Cloud Billing."
+    "outputPricePerMillionUsd": 4.5,
+    "_doc": "Portefeuille autonome IA, strictement paper trading. Une analyse technique par clôture 4H, sans Google Search, tolérance maximale de 120 min pour couvrir le délai du scan. Les réservations d'appels sont persistées avant Vertex ; plafond applicatif de 4 USD par mois et 200 appels maximum, avec environ 1 USD de marge sous l'objectif global de 5 USD. Ce plafond ne couvre pas les autres services GCP ni la facture Cloud Billing."
   },
   "trendCombo": {
     "enabled": false,
     "aiEnabled": false,
     "startCapital": 500,
-    "risk4hPct": 1.0,
+    "risk4hPct": 1,
     "risk1hPct": 0.5,
     "h1ChannelBars": 160,
     "h1TrailBars": 40,
-    "h1StopAtr": 2.0,
+    "h1StopAtr": 2,
     "h1KlineLimit": 1000,
     "_doc": "Second portefeuille en simulation, independant de trend4h-paper.json : livre 4H (regles et filtres de trend4h, risque risk4hPct) + renfort 1H (cassure h1ChannelBars, suiveuse h1TrailBars, stop h1StopAtr x ATR 1H, memes 3 filtres avec la tendance BTC lue en 4H, risque risk1hPct) seulement pendant une position 4H ouverte dans le meme sens. Capital commun startCapital. aiEnabled = analyste IA dedie (ai-combo.json, memes reglages que aiAnalyst)."
   },
   "trendOpti": {
     "enabled": true,
     "startCapital": 500,
-    "risk4hPct": 2.0,
-    "risk1hPct": 1.0,
+    "risk4hPct": 2,
+    "risk1hPct": 1,
     "maxSameSide": 3,
     "h1SlotWeight": 0.5,
     "trendEma": 300,
     "h1ChannelBars": 160,
     "h1TrailBars": 40,
-    "h1StopAtr": 2.0,
+    "h1StopAtr": 2,
     "h1KlineLimit": 1000,
     "_doc": "Troisieme portefeuille en simulation (trend-opti-paper.json), independant des deux autres : memes regles que trendCombo avec 3 reglages issus de la recherche : tendance BTC 4H vs EMA trendEma, au plus maxSameSide places occupees dans le meme sens (4H et 1H comptes ensemble ; une position 4H = 1 place, un renfort 1H = h1SlotWeight place, 0,5 depuis l'etude du 02/12/2026), risque risk4hPct / risk1hPct. Changer maxSameSide ou h1SlotWeight redemarre le portefeuille a startCapital. Pas d'analyste IA."
   },
