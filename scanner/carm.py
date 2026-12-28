@@ -208,6 +208,9 @@ def walk_forward(signals: list[dict]) -> dict:
         while cursor < len(labels) and (_timestamp(labels[cursor], "closedAt") or 0) < decision_at:
             row = labels[cursor]
             cursor += 1
+            # Even a resolved outcome is unavailable to decisions preceding its original signal.
+            if (_timestamp(row, "generatedAt") or 0) >= decision_at:
+                continue
             row_id = str(row.get("id") or "")
             if row_id and (row_id == own_id or row_id in trained_ids):
                 continue
