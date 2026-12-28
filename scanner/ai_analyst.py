@@ -1,10 +1,11 @@
 """Analyste IA -- shadow test: Gemini (Vertex AI) with Google Search, never alters a trade.
 
-Once per closed 4H candle the model receives our facts (prices, channels, volume, funding, BTC trend,
-breakouts of that close) but NOT our filter verdict, searches the web for what we cannot compute
-(macro, news, sentiment) and returns, per crypto, a 24h direction with P(up) and GO / NO_GO on each
-breakout. Views are frozen, then scored: direction against the close 24h later, GO / NO_GO against
-the shadow trade of the same breakout (scanner/trend4h.py).
+Once per closed 4H candle the model receives only technical facts (prices, channels, volume, funding,
+BTC trend and breakouts) and returns, per crypto, a 24h direction with P(up) and GO / NO_GO on each
+breakout, plus an independent paper-trade decision. Google Search is deliberately disabled: the model
+must not invent macro/news/sentiment facts. The dedicated AI paper portfolio starts fresh at €500 in
+state version 2 and is budget-capped. Direction forecasts are scored against the close 24h later; breakout
+decisions are scored against the shadow trade of the same breakout (scanner/trend4h.py).
 """
 from __future__ import annotations
 
