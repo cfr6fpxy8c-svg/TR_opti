@@ -1,13 +1,105 @@
 {
   "version": 2,
-  "startedAt": 1798493550551,
-  "analyses": [],
-  "attempts": {},
+  "startedAt": 1798493431149,
+  "analyses": [
+    {
+      "barClose": 1798488000000,
+      "requestedAt": 1798493648457,
+      "analyzedAt": 1798493651786,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "horizonHours": 24,
+      "macro": "Analyse technique pure (donn\u00e9es 4H OHLC, EMA, RSI, ATR, canaux, volumes). Aucun fait externe ou macro\u00e9conomique inclus.",
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "Le prix \u00e9volue sous l'EMA20 (48889.69) et l'EMA200 (51411.10), traduisant une pression baissi\u00e8re \u00e0 court terme. RSI neutre \u00e0 48.4.",
+          "risks": "Rejet sous les moyennes mobiles et risque de test du canal bas (47616.2).",
+          "price0": 48576.1,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Pas de signal clair de cassure ou de configuration technique favorable pour un trade \u00e0 court terme."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "Le cours (1549.27) stagne sous l'EMA20 (1562.85). RSI \u00e0 46.8, proche de la neutralit\u00e9.",
+          "risks": "Consolidation fragile proche du canal bas (1519.27).",
+          "price0": 1549.27,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Absence de tendance directionnelle marqu\u00e9e et ratio rendement/risque insuffisant."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 42,
+          "reason": "Forte baisse de 5.42% sur 24h. Le prix (0.7625) reste sous l'EMA20 (0.7878) avec un RSI faible \u00e0 34.7.",
+          "risks": "Pression vendeuse persistante et risque de cassure du support r\u00e9cent.",
+          "price0": 0.7625,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Tendance baissi\u00e8re prononc\u00e9e mais volatilit\u00e9 et structure peu propices \u00e0 une entr\u00e9e imm\u00e9diate."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 49,
+          "reason": "Prix (459.19) proche de l'EMA20 (462.55) et EMA50 (457.74). RSI neutre \u00e0 46.6.",
+          "risks": "Ind\u00e9cision sur les niveaux m\u00e9dians du canal 20 p\u00e9riodes.",
+          "price0": 459.19,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Activit\u00e9 en range sans avantage statistique clair."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "Cours \u00e0 59.2, encadr\u00e9 par l'EMA20 (59.74) et l'EMA50 (59.58). RSI \u00e0 45.9.",
+          "risks": "Faible volume sur la derni\u00e8re bougie, incertitude sur la direction.",
+          "price0": 59.2,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Pas de configuration de cassure ou de setup de tendance exploitable."
+          }
+        }
+      },
+      "queries": [],
+      "sources": [],
+      "grounding": {
+        "keys": [],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 3760,
+        "candidatesTokenCount": 1030,
+        "totalTokenCount": 4790
+      },
+      "estimatedCostUsd": 0.006665
+    }
+  ],
+  "attempts": {
+    "1798488000000": 1
+  },
   "budget": {
     "monthUtc": "2026-12",
-    "calls": 0,
-    "reservedUsd": 0.0,
-    "estimatedUsd": 0.0,
+    "calls": 1,
+    "reservedUsd": 0.02,
+    "estimatedUsd": 0.006665,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
     "limitUsd": 4.0,
@@ -19,14 +111,14 @@
     "equity": 500.0,
     "positions": [],
     "trades": [],
-    "entryAfterAnalysisSince": 1798493550551
+    "entryAfterAnalysisSince": 1798493431149
   },
-  "generatedAt": 1798493550551,
+  "generatedAt": 1798493648457,
   "model": "gemini-3.5-flash-lite",
   "horizonHours": 24,
   "lastRun": {
-    "at": 1798493550551,
-    "status": "skipped-late",
+    "at": 1798493648457,
+    "status": "ok",
     "error": null,
     "barClose": 1798488000000
   }
