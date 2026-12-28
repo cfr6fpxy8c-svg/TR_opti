@@ -252,8 +252,9 @@ def walk_forward(signals: list[dict]) -> dict:
     evaluable = [p for p in predictions if "netR" in p and p.get("ready")]
     kept = [p for p in evaluable if p["decision"] != "VETO"]
     vetoed = [p for p in evaluable if p["decision"] == "VETO"]
-    rows = [{"signalId": p["signalId"], "netR": p["netR"], "closedAt": p["closedAt"], "decision": p["decision"]}
-            for p in evaluable]
+    rows = [{"signalId": p["signalId"], "netR": p["netR"], "closedAt": p["closedAt"],
+              "expectedNetR": p["expectedNetR"], "pNetPositive": p["pNetPositive"],
+              "decision": p["decision"]} for p in evaluable]
     filtered_rows = [r for r in rows if r["decision"] != "VETO"]
     return {
         "method": "strict-closed-outcome chronological online walk-forward",
