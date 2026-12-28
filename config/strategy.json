@@ -217,15 +217,21 @@
     "_doc": "Tendance 4H en simulation (aucun ordre). Signal = cloture 4H au-dela du canal channelBars, dans le sens de trendSymbol vs EMA trendEma, volume > volumeMultiple x moyenne, financement < maxFundingRate dans le sens du trade. Entree a l'ouverture suivante, stop stopAtr x ATR, sortie a la cloture au-dela du canal trailBars oppose. Risque riskPct % du capital realise par trade, maxPositions, exposition <= maxLeverage x capital."
   },
   "aiAnalyst": {
-    "enabled": false,
-    "model": "gemini-3.5-flash",
+    "enabled": true,
+    "model": "gemini-3.5-flash-lite",
     "location": "global",
     "horizonHours": 24,
     "maxDelayMinutes": 90,
-    "maxAttemptsPerBar": 3,
-    "timeoutSeconds": 150,
-    "maxOutputTokens": 8192,
-    "_doc": "Analyste IA en test (aucun effet sur les trades). A chaque cloture 4H, Gemini (Vertex AI, recherche Google) recoit nos faits sans notre verdict et donne une direction 24 h + P(hausse) par crypto et GO / NO_GO sur chaque cassure. Projet et jeton : secrets GitHub GCP_* (Workload Identity Federation). Pas d'analyse si la cloture date de plus de maxDelayMinutes."
+    "maxAttemptsPerBar": 1,
+    "timeoutSeconds": 60,
+    "maxOutputTokens": 2048,
+    "useSearch": false,
+    "budgetMonthlyUsd": 4.0,
+    "maxCallsPerMonth": 200,
+    "reservedCostPerCallUsd": 0.02,
+    "inputPricePerMillionUsd": 0.54,
+    "outputPricePerMillionUsd": 4.50,
+    "_doc": "Portefeuille autonome IA, strictement paper trading. Une analyse technique par clôture 4H, sans Google Search. Les réservations d'appels sont persistées avant Vertex ; plafond applicatif de 4 USD par mois et 200 appels maximum, avec environ 1 USD de marge sous l'objectif global de 5 USD. Ce plafond ne couvre pas les autres services GCP ni la facture Cloud Billing."
   },
   "trendCombo": {
     "enabled": false,
