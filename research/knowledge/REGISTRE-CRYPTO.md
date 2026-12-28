@@ -18,6 +18,8 @@ Règle de lecture : ce registre suit les idées et questions de recherche ; un s
 
 | `POL-01-CRYPTO-CPI-CONFIRM` | Surprise CPI + confirmation rendements courts/prix sur BTC/USDT | Événement macro / suivi de réaction | BTC/USDT ; entrée 15 min après publication, gestion à figer | DOCUMENTÉ_NON_TESTÉ | [Recherche Polairyx 28/12](../../docs/RECHERCHE-POLAIRYX-2026-12-28.md) | Candidat distinct des stratégies purement techniques présentes dans le registre visible. Données consensus, horodatage et rendements courts disponibles en point-in-time indispensables. À séparer totalement des résultats actions. Aucun backtest exécuté. |
 
+| `ALERTE-2026-12-28-CRYPTO` | Approfondissement documentaire de POL-01 : surprise macro + confirmation prix/taux sur BTC/USDT | Événement macro / réaction intraday | BTC/USDT perpétuel ; fenêtre 15 min à formaliser | NEEDS_MORE_EVIDENCE — approfondissement, pas nouveau candidat | [Archive 28/12](../alerts/2026-12-28.md) ; [fiche POL-01](../../docs/RECHERCHE-POLAIRYX-2026-12-28.md) ; [étude NBER ouverte](https://users.nber.org/~confer/conf_papers/2387/f238700/f238700.pdf) | La source étudie les réactions BTC/ETH et la microstructure autour de CPI/FOMC/NFP, pas la règle complète d'entrée/sortie. Spreads élevés autour des annonces ; consensus, taux, exécution et coûts restent bloquants. Priorité documentaire du 28/12, aucun backtest. |
+
 ## Règles de tenue du registre
 
 - Ajouter une entrée pour chaque alerte crypto, même si la décision est « aucun candidat nouveau » ou « approfondissement/doublon ».
