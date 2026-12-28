@@ -12,6 +12,8 @@ Chaque proposition est suivie jusqu'à son résultat. **Aucun ordre n'est passé
 
 - [Spécifications fonctionnelles](docs/SPECIFICATIONS-FONCTIONNELLES.md) — règles métier, score, paliers, cycle de vie, dashboard.
 - [Spécifications techniques](docs/SPECIFICATIONS-TECHNIQUES.md) — architecture, modules, configuration, CI/CD, sécurité, exploitation.
+- [Dashboard IA CARM](frontend/carm.html) — mesure walk-forward du modèle numérique, comparaison à la baseline et suivi du budget. Mode shadow uniquement.
+- [Conception CARM](research/ia/06-STRATEGIE-CARM.md) — hypothèses, limites, protocole d’évaluation et décisions d’architecture.
 - [Spécification de stratégie actions ORB](docs/STRATEGIE-ACTIONS-ORB-SPEC.md) — stratégie intraday actions, règles d'entrée/sortie, gestion du risque, validation quantitative, IBKR Paper Trading et plan d'implémentation. **Spécification de recherche uniquement : non backtestée et non validée.**
 - [Spécification de stratégie actions US — momentum relatif intraday](docs/STRATEGIE-ACTIONS-US-RELATIVE-STRENGTH-SPEC.md) — classement des actions par surperformance par rapport à SPY après les 30 premières minutes, règles d'entrée/sortie, coûts, sizing, walk-forward et critères de rejet. **Spécification de recherche uniquement : non implémentée, non backtestée et non validée.**
 

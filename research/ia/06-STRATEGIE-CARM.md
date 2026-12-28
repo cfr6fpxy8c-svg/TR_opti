@@ -1,7 +1,7 @@
 # 06 — Spécification expérimentale CARM
 
 **Nom :** Context-Aware Risk Meta-labeler  
-**Statut au 28/12/2026 :** spécification proposée, non implémentée, non backtestée, pas de passage live.  
+**Statut au 28/12/2026 :** prototype implémenté sur une branche de travail, mode shadow seulement ; pas encore fusionné ni déployé ; aucun résultat de backtest validé à ce stade.  
 **Dépendance :** moteur de backtest connecté, historique des signaux/candles et coûts exploitables.  
 **Stratégies cibles initiales :** candidat principal du moteur de signaux 15 min ; extension aux stratégies crypto 4H/1H uniquement dans une campagne séparée.
 
@@ -168,3 +168,18 @@ Aucun modèle n'est actuellement réactivé par cette spécification. Aucun ordr
 ## 10. Décision proposée
 
 **Poursuivre CARM + LLM Factor Research Loop** plutôt qu'un LLM trader autonome ou une architecture de plusieurs agents qui débattent du marché. C'est l'approche la plus cohérente avec l'actuel TR_opti, le budget, l'exigence de traçabilité et la disponibilité future du moteur. Elle reste une hypothèse à falsifier ; sa viabilité sera déterminée par les résultats hors échantillon, pas par l'architecture seule.
+
+
+## 10. État d’implémentation et périmètre actuel
+
+Le prototype initial est isolé dans `scanner/carm.py` et `scanner/carm_research.py`.
+
+- La boucle numérique rejoue les signaux chronologiquement et n'entraîne le modèle qu'après la clôture du résultat net. Elle compare la baseline aux décisions contrefactuelles du meta-labeler ; aucun signal réel n'est écarté et aucun ordre n'est modifié.
+- Le modèle v1 est volontairement simple (régression linéaire régularisée pour E[R net] et régression logistique pour P(R net > 0) en SGD). C'est un banc d'essai, pas une preuve d'alpha ni un modèle validé/calibré.
+- Le chercheur LLM est séparé du cycle régulier. À la demande seulement, il reçoit des statistiques agrégées de la fenêtre d'entraînement, produit au plus trois hypothèses d'un facteur dans une DSL fermée puis laisse l'évaluateur déterministe mesurer les performances train et holdout. Les résultats restent exploratoires.
+- Le plafond logiciel de requêtes réserve 0,04 USD avant chaque appel, bloque à 100 appels ou 4 USD réservés sur le mois UTC et laisse 1 USD de marge par rapport à la cible de 5 USD. Google Search / grounding n'est pas activé et la sortie est limitée à 512 tokens. Les réservations sont écrites sur disque avant la requête.
+- Les anciens analystes Gemini périodiques ne sont plus dans le workflow de scan proposé ; les clés de configuration historiques restent désactivées.
+- L'extraction LLM d'événements d'actualité n'est pas implémentée dans ce prototype. Le dépôt ne contient pas encore d'archive d'événements point-in-time suffisamment fiable pour un replay honnête. Une recherche web faite aujourd'hui ne peut pas servir de donnée historique pour une décision ancienne.
+- Le mécanisme de réservation est un garde-fou applicatif pour ces appels CARM, pas un plafond garanti sur la facture totale Google Cloud. Il faut vérifier Cloud Billing et s'assurer qu'aucun autre job ne consomme le même budget projet.
+
+Avant de considérer le prototype utile, il faut exécuter le replay sur les données publiées, examiner le nombre de trades évaluables, l'espérance nette, le profit factor, le drawdown et la somme des R nets des trades qui auraient été écartés. Un résultat neutre ou négatif laisse CARM en shadow.

@@ -1,6 +1,6 @@
 # Dossier IA — TR_opti
 
-**État : recherche et conception uniquement.** Au 28 décembre 2026, les appels aux LLM restent désactivés dans `config/strategy.json`. Ce dossier ne réactive aucun modèle, ne modifie aucun signal et n'autorise aucun ordre réel.
+**État : prototype CARM en shadow, sans effet sur les trades.** Le modèle numérique walk-forward est implémenté dans `scanner/carm.py`. La recherche de facteurs via Vertex AI est lancée uniquement à la demande, sans grounding Search et avec réservation mensuelle plafonnée côté application. Les anciens analystes restent désactivés dans `config/strategy.json`; aucun modèle ne modifie les signaux ni n'autorise un ordre réel.
 
 ## Objectif
 

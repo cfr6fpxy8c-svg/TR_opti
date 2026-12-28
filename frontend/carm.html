@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TR_opti — CARM IA</title>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    body { margin: 0; background: Canvas; color: CanvasText; }
+    main { max-width: 1120px; margin: auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    p { line-height: 1.55; }
+    .muted { opacity: .75; }
+    .status { padding: 10px 12px; border: 1px solid GrayText; border-radius: 10px; margin: 16px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
+    .card { border: 1px solid GrayText; border-radius: 12px; padding: 14px; min-width: 0; }
+    .card h2 { font-size: .9rem; font-weight: 600; opacity: .8; margin: 0 0 8px; }
+    .value { font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
+    section { margin-top: 28px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid GrayText; text-align: left; vertical-align: top; }
+    th { font-weight: 650; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    code { overflow-wrap: anywhere; }
+    a { color: LinkText; }
+    .badge { display: inline-block; border: 1px solid GrayText; border-radius: 999px; padding: 3px 8px; font-size: .8rem; }
+    @media (max-width: 560px) { th, td { padding: 8px 5px; font-size: .82rem; } .value { font-size: 1.25rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="muted"><a href="./">← TR_opti</a></p>
+    <h1>CARM — validation IA en shadow</h1>
+    <p>Le modèle numérique est évalué chronologiquement sur les signaux existants, avec des résultats nets de frais lorsqu’ils sont disponibles. Il ne modifie aucun signal, aucune taille, aucun stop et aucun ordre.</p>
+    <div id="status" class="status" role="status">Chargement du rapport…</div>
+    <div class="grid" aria-label="Indicateurs CARM">
+      <article class="card"><h2>Signaux analysés</h2><div class="value" id="signals">—</div></article>
+      <article class="card"><h2>Résultats nets disponibles</h2><div class="value" id="labels">—</div></article>
+      <article class="card"><h2>Trades hors échantillon évaluables</h2><div class="value" id="oos">—</div></article>
+      <article class="card"><h2>Espérance nette — baseline</h2><div class="value" id="baseline">—</div></article>
+      <article class="card"><h2>Espérance nette — CARM filtré</h2><div class="value" id="filtered">—</div></article>
+      <article class="card"><h2>Drawdown max — baseline en R</h2><div class="value" id="dd">—</div></article>
+      <article class="card"><h2>Trades écartés en simulation</h2><div class="value" id="vetoes">—</div></article>
+      <article class="card"><h2>Taux de conservation</h2><div class="value" id="retention">—</div></article>
+    </div>
+    <section>
+      <h2>Plafond des appels Vertex AI</h2>
+      <div class="grid">
+        <article class="card"><h2>Mois UTC</h2><div class="value" id="budget-month">—</div></article>
+        <article class="card"><h2>Appels réservés / maximum 100</h2><div class="value" id="budget-calls">—</div></article>
+        <article class="card"><h2>Budget réservé / plafond interne 4 $</h2><div class="value" id="budget-reserved">—</div></article>
+        <article class="card"><h2>Coût modèle estimé / objectif 5 $</h2><div class="value" id="budget-estimated">—</div></article>
+      </div>
+      <p class="muted">Les montants affichés sont des réservations et estimations côté application, pas la facture Cloud officielle. Le grounding Search est désactivé pour ce test. Les dépenses GCP hors de ces appels doivent être contrôlées séparément dans Cloud Billing.</p>
+    </section>
+    <section>
+      <h2>Dernières prédictions walk-forward</h2>
+      <p class="muted">ABSTAIN signifie que le modèle ne dispose pas d’un niveau de preuve suffisant. PASS et VETO restent des indications de recherche sans aucun effet sur le scanner.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date du signal</th><th>Actif</th><th>Étiquettes d’entraînement</th><th>E[R net]</th><th>P(net positif)</th><th>Décision shadow</th><th>R net observé</th></tr></thead>
+          <tbody id="predictions"><tr><td colspan="7">En attente du rapport…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>Résultats de recherche de facteurs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Exécution</th><th>Statut</th><th>Hypothèses valides</th><th>Coût modèle estimé</th></tr></thead>
+          <tbody id="research"><tr><td colspan="4">Aucune recherche IA lancée.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="muted">Dernière mise à jour : <span id="updated">—</span>. <button id="refresh" type="button">Actualiser</button></p>
+  </main>
+  <script>
+    "use strict";
+    const byId = (id) => document.getElementById(id);
+    const fmt = (value, digits = 3) => typeof value === "number" && Number.isFinite(value) ? value.toFixed(digits) : "—";
+    const usd = (value) => typeof value === "number" && Number.isFinite(value) ? "$" + value.toFixed(3) : "—";
+    const date = (value) => typeof value === "number" && Number.isFinite(value) && value > 0 ? new Date(value).toLocaleString("fr-FR", { timeZone: "UTC", dateStyle: "short", timeStyle: "short" }) + " UTC" : "—";
+    const set = (id, value) => { byId(id).textContent = String(value); };
+    const cell = (row, value) => { const td = document.createElement("td"); td.textContent = value === null || value === undefined ? "—" : String(value); row.appendChild(td); return td; };
+    const emptyRow = (body, span, message) => { const tr = document.createElement("tr"); const td = document.createElement("td"); td.colSpan = span; td.textContent = message; tr.appendChild(td); body.replaceChildren(tr); };
+    async function loadReport() {
+      const status = byId("status");
+      status.textContent = "Chargement du rapport…";
+      try {
+        const response = await fetch("./data/carm.json", { cache: "no-store", credentials: "same-origin" });
+        if (!response.ok) throw new Error("rapport indisponible (HTTP " + response.status + ")");
+        const data = await response.json();
+        if (!data || data.version !== 1 || typeof data.report !== "object") throw new Error("format du rapport non reconnu");
+        const r = data.report || {};
+        const baseline = r.baseline || {};
+        const filtered = r.carmShadowFilter || {};
+        set("signals", r.signalsSeen ?? 0);
+        set("labels", r.resolvedWithNetOutcome ?? 0);
+        set("oos", r.evaluableOutOfSampleTrades ?? 0);
+        set("baseline", fmt(baseline.expectancyNetR) + " R");
+        set("filtered", fmt(filtered.expectancyNetR) + " R");
+        set("dd", fmt(baseline.maxDrawdownR) + " R");
+        set("vetoes", r.vetoedOutOfSampleTrades ?? 0);
+        set("retention", typeof r.retentionRate === "number" ? (100 * r.retentionRate).toFixed(1) + "%" : "—");
+        const b = data.budget || {};
+        set("budget-month", b.month || "—");
+        set("budget-calls", (b.requests ?? 0) + " / " + (b.maxCalls ?? 100));
+        set("budget-reserved", usd(b.reservedUsd) + " / $4.000");
+        set("budget-estimated", usd(b.estimatedUsd) + " / $5.000");
+        const preds = Array.isArray(data.predictions) ? data.predictions : [];
+        const body = byId("predictions");
+        body.replaceChildren();
+        if (!preds.length) emptyRow(body, 7, "Pas encore de prédictions.");
+        for (const p of preds.slice(-50).reverse()) {
+          const tr = document.createElement("tr");
+          cell(tr, date(p.generatedAt)); cell(tr, p.symbol);
+          cell(tr, p.trainingSamples);
+          cell(tr, fmt(p.expectedNetR) + " R");
+          cell(tr, typeof p.pNetPositive === "number" ? (100 * p.pNetPositive).toFixed(1) + "%" : "—");
+          const decision = cell(tr, p.decision || "—");
+          if (p.decision === "ABSTAIN") decision.textContent = "ABSTAIN";
+          cell(tr, Object.prototype.hasOwnProperty.call(p, "netR") ? fmt(p.netR) + " R" : "non clôturé");
+          body.appendChild(tr);
+        }
+        const research = Array.isArray(data.research) ? data.research : [];
+        const rb = byId("research");
+        rb.replaceChildren();
+        if (!research.length) emptyRow(rb, 4, "Aucune recherche IA lancée.");
+        for (const item of research.slice(-20).reverse()) {
+          const tr = document.createElement("tr");
+          cell(tr, date(item.at)); cell(tr, item.status);
+          cell(tr, Array.isArray(item.hypotheses) ? item.hypotheses.length : 0);
+          cell(tr, usd(item.estimatedUsd));
+          rb.appendChild(tr);
+        }
+        set("updated", date(data.generatedAt));
+        status.textContent = "Rapport chargé — mode shadow uniquement.";
+      } catch (error) {
+        status.textContent = "Impossible de charger CARM : " + (error && error.message ? error.message : "erreur inconnue");
+      }
+    }
+    byId("refresh").addEventListener("click", loadReport);
+    loadReport();
+  </script>
+</body>
+</html>
