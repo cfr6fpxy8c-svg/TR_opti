@@ -9,6 +9,7 @@ dashboard/commit stage.
 from __future__ import annotations
 
 import json
+import math
 import sys
 
 from .config import Config, repo_root
@@ -106,10 +107,13 @@ def main() -> int:
             if budget:
                 requests = budget.get("requests", 0)
                 reserved = budget.get("reservedUsd", 0.0)
-                if not isinstance(requests, int) or requests < 0 or requests > 100:
+                estimated = budget.get("estimatedUsd", 0.0)
+                if not isinstance(requests, int) or isinstance(requests, bool) or requests < 0 or requests > 100:
                     errors.append("carm.json: monthly model call cap exceeded")
-                if not isinstance(reserved, (int, float)) or reserved < 0 or reserved > 4.0:
+                if not isinstance(reserved, (int, float)) or isinstance(reserved, bool) or not math.isfinite(reserved) or reserved < 0 or reserved > 4.0:
                     errors.append("carm.json: monthly request reservation cap exceeded")
+                if not isinstance(estimated, (int, float)) or isinstance(estimated, bool) or not math.isfinite(estimated) or estimated < 0 or estimated >= 5.0:
+                    errors.append("carm.json: monthly estimated AI cost limit exceeded")
             print(f"carm.json: shadow report, {len(carm.get('predictions', []))} predictions")
 
     if "execution-testnet.json" in payloads:
