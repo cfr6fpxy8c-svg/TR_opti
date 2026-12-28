@@ -296,7 +296,20 @@ def run(now_ms: int | None = None, log=print) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="CARM walk-forward shadow model")
     parser.add_argument("--backtest", action="store_true", help="recompute the historical walk-forward report")
-    parser.parse_args(argv)
+    parser.add_argument("--research-factors", action="store_true",
+                        help="explicitly request one budget-limited Vertex AI factor research call")
+    args = parser.parse_args(argv)
+    if args.research_factors:
+        from . import carm_research
+        now = int(time.time() * 1000)
+        state = persist.load_json(FILE, None)
+        if not isinstance(state, dict) or state.get("version") != VERSION:
+            state = {"version": VERSION, "startedAt": now, "budgetLedger": {}, "research": []}
+        payload = persist.load_json("signals.json", {})
+        signals = payload.get("signals") if isinstance(payload, dict) else []
+        result = carm_research.run(state, signals if isinstance(signals, list) else [], now_ms=now)
+        print("carm factor research: {}".format(result.get("status")))
+        return 0 if result.get("status") != "error" else 1
     run()
     return 0
 
