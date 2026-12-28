@@ -48,6 +48,7 @@
     <button class="view-tab" id="tab-combo" type="button" aria-selected="false">Optimisé · 1,5 ATR</button>
     <button class="view-tab" id="tab-opti" type="button" aria-selected="false">Optimisé · 2 ATR</button>
     <button class="view-tab" id="tab-binance" type="button" aria-selected="false">Binance démo · 2 ATR</button>
+    <button class="view-tab" id="tab-ai" type="button" aria-selected="false">Portefeuille IA · 500 €</button>
   </nav>
 
 <div id="view-main">
@@ -289,6 +290,79 @@
       <li>Taille identique à la simulation (celle du futur compte réel). Les ordres partent d’un serveur à Paris.</li>
       <li>Les prix de l’environnement de test suivent le marché réel (écart mesuré d’environ 0,1 %) ; son carnet d’ordres est distinct et moins fourni, le glissement peut donc différer un peu de celui du réel.</li>
       <li>Écarts d’entrée et de sortie : positif = défavorable.</li>
+    </ul>
+  </details>
+</div>
+
+<div id="view-ai" class="hidden">
+  <div class="notice disclaimer">Portefeuille fictif autonome : l’IA propose ses propres trades à partir des données techniques 4H. Aucun ordre réel n’est envoyé. Le démarrage repart de 500 € et l’historique précédent est volontairement masqué tant que la nouvelle version n’a pas fonctionné.</div>
+  <div class="notice warn hidden" id="ai-notice" role="status"></div>
+  <section class="section">
+    <div class="section-head">
+      <div><h2>Portefeuille autonome IA · capital fictif de 500 €</h2>
+        <p class="muted small" id="ai-subtitle">En attente du premier passage de l’analyse IA.</p>
+        <p class="muted small" id="ai-last-run">Dernière exécution : —</p></div>
+    </div>
+    <div class="grid grid-status">
+      <div class="card stat"><span class="stat-label">Capital valorisé</span><span class="stat-value" id="ai-equity">—</span><span class="stat-sub" id="ai-equity-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Performance</span><span class="stat-value" id="ai-return">—</span><span class="stat-sub" id="ai-return-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Positions ouvertes</span><span class="stat-value" id="ai-open">—</span><span class="stat-sub" id="ai-open-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Trades clôturés</span><span class="stat-value" id="ai-trades">—</span><span class="stat-sub" id="ai-trades-sub">—</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Positions ouvertes · graphiques et niveaux</h2>
+      <p class="muted small">Bougies 4H avec prix d’entrée, stop loss et objectif. Le gain potentiel est une estimation, pas une promesse.</p></div></div>
+    <div class="signal-grid" id="ai-positions-grid"></div>
+    <div class="empty small hidden" id="ai-open-empty">Aucune position IA ouverte pour le moment.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Dernière analyse technique de l’IA</h2>
+      <p class="muted small">L’IA peut choisir de ne pas trader. Les décisions et probabilités ne sont pas des taux de réussite validés.</p></div></div>
+    <p class="small" id="ai-macro">Aucune analyse disponible.</p>
+    <div class="card table-wrap">
+      <table class="table" id="ai-decisions-table">
+        <thead><tr><th>Actif</th><th>Biais 24 h</th><th>Probabilité de hausse</th><th>Décision IA</th><th>Conviction</th><th>Motif technique</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty small hidden" id="ai-decisions-empty">Aucune analyse enregistrée.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Journal des trades IA clôturés</h2></div>
+    <div class="card table-wrap">
+      <table class="table" id="ai-trades-table">
+        <thead><tr><th>Clôturé le</th><th>Actif</th><th>Sens</th><th>Entrée</th><th>Sortie</th><th>Motif de sortie</th><th>Durée</th><th>Résultat net</th><th>Gain / perte</th><th>Capital après</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty small hidden" id="ai-trades-empty">Aucun trade clôturé pour le moment.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Budget Vertex AI · plafond interne</h2>
+      <p class="muted small">Réservations mensuelles pour les seuls appels du portefeuille IA.</p></div></div>
+    <div class="grid grid-status">
+      <div class="card stat"><span class="stat-label">Mois UTC</span><span class="stat-value" id="ai-budget-month">—</span><span class="stat-sub">Réinitialisé automatiquement chaque mois</span></div>
+      <div class="card stat"><span class="stat-label">Appels réservés</span><span class="stat-value" id="ai-budget-calls">—</span><span class="stat-sub" id="ai-budget-calls-sub">—</span></div>
+      <div class="card stat"><span class="stat-label">Budget réservé</span><span class="stat-value" id="ai-budget-reserved">—</span><span class="stat-sub">Plafond applicatif : 4 $</span></div>
+      <div class="card stat"><span class="stat-label">Coût estimé par usage</span><span class="stat-value" id="ai-budget-estimated">—</span><span class="stat-sub">Calcul d’après les jetons retournés par l’API</span></div>
+    </div>
+    <p class="muted small">Le plafond applicatif bloque les nouveaux appels avant d’atteindre 4 $ de réservations, en gardant environ 1 $ de marge sous l’objectif de 5 $. Ce n’est pas un budget Cloud Billing global : les autres services GCP et la facture officielle restent à contrôler séparément.</p>
+  </section>
+
+  <details class="card section">
+    <summary>Règles et limites du portefeuille IA</summary>
+    <ul class="small">
+      <li>Univers de départ : BTC, ETH, XRP, BNB et SOL, uniquement parce que le scanner et les chandeliers 4H sont déjà disponibles pour ces actifs.</li>
+      <li>Capital fictif de 500 €, risque visé de 1 % du capital par trade, une position maximum par crypto, stop, objectif facultatif et sortie après une durée maximale.</li>
+      <li>Frais et glissement simulés à 0,15 % aller-retour ; le financement perpétuel et l’exécution réelle ne sont pas reproduits par le portefeuille IA.</li>
+      <li>Les prix sont affichés en USDT et la comptabilité du portefeuille en euros fictifs : la conversion EUR/USDT n’est pas simulée.</li>
+      <li>L’analyse de cette première version repose sur les faits techniques fournis au modèle ; la recherche Web est désactivée pour réduire les coûts et éviter de présenter des actualités non vérifiées.</li>
+      <li>La simulation est expérimentale. Un petit historique ou une bonne performance récente ne prouvent pas que la stratégie restera rentable.</li>
     </ul>
   </details>
 </div>
