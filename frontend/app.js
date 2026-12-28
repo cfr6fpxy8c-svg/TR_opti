@@ -829,6 +829,54 @@ function renderAI() {
     $("ai-market-watch-empty").textContent = "Graphiques de marché indisponibles pour le moment.";
   }
 
+  const paramPf = current && d.parameterPortfolio && typeof d.parameterPortfolio === "object"
+    ? d.parameterPortfolio : null;
+  const paramStats = paramPf?.stats || {};
+  const paramInitial = Number(paramPf?.startCapital ?? 500);
+  const paramEquity = Number(paramStats.equityMarked ?? paramPf?.equity ?? paramInitial);
+  const paramReturn = Number(paramStats.returnPct ?? 0);
+  const paramTrades = Number(paramStats.trades ?? asList(paramPf?.trades).length);
+  $("ai-param-equity").textContent = paramPf ? fmtEur(paramEquity) : "—";
+  $("ai-param-equity-sub").textContent = paramPf
+    ? "départ " + fmtEur(paramInitial) + " · " + Number(paramStats.openPositions || 0) + " position(s) ouverte(s)"
+    : "en attente du test";
+  $("ai-param-return").textContent = paramPf ? fmtSigned(paramReturn, 2, " %") : "—";
+  $("ai-param-return").className = "stat-value " + (paramPf ? (paramReturn >= 0 ? "dir-l" : "dir-s") : "");
+  $("ai-param-return-sub").textContent = paramPf ? fmtEur(paramEquity - paramInitial) + " net latent inclus" : "aucun résultat";
+  $("ai-param-dd").textContent = paramPf ? fmtSigned(-Number(paramStats.maxDrawdownPct || 0), 2, " %") : "—";
+  $("ai-param-dd-sub").textContent = paramPf
+    ? Number(paramStats.skipped || 0) + " entrée(s) ignorée(s) pour limites/données"
+    : "depuis le démarrage du test prospectif";
+  $("ai-param-trades").textContent = paramPf ? String(paramTrades) : "—";
+  $("ai-param-trades-sub").textContent = paramPf
+    ? Number(paramStats.wins || 0) + " gagnant(s) · " +
+      (paramStats.winRate == null ? "taux non disponible" : Math.round(Number(paramStats.winRate) * 100) + " %")
+    : "—";
+  const applied = paramPf?.currentParams;
+  $("ai-param-applied").textContent = applied
+    ? "Derniers paramètres appliqués : canal " + applied.channelBars + " · trailing " + applied.trailBars +
+      " · stop " + applied.stopAtr + " ATR · EMA BTC " + applied.trendEma +
+      " · volume " + applied.volumeLookback + "/" + applied.volumeMultiple + "x · funding " + applied.maxFundingRate
+    : "Paramètres appliqués : —";
+  const next = last?.strategyProposal;
+  $("ai-param-next").textContent = next?.parameters
+    ? "Prochaine bougie : régime " + next.regime + " (confiance modèle " + next.confidence +
+      " %) · canal " + next.parameters.channelBars + " · trailing " + next.parameters.trailBars +
+      " · stop " + next.parameters.stopAtr + " ATR · EMA BTC " + next.parameters.trendEma +
+      " · volume " + next.parameters.volumeLookback + "/" + next.parameters.volumeMultiple +
+      "x · funding " + next.parameters.maxFundingRate + ". " + (next.reason || "")
+    : "Aucune proposition de paramètres validée pour la prochaine bougie.";
+  const comparison = paramPf?.comparison;
+  $("ai-param-comparison").textContent = comparison
+    ? "Comparaison à périmètre égal depuis le même départ : IA " +
+      fmtSigned(Number(comparison.adaptiveReturnPct || 0), 2, " %") + " (" + Number(comparison.adaptiveTrades || 0) +
+      " trades) · référence " + fmtSigned(Number(comparison.referenceReturnPct || 0), 2, " %") + " (" +
+      Number(comparison.referenceTrades || 0) + " trades) · écart IA–référence " +
+      fmtSigned(Number(comparison.returnDeltaPct || 0), 2, " points") + " · drawdown " +
+      Number(comparison.adaptiveMaxDrawdownPct || 0).toFixed(2) + " % / " +
+      Number(comparison.referenceMaxDrawdownPct || 0).toFixed(2) + " %."
+    : "Comparaison prospective avec la stratégie de référence : en attente d'une bougie analysée.";
+    
   $("ai-macro").textContent = last?.macro || (current ? "Aucune analyse enregistrée dans cette version." : "Aucune analyse actuelle à afficher.");
 
   const assetViews = last?.assets && typeof last.assets === "object" ? Object.entries(last.assets) : [];

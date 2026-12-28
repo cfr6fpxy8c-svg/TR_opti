@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -88,7 +89,9 @@ DEFAULTS: dict[str, Any] = {
     },
     "aiAnalyst": {
         "enabled": False, "model": "gemini-3.5-flash", "location": "global", "horizonHours": 24,
-        "maxDelayMinutes": 90, "maxAttemptsPerBar": 3, "timeoutSeconds": 150, "maxOutputTokens": 8192,
+        "maxDelayMinutes": 90, "maxAttemptsPerBar": 3, "timeoutSeconds": 150, "maxOutputTokens": 2048,
+        "maxInputBytesPerCall": 18000, "budgetMonthlyUsd": 4.0, "maxCallsPerMonth": 200,
+        "reservedCostPerCallUsd": 0.02, "inputPricePerMillionUsd": 0.54, "outputPricePerMillionUsd": 4.5,
     },
     "trendCombo": {
         "enabled": False, "aiEnabled": False, "startCapital": 500.0, "risk4hPct": 1.0, "risk1hPct": 0.5,
@@ -274,9 +277,30 @@ class Config:
         if not isinstance(h, int) or h % 4 or not 4 <= h <= 168:
             errors.append("aiAnalyst.horizonHours must be a multiple of 4 within 4..168")
         for key, low, high in (("maxDelayMinutes", 5, 240), ("maxAttemptsPerBar", 1, 10),
-                               ("timeoutSeconds", 10, 300), ("maxOutputTokens", 512, 65536)):
+                               ("timeoutSeconds", 10, 300), ("maxOutputTokens", 512, 2048),
+                               ("maxInputBytesPerCall", 1024, 18000), ("maxCallsPerMonth", 1, 1000)):
             if not isinstance(a.get(key), int) or not low <= a[key] <= high:
                 errors.append(f"aiAnalyst.{key} must be an integer within {low}..{high}")
+        numeric_limits = (
+            ("budgetMonthlyUsd", 0.01), ("reservedCostPerCallUsd", 0.001),
+            ("inputPricePerMillionUsd", 0.0), ("outputPricePerMillionUsd", 0.0),
+        )
+        for key, low in numeric_limits:
+            value = a.get(key)
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(float(value)) or not low <= value <= 1000:
+                errors.append(f"aiAnalyst.{key} must be a finite non-negative budget value")
+        if all(isinstance(a.get(k), (int, float)) and not isinstance(a.get(k), bool)
+               for k in ("maxInputBytesPerCall", "maxOutputTokens", "inputPricePerMillionUsd", "outputPricePerMillionUsd", "reservedCostPerCallUsd")):
+            worst_case = (
+                a["maxInputBytesPerCall"] * a["inputPricePerMillionUsd"]
+                + a["maxOutputTokens"] * a["outputPricePerMillionUsd"]
+            ) / 1_000_000
+            if a["reservedCostPerCallUsd"] + 1e-9 < worst_case:
+                errors.append("aiAnalyst.reservedCostPerCallUsd is below its conservative worst-case input/output cost")
+        if (isinstance(a.get("budgetMonthlyUsd"), (int, float))
+                and isinstance(a.get("reservedCostPerCallUsd"), (int, float))
+                and a["reservedCostPerCallUsd"] > a["budgetMonthlyUsd"]):
+            errors.append("aiAnalyst.reservedCostPerCallUsd must not exceed budgetMonthlyUsd")
         return errors
 
     def _validate_trend4h(self) -> list[str]:

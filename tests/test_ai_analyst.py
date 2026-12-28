@@ -34,10 +34,16 @@ def answer(view, grounding=None):
             "usageMetadata": {"totalTokenCount": 1234}, "modelVersion": "gemini-test"}
 
 
-GOOD = {"macro": "Fed calme", "assets": {"AAAUSDT": {
-    "direction24h": "UP", "probUp24h": 64, "reason": "ETF en hausse", "risks": "CPI demain",
-    "breakout": {"decision": "GO", "probTarget": 41, "reason": "volume et news"},
-    "trade": {"action": "LONG", "conviction": 70, "stop": 146, "target": 160, "maxHoldHours": 48, "reason": "flux ETF"}}}}
+GOOD = {"macro": "Analyse technique uniquement.", "strategyProposal": {
+    "regime": "trend", "confidence": 64, "reason": "La volatilité soutient une fenêtre de cassure.",
+    "parameters": {"channelBars": 22, "trailBars": 10, "stopAtr": 2.0, "trendEma": 200,
+                   "volumeLookback": 20, "volumeMultiple": 1.8, "maxFundingRate": 0.0003}},
+    "assets": {"AAAUSDT": {
+    "direction24h": "UP", "probUp24h": 64, "reason": "Clôtures et momentum techniques.",
+    "risks": "Volatilité accrue.",
+    "breakout": {"decision": "GO", "probTarget": 41, "reason": "Cassure à confirmer par le volume."},
+    "trade": {"action": "LONG", "conviction": 70, "stop": 146, "target": 160, "maxHoldHours": 48,
+              "reason": "Structure technique haussière."}}}}
 
 
 def test_facts_carry_our_numbers_but_not_the_filter_verdict(trend):
@@ -122,10 +128,55 @@ def test_run_calls_the_model_once_per_close_and_records_sources(stores):
     assert len(calls) == 1 and again["lastRun"]["status"] == "up-to-date"
     (a,) = first["analyses"]
     assert a["assets"]["AAAUSDT"]["breakout"]["decision"] == "GO"
+    assert a["strategyProposal"]["parameters"]["channelBars"] == 22
+    assert a["strategyProposal"]["effectiveForBarClose"] == BAR + H4
     assert a["queries"] == ["fed today"] and a["sources"] == [{"title": "A", "uri": "https://example.org/a"}]
     assert "tools" not in calls[0]
     assert "taken" not in calls[0]["contents"][0]["parts"][0]["text"]
     assert (stores / "front" / ai_analyst.FILE).read_bytes() == (stores / "data" / ai_analyst.FILE).read_bytes()
+
+
+def test_parameter_proposal_is_validated_and_returned(trend):
+    facts = ai_analyst.build_facts(trend, BAR)
+    view = ai_analyst.parse_view(json.dumps(GOOD), facts)
+    assert view["strategyProposal"]["parameters"]["channelBars"] == 22
+    assert view["strategyProposal"]["parameters"]["trendEma"] == 200
+    invalid = json.loads(json.dumps(GOOD))
+    invalid["strategyProposal"]["parameters"]["stopAtr"] = 20
+    view = ai_analyst.parse_view(json.dumps(invalid), facts)
+    assert view["strategyProposal"] is None
+
+
+def test_budget_guard_accounts_for_estimate_and_worst_case():
+    budget = {
+        "calls": 0, "maxCallsPerMonth": 200, "reservedUsd": 0.0, "estimatedUsd": 3.99,
+        "reservedCostPerCallUsd": 0.02, "limitUsd": 4.0,
+        "maxInputBytesPerCall": 18000, "maxOutputTokens": 2048,
+        "inputPricePerMillionUsd": 0.54, "outputPricePerMillionUsd": 4.5,
+    }
+    assert ai_analyst._worst_case_call_cost(budget) == pytest.approx(0.018936)
+    assert not ai_analyst._budget_available(budget)
+    budget.update(estimatedUsd=0.0, reservedCostPerCallUsd=0.018)
+    assert not ai_analyst._budget_available(budget)
+    budget["reservedCostPerCallUsd"] = 0.02
+    assert ai_analyst._budget_available(budget)
+
+
+def test_prompt_byte_limit_blocks_provider_call(stores):
+    def post(*_):
+        raise AssertionError("oversized prompt must be rejected before Vertex")
+
+    cfg = Config({"aiAnalyst": {
+        "enabled": True, "model": "gemini-3.5-flash-lite", "location": "global",
+        "maxDelayMinutes": 120, "maxAttemptsPerBar": 1, "maxCallsPerMonth": 200,
+        "reservedCostPerCallUsd": 0.02, "budgetMonthlyUsd": 4.0,
+        "maxInputBytesPerCall": 1024, "maxOutputTokens": 2048,
+    }})
+    # The current fixture fits the standard cap but deliberately exceeds this tiny test cap.
+    st = ai_analyst.run(cfg, BAR + 60_000, log=lambda *_: None, post=post, env=ENV)
+    assert st["lastRun"]["status"] == "error"
+    assert "prompt too large" in st["lastRun"]["error"]
+    assert st["budget"]["calls"] == 1
 
 
 def test_run_blocks_vertex_when_monthly_reservation_limit_is_reached(stores):
