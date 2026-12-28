@@ -23,7 +23,7 @@ def main() -> int:
     files = ["signals.json", "performance.json", "system-status.json",
              "market-snapshots.json", "latest-chart.json", "universe-snapshot.json",
              "trend4h-paper.json", "ai-analyst.json", "trend-combo-paper.json", "ai-combo.json",
-             "trend-opti-paper.json", "trend-opti-atr15-paper.json", "execution-testnet.json"]
+             "trend-opti-paper.json", "trend-opti-atr15-paper.json", "execution-testnet.json", "carm.json"]
     payloads: dict[str, object] = {}
     for name in files:
         path = data / name
@@ -94,6 +94,23 @@ def main() -> int:
             errors.append(f"{name}: book4h and book1h must be objects")
         elif combo.get("version"):
             print(f"{name}: equity {combo.get('stats', {}).get('equityMarked')}")
+
+    if "carm.json" in payloads:
+        carm = payloads["carm.json"]
+        if not isinstance(carm, dict) or carm.get("version") != 1:
+            errors.append("carm.json: expected version 1 object")
+        elif not isinstance(carm.get("predictions", []), list) or not isinstance(carm.get("report", {}), dict):
+            errors.append("carm.json: report/predictions have invalid shape")
+        else:
+            budget = carm.get("budget", {})
+            if budget:
+                requests = budget.get("requests", 0)
+                reserved = budget.get("reservedUsd", 0.0)
+                if not isinstance(requests, int) or requests < 0 or requests > 100:
+                    errors.append("carm.json: monthly model call cap exceeded")
+                if not isinstance(reserved, (int, float)) or reserved < 0 or reserved > 4.0:
+                    errors.append("carm.json: monthly request reservation cap exceeded")
+            print(f"carm.json: shadow report, {len(carm.get('predictions', []))} predictions")
 
     if "execution-testnet.json" in payloads:
         ex = payloads["execution-testnet.json"]
