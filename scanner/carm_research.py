@@ -252,6 +252,10 @@ def run(state, signals, env=None, now_ms=None, post=None):
     if not ok:
         result.update(status="budget-blocked", detail=reason, budget=dict(budget))
         return result
+    # Persist the reservation before any paid network request. A workflow crash or timeout
+    # must not reset the local budget on the next attempt.
+    state["budget"] = carm._budget_state(state, now)
+    persist.write_data_file(carm.FILE, state)
     try:
         response = (post or _post)(project, token, prompt)
         hypotheses = _validate(response["result"], previous)
