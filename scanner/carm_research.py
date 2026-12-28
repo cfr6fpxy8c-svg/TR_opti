@@ -11,7 +11,7 @@ import math
 import os
 import re
 import shutil
-import subprocess
+import subprocess  # nosec B404 -- git is invoked with fixed argument arrays, never through a shell
 import time
 import urllib.error
 import urllib.request
@@ -244,7 +244,7 @@ def _commit_reservation(env, now):
         proc = subprocess.run(
             [executable, *args], cwd=persist.repo_root(), capture_output=True, text=True,
             env=env_override, timeout=60,
-        )
+        )  # nosec B603 -- fixed git executable, fixed argument array, no shell
         if check and proc.returncode != 0:
             raise ValueError("git reservation operation failed (exit {})".format(proc.returncode))
         return proc
