@@ -12,14 +12,17 @@ Déterminer si une couche IA améliore **l'espérance nette des décisions de tr
 - [02 — Cas d'usage et stratégies IA candidates](02-STRATEGIES.md)
 - [03 — Protocole expérimental et critères de décision](03-PROTOCOLE-VALIDATION.md)
 - [04 — Architecture cible et budget de coûts](04-COUTS-ET-ARCHITECTURE.md)
+- [05 — État de l'art du marché et recherche](05-ETAT-DE-LART-MARCHE.md)
+- [06 — Spécification expérimentale CARM](06-STRATEGIE-CARM.md)
 
 ## Décision proposée
 
-1. **Ne pas réactiver l'ancien mode tel quel.** Il exécute une recherche web et demande au LLM plusieurs prévisions, décisions de cassure et un portefeuille papier indépendant à chaque analyse.
-2. **Priorité : filtre IA étroit sur un signal déterministe**, déclenché par un événement précis, avec une réponse structurée et un coût plafonné.
-3. **Piste macro / Polairyx :** interroger le modèle uniquement autour d'un événement qui peut changer le contexte d'un signal et à condition de disposer de données horodatées « telles que connues à l'époque ».
-4. **Après branchement du moteur :** comparer le filtre au même signal sans IA ; la décision finale reste déterministe.
-5. **Machine learning numérique :** tester séparément, dès que les labels et résultats nets sont suffisamment nombreux. Pour des variables déjà numériques, un modèle tabulaire est probablement plus adapté et moins coûteux qu'un LLM par trade.
+1. **Priorité recherche : CARM — Context-Aware Risk Meta-labeler**, combiné à une boucle LLM de recherche factorielle hors ligne. Voir les documents 05 et 06.
+2. **Ne pas réactiver l'ancien mode tel quel.** Il exécute une recherche web et demande au LLM plusieurs prévisions, décisions de cassure et un portefeuille papier indépendant à chaque analyse.
+3. **Runtime : modèle numérique léger pour filtrer les candidats déjà produits** ; LLM uniquement pour traiter un événement textuel précis, avec une réponse structurée et un coût plafonné.
+4. **Piste macro / Polairyx :** interroger le modèle uniquement autour d'un événement qui peut changer le contexte d'un signal et à condition de disposer de données horodatées « telles que connues à l'époque ».
+5. **Après branchement du moteur :** comparer le filtre au même signal sans IA ; la décision finale reste déterministe.
+6. **Boucle de recherche LLM hors ligne :** générer des hypothèses dans une grammaire limitée, puis laisser le moteur déterministe accepter ou rejeter chaque candidat. Pour des variables déjà numériques, un modèle tabulaire est plus adapté et moins coûteux qu'un LLM par trade.
 
 ## Règles inviolables
 
