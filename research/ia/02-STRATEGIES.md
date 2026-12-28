@@ -5,6 +5,17 @@ Statut général : hypothèses à valider après branchement du moteur ; aucun b
 
 ## Principe de choix
 
+## IA-00 — CARM : meta-labeler contextuel des signaux existants
+
+**Priorité : P0 pour la recherche après branchement du moteur.**  
+**Statut : hypothèse architecturale à tester, pas une stratégie approuvée.**
+
+Le rapport [05 — État de l'art](05-ETAT-DE-LART-MARCHE.md) compare les approches du marché et les travaux récents. La recommandation est de **ne pas demander au LLM une décision de trading complète**. Le moteur existant détermine côté, entrée, stop et sortie ; un modèle tabulaire apprend à estimer l'espérance en R net de ce candidat. Un LLM n'est appelé qu'en présence d'un événement textuel pertinent et horodaté, ou hors ligne pour proposer des facteurs.
+
+Ce modèle secondaire prend ou passe un signal déjà formé. Les hard gates de qualité des données, liquidité, coût, levier, risque et état de l'exchange restent absolus ; l'IA ne les contourne jamais. Aucun LLM ne choisit de taille, de stop ou de cible.
+
+La spécification détaillée est [06 — CARM](06-STRATEGIE-CARM.md). C'est la première candidate à soumettre à une comparaison « baseline vs modèle numérique vs modèle numérique + caractéristiques événementielles ». Aucun backtest IA nouveau n'a été exécuté.
+
 Le LLM est justifié quand la tâche a une composante non structurée (texte de publication, annonce, événement, contradiction entre sources) que les indicateurs classiques ne capturent pas aisément. Pour les nombres OHLCV, RSI, volume, funding, spread ou rendement historique, privilégier les calculs déterministes et, lorsque les données le permettent, un modèle statistique numérique. Éviter de payer un LLM pour refaire des calculs déterministes.
 
 ## IA-01 — Filtre de risque contextuel sur un signal existant
