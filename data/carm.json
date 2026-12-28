@@ -1,7 +1,7 @@
 {
   "version": 1,
   "startedAt": 1798462893860,
-  "generatedAt": 1798474585016,
+  "generatedAt": 1798475515124,
   "engine": "CARM-local-online-v1",
   "status": "shadow",
   "report": {
@@ -9,19 +9,19 @@
     "minimumTrainingSamples": 50,
     "featureCount": 33,
     "signalsSeen": 441,
-    "resolvedWithNetOutcome": 92,
+    "resolvedWithNetOutcome": 93,
     "signalsWithWalkForwardPrediction": 162,
-    "evaluableOutOfSampleTrades": 42,
+    "evaluableOutOfSampleTrades": 43,
     "baseline": {
-      "trades": 42,
+      "trades": 43,
       "wins": 16,
-      "winRate": 0.381,
-      "expectancyNetR": -0.0046,
-      "profitFactorNet": 0.9931,
-      "maxDrawdownR": 11.8324,
-      "brierScore": 0.2608,
-      "absoluteCalibrationGap": 0.0161,
-      "expectedNetRMeanAbsoluteError": 1.3554
+      "winRate": 0.3721,
+      "expectancyNetR": -0.0298,
+      "profitFactorNet": 0.9563,
+      "maxDrawdownR": 12.9207,
+      "brierScore": 0.255,
+      "absoluteCalibrationGap": 0.0129,
+      "expectedNetRMeanAbsoluteError": 1.3314
     },
     "carmShadowFilter": {
       "trades": 24,
@@ -34,12 +34,12 @@
       "absoluteCalibrationGap": 0.1361,
       "expectedNetRMeanAbsoluteError": 1.5048
     },
-    "vetoedOutOfSampleTrades": 18,
+    "vetoedOutOfSampleTrades": 19,
     "vetoedWinners": 7,
-    "vetoedLosers": 11,
-    "vetoedNetR": -0.4933,
+    "vetoedLosers": 12,
+    "vetoedNetR": -1.5816,
     "retainedOutOfSampleTrades": 24,
-    "retentionRate": 0.5714,
+    "retentionRate": 0.5581,
     "note": "Shadow only: VETO is measured counterfactually; no historical or live signal is changed. Only resolved labels with rMultipleNet and closedAt are used."
   },
   "predictions": [
@@ -5951,14 +5951,16 @@
       "signalId": "SIG-df1d656af01cb33b863a",
       "symbol": "BTCUSDT",
       "generatedAt": 1798464733819,
-      "statusAtReport": "TRIGGERED",
+      "statusAtReport": "LOSS",
       "trainingSamples": 92,
       "trainingPositive": 31,
       "trainingNegative": 61,
       "ready": true,
       "expectedNetR": -1.4105,
       "pNetPositive": 0.1208,
-      "decision": "VETO"
+      "decision": "VETO",
+      "netR": -1.0883,
+      "closedAt": 1798475399999
     }
   ],
   "research": [],
