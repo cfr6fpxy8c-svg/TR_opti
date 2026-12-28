@@ -134,3 +134,22 @@ def test_model_call_is_not_attempted_when_credentials_missing():
     result = carm_research.run(state, rows, env={}, now_ms=T0, post=forbidden)
     assert result["status"] == "not-configured"
     assert state.get("budgetLedger", {}) == {}
+
+
+def test_invalid_budget_ledger_fails_closed():
+    state = {
+        "version": 1,
+        "research": [],
+        "budgetLedger": {
+            "2023-11": {
+                "month": "2023-11",
+                "requests": True,
+                "reservedUsd": 0.0,
+                "estimatedUsd": 0.0,
+            }
+        },
+    }
+    ok, reason, budget = carm_research._reserve(state, T0)
+    assert ok is False
+    assert reason == "invalid-budget-ledger-calls"
+    assert budget["requests"] is True
