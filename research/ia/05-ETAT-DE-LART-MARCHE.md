@@ -32,7 +32,7 @@ L'hypothèse live à tester est donc un **meta-labeler contextuel des signaux ex
 
 Le cadre fait proposer à l'agent des hypothèses falsifiables et des recettes dans un DSL limité. Le moteur, lui, calcule les facteurs, impose les règles d'évaluation, garde les expériences négatives et scelle l'échantillon hors test. Sur un jeu quotidien crypto 2020–2025, les auteurs déclarent un portefeuille égal-pondéré long-short composé de facteurs ayant un Sharpe 1,55 en test hors échantillon et un rendement annualisé déclaré de 44,55 %, après un coût unidirectionnel de 5 points de base.
 
-**Le chiffre ne doit pas être transposé dans notre bot.** Il s'agit d'un préprint, de données quotidiennes CoinMarketCap et d'un portefeuille cross-sectionnel long-short. L'alpha est concentré dans les actifs plus petits et moins liquides ; la version pondérée par capitalisation performe mal. Dans leur tableau, le quintile long seul affiche encore un rendement annualisé négatif, alors que le long-short est positif. C'est très différent d'un signal directionnel BTC/ETH/XRP/BNB/SOL sur contrats perpétuels avec frais, funding, marge et contraintes de positionnement. La leçon utile est surtout la discipline de recherche : DSL contraint, trace des échecs, diversité des facteurs et séparation stricte entre découverte et test final.
+**Le chiffre ne doit pas être transposé dans notre bot.** Il s'agit d'un préprint, de données quotidiennes CoinMarketCap et d'un portefeuille cross-sectionnel long-short. L'alpha est concentré dans les actifs plus petits et moins liquides ; la version pondérée par capitalisation performe mal. Dans leur tableau, le quintile long seul affiche encore un rendement annualisé négatif, alors que le long-short est positif. La sensibilité aux coûts mérite un regard critique : le tableau de frais affiche un Sharpe qui descend à 0,57 avec un taux de frais de 0,1 %, puis à 0,46 avec 0,3 %, très loin du Sharpe 1,55 cité pour l'autre configuration. C'est très différent d'un signal directionnel BTC/ETH/XRP/BNB/SOL sur contrats perpétuels avec frais, funding, marge et contraintes de positionnement. La leçon utile est surtout la discipline de recherche : DSL contraint, trace des échecs, diversité des facteurs et séparation stricte entre découverte et test final.
 
 ### B. Écrire une règle une fois, plutôt que demander au LLM sa décision tous les jours
 
@@ -60,6 +60,15 @@ Dans leur benchmark de 800 tâches sur BTCUSDT 15 min, des implémentations qui 
 Le pipeline filtre un grand volume de textes avec un modèle de sentiment spécialisé, puis appelle Gemini uniquement sur les candidats dépassant un seuil ; les événements sont classés par nouveauté et pertinence contextuelle, avec des timestamps et des règles de marché. Les auteurs déclarent un backtest de 16 ans, mais reconnaissent que les coûts sont fixes, les coûts d'emprunt omis et le slippage variable en forte volatilité mal reproduit. Il faut prendre leurs résultats comme une preuve de concept méthodologique, pas comme une performance à attendre chez nous.
 
 **Application :** un modèle léger / filtre déterministe réduit le flux ; un LLM arbitre seulement les cas ambigus à forte importance.
+
+### F. Recherche de facteurs sensible au coût, pas seulement au rendement brut
+
+**Nagireddy, “Execution-Aware Alpha Mining: Teaching LLM Factor Agents to Account for Trading Costs” (SSRN, révision du 13 octobre 2026)**  
+[Préprint SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7498983)
+
+Dans cette étude, l'agent explore des facteurs actions dans un univers point-in-time et reçoit le feedback d'un moteur incluant spread et impact. La recherche qui ignore les coûts aboutit à un turnover annoncé de 36–103 % par jour et perd le capital dans les catégories étudiées malgré des Sharpe bruts positifs. Le feedback pénalisant les coûts réduit le turnover à 1,4–3,9 % dans la condition guidée. Seule la graine low-volatility devient rentable dans la description des auteurs, et une version lissée/rebalancée manuellement obtient des résultats comparables.
+
+C'est un working paper, pas une preuve que le LLM possède une capacité prédictive unique. Mais il soutient une règle de conception essentielle : **le coût net doit faire partie de l'objectif de recherche dès le premier essai**. Si une transformation simple faite sans LLM donne le même résultat, il faut garder la transformation simple.
 
 ### E. L'approche classique du meta-labeling
 
@@ -101,6 +110,7 @@ Le LLM est utilisé pour proposer et formaliser des combinaisons limitées de ce
 ## 5. Sources et dates
 
 - Huang et al., *From Hypotheses to Factors: Constrained LLM Agents in Cryptocurrency Markets*, arXiv:2604.26747, 29/04/2026 — [HTML](https://arxiv.org/html/2604.26747).
+- Nagireddy, *Execution-Aware Alpha Mining*, SSRN:7498983, révision 13/10/2026 — [page SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7498983).
 - Shen et al., *Writing Rules and Returns-Only Inputs for Better Evaluation of LLM Trading Agents in Financial Backtests across Three Markets*, arXiv:2612.17914, 11/12/2026 — [HTML](https://arxiv.org/html/2612.17914).
 - Wang et al., *MintEval*, arXiv:2610.03080, 02/10/2026 — [HTML](https://arxiv.org/html/2610.03080).
 - Stübinger & Wöhner, *Hybrid Sentiment Analysis in Financial Markets*, AI 2026, 7(4), 138, publication 13/04/2026 — [article](https://www.mdpi.com/2673-2688/7/4/138).
