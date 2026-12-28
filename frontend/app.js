@@ -745,6 +745,20 @@ function aiPositionCard(pos, params) {
   </article>`;
 }
 
+function aiMarketCard(sym, watch, view) {
+  const symbol = escapeHtml(sym || "—");
+  const price = Number(watch?.price);
+  const direction = { UP: "BIAIS HAUSSIER", DOWN: "BIAIS BAISSIER", NEUTRAL: "BIAIS NEUTRE" }[view?.direction] || "EN SURVEILLANCE";
+  const reason = view?.trade?.reason || view?.reason || "Aucune entrée validée par l’IA ; le capital reste en cash.";
+  return `<article class="sig-card">
+    <div class="sig-head"><span class="sig-symbol">${symbol}</span><span class="sig-dir">${direction}</span></div>
+    ${miniChart(watch, null, {}, true)}
+    <div class="setup-foot"><span>Cours indicatif</span><strong>${Number.isFinite(price) ? fmtPrice(price) + " USDT" : "—"}</strong></div>
+    <div class="setup-foot"><span>Décision IA</span><strong>Aucune position</strong></div>
+    <p class="setup-explanation">${escapeHtml(reason)}</p>
+  </article>`;
+}
+
 function renderAI() {
   const d = aiView.data;
   const current = Boolean(d && Number(d.version) === AI_STATE_VERSION);
@@ -802,6 +816,19 @@ function renderAI() {
 
   $("ai-positions-grid").innerHTML = current ? positions.map(p => aiPositionCard(p, state.trend?.params || {})).join("") : "";
   $("ai-open-empty").classList.toggle("hidden", !current || positions.length > 0);
+
+  const activeSymbols = new Set(positions.map(p => p.symbol));
+  const marketWatch = Object.entries(state.trend?.watch || {})
+    .filter(([sym, watch]) => watch && Array.isArray(watch.candles) && watch.candles.length >= 2 && !activeSymbols.has(sym));
+  $("ai-market-watch-grid").innerHTML = marketWatch
+    .map(([sym, watch]) => aiMarketCard(sym, watch, last?.assets?.[sym])).join("");
+  $("ai-market-watch-empty").classList.toggle("hidden", marketWatch.length > 0);
+  if (!marketWatch.length) {
+    $("ai-market-watch-empty").textContent = "Aucun autre actif à afficher pour le moment.";
+  } else {
+    $("ai-market-watch-empty").textContent = "Graphiques de marché indisponibles pour le moment.";
+  }
+
   $("ai-macro").textContent = last?.macro || (current ? "Aucune analyse enregistrée dans cette version." : "Aucune analyse actuelle à afficher.");
 
   const assetViews = last?.assets && typeof last.assets === "object" ? Object.entries(last.assets) : [];
