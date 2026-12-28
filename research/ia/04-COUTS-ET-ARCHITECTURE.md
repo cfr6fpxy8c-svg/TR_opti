@@ -91,3 +91,20 @@ Le LLM n'a pas accès à la clé de trading, à l'API d'ordre ni au mécanisme d
 - Les dépenses de Cloud Run, stockage, données, observabilité et opérations ne sont pas incluses.
 - Aucune augmentation de capital ni économie de coûts n'est garantie.
 - Le budget de 5 $/mois est un garde-fou de test proposé ; il ne signifie pas que le test pourra conclure avec si peu d'appels.
+
+
+## 7. Garde-fous opérationnels du prototype CARM
+
+La première implémentation ne déclenche aucun LLM pendant le scan régulier : le meta-labeler numérique est local et le rapport est recalculé en walk-forward. La recherche de facteurs Vertex AI ne peut être lancée que par un dispatch manuel explicitement activé.
+
+Pour cette recherche uniquement :
+- modèle fixe : `gemini-3.5-flash`, endpoint global ; l'appel ne contient aucun outil de grounding ou Google Search ;
+- prompt limité à 12 000 caractères, réponse limitée à 512 tokens ;
+- réservation avant requête de 0,04 USD, 100 appels maximum et 4,00 USD réservés maximum par mois UTC ;
+- un échec, un timeout ou une réponse invalide ne rend pas la réservation ;
+- le journal mensuel est persisté avant le réseau dans `data/carm.json`, puis publié avec le rapport ;
+- coût estimé calculé à partir de `usageMetadata` ; si les tokens manquent, estimation de repli prudente. Cette estimation n'est pas une facture.
+
+Le prix de référence vérifié le 28/12/2026 pour Gemini 3.5 Flash sur l'endpoint global est de 1,50 USD par million de tokens en entrée et 9 USD par million en sortie, raisonnement inclus. Le modèle a un identifiant officiel `gemini-3.5-flash`. Sources officielles : [page modèle](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash) et [tarification Google Cloud](https://cloud.google.com/model-garden/pricing). Les prix peuvent évoluer ; recalculer la réserve avant de changer de modèle ou de paramètres.
+
+La limite de 4 USD est un plafond de réservation interne aux appels de recherche CARM, pas un mécanisme de quota Google ni une garantie de facture maximale. Les autres composants et SKU du projet GCP ne sont pas inclus. Le contrôle final reste l'export Cloud Billing. Ne pas réactiver les anciens analystes Gemini dans le workflow : ils effectuaient des appels récurrents et du grounding, hors de ce compteur.
