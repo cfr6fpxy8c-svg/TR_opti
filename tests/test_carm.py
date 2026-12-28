@@ -183,3 +183,23 @@ def test_paid_research_is_blocked_if_remote_budget_reservation_fails(monkeypatch
     assert writes
     assert state["budget"]["requests"] == 1
     assert state["budget"]["reservedUsd"] == 0.04
+
+  
+def test_estimated_cost_guard_stops_before_five_dollar_target():
+    state = {
+        "version": 1,
+        "research": [],
+        "budgetLedger": {
+            "2023-11": {
+                "month": "2023-11",
+                "requests": 10,
+                "reservedUsd": 0.4,
+                "estimatedUsd": 4.0,
+            }
+        },
+    }
+    ok, reason, budget = carm_research._reserve(state, T0)
+    assert ok is False
+    assert reason == "monthly-estimated-cost-cap"
+    assert budget["requests"] == 10
+    assert budget["reservedUsd"] == 0.4
