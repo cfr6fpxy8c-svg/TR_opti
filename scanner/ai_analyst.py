@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.request
 
-from . import persist, trend4h
+from . import ai_parameter_lab, persist, trend4h
 from .config import Config
 from .indicators import atr, ema, last_valid, rsi
 from .network_security import NoRedirects
@@ -43,9 +43,17 @@ MAX_PORTFOLIO_TRADES = 2000
 SYSTEM = """You are an independent quantitative crypto trader managing a paper portfolio alongside a rules-based 4H trend scanner.
 Current time: {now} UTC. The 4H candle closing at {bar} UTC has just closed.
 Use ONLY the technical facts passed in the JSON: closed 4H OHLC candles, ATR, EMAs, RSI, channel levels, volume and funding. This input does NOT contain verified current news, ETF flows, order-book data or macro releases. Do not invent such facts or imply you searched for them. The macro field must clearly state that this is technical-only analysis.
-The system's breakout trade enters at the next 4H open in the breakout direction, uses an initial stop 2 x ATR(14) away, and exits when a 4H candle closes beyond the opposite 10-candle channel. You also run YOUR OWN independent paper portfolio: for each asset, decide whether YOU would open a trade now. It is entered at the first 4H candle open after your answer (the price may move before entry, and the trade is cancelled if that open is already beyond its stop or target), risks 1% of capital and models 0.15% round-trip costs. It exits at your stop, your target or after maxHoldHours. The stop must be on the correct side, {min_atr}-{max_atr} x ATR from the current close. Choose NONE when no edge is evident; not trading is often the best decision. If an open position on an asset is listed in the facts, do not open another position on that asset.
+The system's reference breakout trade enters at the next 4H open in the breakout direction, uses an initial stop 2 x ATR(14), and exits when a 4H candle closes beyond the opposite 10-candle channel. You also run YOUR OWN independent discretionary paper portfolio, with the same 1% risk and 0.15% round-trip costs.
+In addition, propose ONE set of strategy parameters for the NEXT 4H candle, for a separate forward-only paper experiment. This is not a request to simply say GO/NO_GO: you may adapt the channel length, trailing exit, ATR stop, BTC trend EMA, volume lookback/threshold and funding threshold to the technical regime. Use the reference results and the adaptive portfolio's closed-trade results as feedback, but do not claim that a small sample proves an edge. Prefer robust, explainable changes; keeping some or all parameters at baseline is valid when evidence is weak. Your parameter proposal is applied only to the next candle, never retroactively.
+Allowed parameter bounds: channelBars integer 10-40; trailBars integer 4-30 and no greater than channelBars; stopAtr 1.0-3.0; trendEma exactly one of [100,150,175,200,250,300]; volumeLookback exactly one of [10,15,20,30,40]; volumeMultiple 0.8-2.5; maxFundingRate 0.0001-0.0006. These knobs are the only ones you may change. NEVER change riskPct (1%), maxPositions, maxLeverage, startCapital, taker fees or slippage. If market facts are incomplete, use regime "uncertain" and prefer baseline parameters. Regime labels: trend, range, high_volatility, uncertain.
+You also run YOUR OWN independent paper portfolio with discretionary LONG/SHORT/NONE decisions for each asset. The trade enters at the first 4H candle open after your answer (cancel if the open is beyond its stop or target), risks 1% of capital and models 0.15% round-trip costs. It exits at its stop, target or maxHoldHours. The stop must be on the correct side, {min_atr}-{max_atr} x ATR from the current close. Choose NONE when no edge is evident. If an open position on an asset is listed in the facts, do not open another position on that asset.
 Return ONLY one JSON object, without markdown, with this schema:
 {{"macro": "<= 200 chars in French, technical-only disclosure; do not invent news",
+  "strategyProposal": {{"regime": "trend" | "range" | "high_volatility" | "uncertain", "confidence": integer 0-100,
+    "reason": "<= 400 chars in French", "parameters": {{"channelBars": integer 10-40, "trailBars": integer 4-30 and <= channelBars,
+      "stopAtr": number 1.0-3.0, "trendEma": 100 | 150 | 175 | 200 | 250 | 300,
+      "volumeLookback": 10 | 15 | 20 | 30 | 40, "volumeMultiple": number 0.8-2.5,
+      "maxFundingRate": number 0.0001-0.0006}}}},
   "assets": {{"<SYMBOL>": {{"direction24h": "UP" | "DOWN" | "NEUTRAL", "probUp24h": integer 0-100,
      "reason": "<= 400 chars in French: explain only using technical facts", "risks": "<= 200 chars in French",
      "breakout": null | {{"decision": "GO" | "NO_GO", "probTarget": integer 0-100, "reason": "<= 300 chars in French"}},
@@ -86,7 +94,7 @@ def _num(value) -> float | None:
     return float(value)
 
 
-def build_facts(trend: dict, bar_close: int, portfolio: dict | None = None) -> dict:
+def build_facts(trend: dict, bar_close: int, portfolio: dict | None = None, parameter_portfolio: dict | None = None) -> dict:
     """Our numbers at that close -- deliberately without the filters' take / reject verdict."""
     params = trend.get("params") or {}
     watch = trend.get("watch") or {}
@@ -128,8 +136,13 @@ def build_facts(trend: dict, bar_close: int, portfolio: dict | None = None) -> d
             assets[sym]["yourOpenPosition"] = {"side": p["side"], "entry": p["entryPrice"], "stop": p["stop"],
                                                 "target": p.get("target"), "exitByUtc": _iso(p["exitBy"])}
         if btc is None and w.get("trendEma"):
-            btc = {"symbol": params.get("trendSymbol"), "close": w.get("trendClose"), "ema200_4h": w["trendEma"]}
-    return {"barCloseUtc": _iso(bar_close), "assets": assets, "trend": btc}
+            btc = {"symbol": params.get("trendSymbol"), "close": w.get("trendClose"), "ema200_4h": w["trendEma"],
+                   "emaCandidates4h": w.get("trendEmaCandidates") or {}}
+    return {
+        "barCloseUtc": _iso(bar_close), "assets": assets, "trend": btc,
+        "strategyBaseline": ai_parameter_lab.baseline_parameters(trend),
+        "parameterExperiment": ai_parameter_lab.experiment_context(parameter_portfolio, trend),
+    }
 
 
 def _trade_view(t, fact: dict) -> dict | None:
@@ -184,7 +197,8 @@ def parse_view(text: str, facts: dict) -> dict:
         assets[sym] = entry
     if not assets:
         raise AnalystError("no valid asset view in the answer")
-    return {"macro": _text(raw.get("macro"), 300), "assets": assets}
+    proposal = ai_parameter_lab.parse_proposal(raw.get("strategyProposal"), facts.get("strategyBaseline"))
+    return {"macro": _text(raw.get("macro"), 300), "strategyProposal": proposal, "assets": assets}
 
 
 def _grounding(candidate: dict) -> tuple[list, list, dict]:
@@ -220,14 +234,19 @@ def _post(url: str, token: str, body: dict, timeout: float) -> dict:
 
 
 def analyse(p: dict, trend: dict, bar_close: int, now: int, project: str, token: str, post=None,
-            portfolio: dict | None = None) -> dict:
-    facts = build_facts(trend, bar_close, portfolio)
+            portfolio: dict | None = None, parameter_portfolio: dict | None = None) -> dict:
+    facts = build_facts(trend, bar_close, portfolio, parameter_portfolio)
     if not facts["assets"]:
         raise AnalystError("no market facts for this close")
     system = SYSTEM.format(now=_iso(now), bar=_iso(bar_close), min_atr=MIN_STOP_ATR, max_atr=MAX_STOP_ATR)
+    user_text = "Faits du système (JSON) :\n" + json.dumps(facts, separators=(",", ":"), ensure_ascii=False)
+    prompt_bytes = len((system + "\n" + user_text).encode("utf-8"))
+    max_input_bytes = int(p.get("maxInputBytesPerCall", 18000))
+    if prompt_bytes > max_input_bytes:
+        raise AnalystError(f"prompt too large for budget guard: {prompt_bytes} bytes > {max_input_bytes}")
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": "Faits du système (JSON) :\n" + json.dumps(facts)}]}],
+        "contents": [{"role": "user", "parts": [{"text": user_text}]}],
         "generationConfig": {"maxOutputTokens": int(p["maxOutputTokens"])},
     }
     started = time.monotonic()
@@ -245,8 +264,8 @@ def analyse(p: dict, trend: dict, bar_close: int, now: int, project: str, token:
     return {
         "barClose": bar_close, "requestedAt": now, "analyzedAt": received, "model": p["model"],
         "modelVersion": _text(response.get("modelVersion"), 80), "horizonHours": int(p["horizonHours"]),
-        "macro": view["macro"], "assets": view["assets"], "queries": queries, "sources": sources,
-        "grounding": grounding,
+        "macro": view["macro"], "strategyProposal": view["strategyProposal"], "assets": view["assets"],
+        "queries": queries, "sources": sources, "grounding": grounding,
         "usage": {k: int(usage[k]) for k in ("promptTokenCount", "candidatesTokenCount", "totalTokenCount")
                   if isinstance(usage.get(k), int)},
     }
@@ -377,6 +396,8 @@ def _monthly_budget(ai: dict, p: dict, now: int) -> dict:
     budget["limitUsd"] = max(0.0, float(p.get("budgetMonthlyUsd", 4.0)))
     budget["inputPricePerMillionUsd"] = max(0.0, float(p.get("inputPricePerMillionUsd", 0.54)))
     budget["outputPricePerMillionUsd"] = max(0.0, float(p.get("outputPricePerMillionUsd", 4.50)))
+    budget["maxInputBytesPerCall"] = max(0, int(p.get("maxInputBytesPerCall", 18000)))
+    budget["maxOutputTokens"] = max(0, int(p.get("maxOutputTokens", 2048)))
     budget["calls"] = max(0, int(budget.get("calls", 0)))
     budget["reservedUsd"] = max(0.0, float(budget.get("reservedUsd", 0.0)))
     budget["estimatedUsd"] = max(0.0, float(budget.get("estimatedUsd", 0.0)))
@@ -384,11 +405,22 @@ def _monthly_budget(ai: dict, p: dict, now: int) -> dict:
     return budget
 
 
+def _worst_case_call_cost(budget: dict) -> float:
+    # Conservative: each UTF-8 input byte is budgeted as one input token.
+    input_cost = int(budget.get("maxInputBytesPerCall", 18000)) * float(budget.get("inputPricePerMillionUsd", 0.54))
+    output_cost = int(budget.get("maxOutputTokens", 2048)) * float(budget.get("outputPricePerMillionUsd", 4.50))
+    return (input_cost + output_cost) / 1_000_000
+
+
 def _budget_available(budget: dict) -> bool:
+    reserve = float(budget.get("reservedCostPerCallUsd", 0.02))
+    limit = float(budget.get("limitUsd", 4.0))
+    worst_case = _worst_case_call_cost(budget)
     return (
         int(budget.get("calls", 0)) < int(budget.get("maxCallsPerMonth", 200))
-        and float(budget.get("reservedUsd", 0.0)) + float(budget.get("reservedCostPerCallUsd", 0.02))
-        <= float(budget.get("limitUsd", 4.0)) + 1e-9
+        and reserve + 1e-9 >= worst_case
+        and float(budget.get("reservedUsd", 0.0)) + reserve <= limit + 1e-9
+        and float(budget.get("estimatedUsd", 0.0)) + reserve <= limit + 1e-9
     )
 
 
@@ -424,6 +456,8 @@ def stats(ai: dict) -> dict:
                       for ours in ("taken", "rejected") for dec in ("GO", "NO_GO")},
         "byDecision": {dec: _group([b for b in breakouts if b["decision"] == dec]) for dec in ("GO", "NO_GO")},
         "portfolio": _portfolio_stats(ai["portfolio"]) if isinstance(ai.get("portfolio"), dict) else None,
+        "parameterPortfolio": ai_parameter_lab._portfolio_stats(ai["parameterPortfolio"])
+            if isinstance(ai.get("parameterPortfolio"), dict) else None,
     }
 
 
@@ -450,6 +484,12 @@ def run(cfg: Config, now_ms: int | None = None, log=print, post=None, env=None) 
         ai = {"version": STATE_VERSION, "startedAt": now, "analyses": [], "attempts": {}}
     trend = persist.load_json(trend4h.FILE, None) or {}
     bar = max((w.get("barClose") or 0 for w in (trend.get("watch") or {}).values()), default=0)
+    if isinstance(ai.get("parameterPortfolio"), dict):
+        ai["parameterPortfolio"] = ai_parameter_lab.advance(
+            ai["parameterPortfolio"], trend, ai.get("analyses") or [], now, bar
+        )
+    else:
+        ai["parameterPortfolio"] = ai_parameter_lab.advance(None, trend, ai.get("analyses") or [], now, bar)
     project, token = env.get("GCP_PROJECT", "").strip(), env.get("GCP_ACCESS_TOKEN", "").strip()
     attempts = {k: v for k, v in (ai.get("attempts") or {}).items() if k.isdigit() and int(k) >= bar - H4_MS}
     budget = _monthly_budget(ai, p, now)
@@ -480,11 +520,20 @@ def run(cfg: Config, now_ms: int | None = None, log=print, post=None, env=None) 
         )
         persist.write_data_file(FILE, ai)
         try:
-            analysis = analyse(p, trend, bar, now, project, token, post, ai["portfolio"])
+            analysis = analyse(p, trend, bar, now, project, token, post, ai["portfolio"], ai["parameterPortfolio"])
             estimate = _estimated_call_cost(analysis, budget)
             budget["estimatedUsd"] = round(float(budget["estimatedUsd"]) + estimate, 6)
             analysis["estimatedCostUsd"] = round(estimate, 6)
-            ai["analyses"].append(analysis)
+            if estimate > float(budget["reservedCostPerCallUsd"]) + 1e-9:
+                status, error = "budget-overrun-guard", (
+                    f"estimated call cost ${estimate:.4f} exceeded reservation "
+                    f"${float(budget['reservedCostPerCallUsd']):.4f}; analysis discarded"
+                )
+            else:
+                proposal = analysis.get("strategyProposal")
+                if isinstance(proposal, dict):
+                    proposal["effectiveForBarClose"] = bar + H4_MS
+                ai["analyses"].append(analysis)
         except (AnalystError, KeyError, TypeError, ValueError) as exc:
             status, error = "error", _text(str(exc), 300)
     ai["attempts"] = attempts

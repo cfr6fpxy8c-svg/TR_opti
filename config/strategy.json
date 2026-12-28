@@ -243,13 +243,14 @@
     "maxAttemptsPerBar": 1,
     "timeoutSeconds": 60,
     "maxOutputTokens": 2048,
+    "maxInputBytesPerCall": 18000,
     "useSearch": false,
     "budgetMonthlyUsd": 4,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
     "inputPricePerMillionUsd": 0.54,
     "outputPricePerMillionUsd": 4.5,
-    "_doc": "Portefeuille autonome IA, strictement paper trading. Une analyse technique par clôture 4H, sans Google Search, tolérance maximale de 120 min pour couvrir le délai du scan. Les réservations d'appels sont persistées avant Vertex ; plafond applicatif de 4 USD par mois et 200 appels maximum, avec environ 1 USD de marge sous l'objectif global de 5 USD. Ce plafond ne couvre pas les autres services GCP ni la facture Cloud Billing."
+    "_doc": "Un seul appel Vertex par clôture 4H combine analyse, proposition de paramètres adaptatifs pour la bougie suivante et portefeuille discrétionnaire ; les deux portefeuilles restent strictement en paper trading. Prompt limité à 18000 octets UTF-8 et sortie à 2048 tokens ; chaque appel réserve 0,02 USD (coût maximal conservateur estimé 0,018936 USD selon les prix configurés). Plafond applicatif de 4 USD et 200 appels/mois. Ce garde-fou porte sur les prix configurés ; les autres services GCP et la facture Cloud Billing requièrent leur propre budget/alerte."
   },
   "trendCombo": {
     "enabled": false,

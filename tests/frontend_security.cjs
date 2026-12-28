@@ -91,6 +91,8 @@ for (const title of ["Tendance 4H · témoin", "Optimisé · 1,5 ATR", "Optimis�
   assert.ok(html.includes(title), title);
 }
 assert.ok(html.includes('id="tab-ai"') && html.includes('id="view-ai"'), "AI portfolio tab and view exist");
+assert.ok(html.includes('id="ai-parameter-lab"'), "adaptive parameter experiment section exists");
+assert.ok(html.includes('id="ai-param-comparison"'), "forward comparison with reference is displayed");
 assert.ok(source.includes('loadJSON("ai-analyst.json")'), "AI dashboard fetch exists");
 
 // The new AI portfolio renderer must escape model-generated reasons, symbols and trade history.

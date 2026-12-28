@@ -278,10 +278,17 @@ def _watch(st: dict, params: dict, data: dict, trend: dict, funding: dict) -> di
     trend_side = None if t_ema is None else ("LONG" if t_close > t_ema else "SHORT" if t_close < t_ema else None)
     stake = st["equity"] * float(params["riskPct"]) / 100.0
     out = {}
+    volume_lookbacks = {}
     for sym, d in data.items():
         closed = d["closed"]
         if len(closed) < channel:
             continue
+        volumes = [c.volume for c in closed]
+        volume_lookbacks[sym] = {}
+        for lookback in (10, 15, 20, 30, 40):
+            values = relative_volume(volumes, lookback)
+            if values and values[-1] is not None:
+                volume_lookbacks[sym][str(lookback)] = round(values[-1], 3)
         price = (d["live"] or closed[-1]).close
         last_atr, rel_vol = d["atr"][-1], d["relVol"][-1]
         risk = float(params["stopAtr"]) * last_atr if last_atr else None
@@ -291,6 +298,7 @@ def _watch(st: dict, params: dict, data: dict, trend: dict, funding: dict) -> di
             "channelHigh": max(c.high for c in closed[-channel:]),
             "channelLow": min(c.low for c in closed[-channel:]),
             "relVolume": round(rel_vol, 3) if rel_vol is not None else None,
+            "volumeLookbackCandidates": volume_lookbacks.get(sym, {}),
             "fundingRate": funding.get(sym), "trendSide": trend_side,
             "trendClose": t_close, "trendEma": round(t_ema, 6) if t_ema is not None else None,
             "stopDistance": round(risk, 8) if risk else None,
@@ -300,6 +308,16 @@ def _watch(st: dict, params: dict, data: dict, trend: dict, funding: dict) -> di
             "candles": [[c.openTime, c.open, c.high, c.low, c.close]
                         for c in closed[-CHART_BARS:] + ([d["live"]] if d["live"] else [])],
         }
+    trend_data = data.get(params["trendSymbol"])
+    if trend_data:
+        trend_closes = [c.close for c in trend_data["closed"]]
+        ema_candidates = {}
+        for period in (100, 150, 175, 200, 250, 300):
+            values = ema(trend_closes, period)
+            if values and values[-1] is not None:
+                ema_candidates[str(period)] = round(float(values[-1]), 6)
+        if params["trendSymbol"] in out:
+            out[params["trendSymbol"]]["trendEmaCandidates"] = ema_candidates
     return out
 
 
