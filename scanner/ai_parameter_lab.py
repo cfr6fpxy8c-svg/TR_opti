@@ -168,14 +168,18 @@ def _close_position(pf: dict, pos: dict, price: float, exit_time: int, reason: s
     pf["trades"] = pf["trades"][-2000:]
 
 
-def _fill_pending(pf: dict, symbol: str, candle: list, params: dict) -> None:
-    """Fill at the exact next candle open only; never backdate late entries."""
+def _fill_pending(pf: dict, symbol: str, candle: list, params: dict, allow_entry: bool = True) -> None:
+    """Fill only at the exact next candle open; expire missed entries instead of backdating."""
     open_time, open_price = int(candle[0]), float(candle[1])
     for pending in [p for p in pf["pending"] if p["symbol"] == symbol]:
         if int(pending["entryTime"]) != open_time:
             if int(pending["entryTime"]) < open_time:
                 pf["pending"].remove(pending)
                 pf["skipped"] = int(pf.get("skipped", 0)) + 1
+            continue
+        if not allow_entry:
+            pf["pending"].remove(pending)
+            pf["skipped"] = int(pf.get("skipped", 0)) + 1
             continue
         pf["pending"].remove(pending)
         side = 1 if pending["side"] == "LONG" else -1
@@ -442,7 +446,9 @@ def advance(state: dict | None, trend: dict, analyses: list, now: int, bar_close
                 "regime": "uncertain", "confidence": 0, "reason": "Repli sur les paramètres de référence.",
                 "parameters": baseline,
             }
-            _fill_pending(pf, symbol, row, params)
+            # Entries should already have been filled from the live candle on the prior run.
+            # If that exact open was missed, expire it instead of fabricating a historical fill.
+            _fill_pending(pf, symbol, row, params, allow_entry=False)
             exited = _manage_position(pf, symbol, row, prior_rows, w.get("fundingRate"), params)
             if is_latest and contiguous and not exited:
                 _evaluate_entry(pf, simulation_trend, symbol, row, prior_rows, effective, closebar)
@@ -450,7 +456,7 @@ def advance(state: dict | None, trend: dict, analyses: list, now: int, bar_close
 
             # Fair forward comparison: same start time, risk, data, costs and execution rules,
             # but the reference book always uses the unchanged non-AI parameters.
-            _fill_pending(reference, symbol, row, params)
+            _fill_pending(reference, symbol, row, params, allow_entry=False)
             ref_exited = _manage_position(reference, symbol, row, prior_rows, w.get("fundingRate"), params)
             if is_latest and contiguous and not ref_exited:
                 _evaluate_entry(reference, simulation_trend, symbol, row, prior_rows,

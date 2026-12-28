@@ -121,3 +121,19 @@ def test_ai_parameters_are_applied_only_to_the_next_bar_against_a_fixed_referenc
     assert pf["referencePortfolio"]["pending"]
     assert pf["referencePortfolio"]["pending"][0]["parameters"]["channelBars"] == 5
     assert pf["referencePortfolio"]["currentParams"]["channelBars"] == 5
+
+
+
+def test_missed_pending_entry_is_expired_instead_of_backdated():
+    pf = {
+        "pending": [{
+            "symbol": "AAAUSDT", "entryTime": T0, "side": "LONG", "id": "missed",
+            "riskPerUnit": 2.0, "stake": 5.0, "parameters": {"trailBars": 5},
+        }],
+        "positions": [], "equity": 500.0, "skipped": 0,
+    }
+    lab._fill_pending(pf, "AAAUSDT", [T0, 100, 101, 99, 100], {"maxLeverage": 5.0},
+                      allow_entry=False)
+    assert pf["pending"] == []
+    assert pf["positions"] == []
+    assert pf["skipped"] == 1
