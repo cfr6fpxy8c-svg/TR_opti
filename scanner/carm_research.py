@@ -165,11 +165,13 @@ def _reserve(state, now):
             or not math.isfinite(float(raw_estimated)) or raw_estimated < 0
             or raw_estimated >= 5.0):
         return False, "invalid-budget-ledger-estimate", current
-    calls, reserved = raw_calls, float(raw_reserved)
+    calls, reserved, estimated = raw_calls, float(raw_reserved), float(raw_estimated)
     if calls >= MAX_MONTHLY_CALLS:
         return False, "monthly-call-cap", current
     if reserved + RESERVE_PER_CALL > RESERVE_LIMIT + 1e-9:
         return False, "monthly-reserve-cap", current
+    if estimated + RESERVE_PER_CALL > RESERVE_LIMIT + 1e-9:
+        return False, "monthly-estimated-cost-cap", current
     current["requests"] = calls + 1
     current["reservedUsd"] = round(reserved + RESERVE_PER_CALL, 4)
     current["lastRequestAt"] = now
