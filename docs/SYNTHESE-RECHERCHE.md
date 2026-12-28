@@ -3198,3 +3198,14 @@ Le [rapport de recherche Polairyx](RECHERCHE-POLAIRYX-2026-12-28.md) identifie t
 ## Dossier IA — audit du code existant et pistes à valider (28/12/2026)
 
 Le dossier [`research/ia/README.md`](../research/ia/README.md) documente les modules IA déjà présents, leur désactivation actuelle, l'estimation des coûts historiques, les cas d'usage proposés et le protocole d'évaluation. Décision : conserver `ai_analyst.py` et `ai_combo.py` comme référence, ne pas réactiver leur analyse généraliste par bougie ; tester d'abord un filtre contextuel étroit, déclenché par un candidat ou un événement, puis un modèle tabulaire numérique. Le modèle ne peut ni générer d'ordre ni contrôler le risque. Aucun paramètre de trading n'a été changé et aucun backtest IA nouveau n'a été exécuté.
+
+
+## Index des registres dédiés et archives quotidiennes
+
+Pour éviter de faire de cette synthèse un historique détaillé unique, utiliser les deux registres séparés et les archives datées :
+
+- [Registre crypto](../research/knowledge/REGISTRE-CRYPTO.md) — statuts, doublons, propositions et résultats crypto.
+- [Registre actions US](../research/knowledge/REGISTRE-ACTIONS-US.md) — statuts, doublons, spécifications et résultats actions.
+- [Archive de recherche du 28 décembre 2026](../research/alerts/2026-12-28.md) — approfondissement documentaire de POL-01 sur les deux marchés ; aucune candidate nouvelle, aucun backtest.
+
+Les archives sont chronologiques et ne remplacent pas les résultats historiques. L'absence d'un répertoire de résultats dans le dépôt accessible signifie « non vérifiable ici », pas « jamais testé ». Les résultats des stratégies crypto ne doivent pas être comparés directement aux résultats actions sans benchmarks, devises, risques et coûts propres à chaque marché.
