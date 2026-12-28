@@ -183,12 +183,27 @@ def _metrics(rows: list[dict]) -> dict:
         equity += value
         peak = max(peak, equity)
         max_drawdown = max(max_drawdown, peak - equity)
+    probabilities = [min(1.0, max(0.0, float(r["pNetPositive"])))
+                     for r in rows if isinstance(r.get("pNetPositive"), (int, float))]
+    brier = None
+    calibration_gap = None
+    if len(probabilities) == len(values) and probabilities:
+        brier = round(sum((p - (1.0 if r["netR"] > 0 else 0.0)) ** 2
+                          for p, r in zip(probabilities, rows)) / len(probabilities), 4)
+        calibration_gap = round(abs(sum(probabilities) / len(probabilities)
+                                    - sum(1 for x in values if x > 0) / len(values)), 4)
+    mae = round(sum(abs(float(r["expectedNetR"]) - float(r["netR"]))
+                    for r in rows if isinstance(r.get("expectedNetR"), (int, float)))
+                / len(values), 4) if len(values) and all(isinstance(r.get("expectedNetR"), (int, float)) for r in rows) else None
     return {
         "trades": len(values), "wins": sum(1 for x in values if x > 0),
         "winRate": round(sum(1 for x in values if x > 0) / len(values), 4),
         "expectancyNetR": round(sum(values) / len(values), 4),
         "profitFactorNet": round(profit / loss, 4) if loss else (None if not profit else "inf"),
         "maxDrawdownR": round(max_drawdown, 4),
+        "brierScore": brier,
+        "absoluteCalibrationGap": calibration_gap,
+        "expectedNetRMeanAbsoluteError": mae,
     }
 
 
@@ -247,6 +262,8 @@ def walk_forward(signals: list[dict]) -> dict:
         "signalsWithWalkForwardPrediction": sum(1 for p in predictions if p.get("ready")),
         "evaluableOutOfSampleTrades": len(rows), "baseline": _metrics(rows),
         "carmShadowFilter": _metrics(filtered_rows), "vetoedOutOfSampleTrades": len(vetoed),
+        "vetoedWinners": sum(1 for p in vetoed if p["netR"] > 0),
+        "vetoedLosers": sum(1 for p in vetoed if p["netR"] <= 0),
         "vetoedNetR": round(sum(p["netR"] for p in vetoed), 4),
         "retainedOutOfSampleTrades": len(kept),
         "retentionRate": round(len(kept) / len(evaluable), 4) if evaluable else None,
