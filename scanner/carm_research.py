@@ -5,10 +5,13 @@ uses a model. No Google Search grounding is configured.
 """
 from __future__ import annotations
 
+import base64
 import json
 import math
 import os
 import re
+import shutil
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -224,6 +227,51 @@ def _cost(usage, chars):
     return round(incoming * INPUT_RATE / 1000000 + (total - incoming) * OUTPUT_RATE / 1000000, 6)
 
 
+def _commit_reservation(env, now):
+    """Durably publish the reservation before any paid request; fail closed if this is impossible."""
+    token = (env.get("GH_TOKEN") or "").strip()
+    branch = (env.get("DEFAULT_BRANCH") or "").strip()
+    current_ref = (env.get("GITHUB_REF") or "").strip()
+    if not token or not branch or current_ref != "refs/heads/" + branch:
+        raise ValueError("budget reservation requires write token on the default branch")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", branch) or branch.startswith("-"):
+        raise ValueError("invalid default branch for budget reservation")
+    executable = shutil.which("git")
+    if executable is None:
+        raise ValueError("git is not available for durable budget reservation")
+
+    def git(*args, env_override=None, check=True):
+        proc = subprocess.run(
+            [executable, *args], cwd=persist.repo_root(), capture_output=True, text=True,
+            env=env_override, timeout=60,
+        )
+        if check and proc.returncode != 0:
+            raise ValueError("git reservation operation failed (exit {})".format(proc.returncode))
+        return proc
+
+    git("add", "--", "data/carm.json", "frontend/data/carm.json")
+    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+        raise ValueError("budget reservation produced no durable change")
+    month = carm._month(now)
+    git("-c", "user.name=github-actions[bot]", "-c",
+        "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+        "commit", "-m", "chore(ai): reserve CARM Vertex budget " + month)
+
+    auth = base64.b64encode(("x-access-token:" + token).encode()).decode()
+    auth_env = dict(os.environ, GIT_CONFIG_COUNT="1",
+                    GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+                    GIT_CONFIG_VALUE_0="AUTHORIZATION: basic " + auth,
+                    GIT_TERMINAL_PROMPT="0")
+    for attempt in range(3):
+        git("pull", "--rebase", "origin", branch, env_override=auth_env)
+        result = git("push", "origin", "HEAD:refs/heads/" + branch,
+                     env_override=auth_env, check=False)
+        if result.returncode == 0:
+            return
+        time.sleep(attempt + 1)
+    raise ValueError("budget reservation push failed after three attempts")
+
+
 def run(state, signals, env=None, now_ms=None, post=None):
     """Run one explicitly requested research call, or refuse before billing if gated."""
     env = os.environ if env is None else env
@@ -272,10 +320,19 @@ def run(state, signals, env=None, now_ms=None, post=None):
     if not ok:
         result.update(status="budget-blocked", detail=reason, budget=dict(budget))
         return result
-    # Persist the reservation before any paid network request. A workflow crash or timeout
-    # must not reset the local budget on the next attempt.
+    # Persist the reservation locally and remotely before any paid network access.
+    # This prevents a cancelled runner from forgetting a request that may already have been billed.
     state["budget"] = carm._budget_state(state, now)
     persist.write_data_file(carm.FILE, state)
+    try:
+        _commit_reservation(env, now)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        result.update(status="reservation-not-persisted", detail=str(exc)[:240])
+        state.setdefault("research", []).append(result)
+        state["research"] = state["research"][-MAX_SAVED_RUNS:]
+        state["generatedAt"] = now
+        persist.write_data_file(carm.FILE, state)
+        return result
     try:
         response = (post or _post)(project, token, prompt)
         hypotheses = _validate(response["result"], previous)
