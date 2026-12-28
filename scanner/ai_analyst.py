@@ -49,7 +49,7 @@ Return ONLY one JSON object, without markdown, with this schema:
      "reason": "<= 400 chars in French: explain only using technical facts", "risks": "<= 200 chars in French",
      "breakout": null | {{"decision": "GO" | "NO_GO", "probTarget": integer 0-100, "reason": "<= 300 chars in French"}},
      "trade": {{"action": "LONG" | "SHORT" | "NONE", "conviction": integer 0-100, "stop": number | null, "target": number | null,
-                "maxHoldHours": integer 4-168, "reason": "<= 300 chars, in French"}}}}}}
+                "maxHoldHours": integer 4-168, "reason": "<= 300 chars, in French"}}}}}}}}
 Give an entry for every symbol in the facts. "breakout" must be null unless the facts show a breakout for that symbol.
 probUp24h = probability that the close in 24h is above the current close. probTarget = probability that the system's breakout trade reaches +2R before its stop. Be calibrated: 50 means no edge. Do not present these estimates as validated win rates."""
 
@@ -496,7 +496,7 @@ def run(cfg: Config, now_ms: int | None = None, log=print, post=None, env=None) 
               lastRun={"at": now, "status": status, "error": error, "barClose": bar})
     persist.write_data_file(FILE, ai)
     log(f"ai: {status}" + (f" ({error})" if error else "")
-        + f" | analyses {len(ai['analyses'])} | budget \${budget['reservedUsd']:.3f}/\${budget['limitUsd']:.2f}")
+        + f" | analyses {len(ai['analyses'])} | budget ${budget['reservedUsd']:.3f}/${budget['limitUsd']:.2f}")
     return ai
 
 
