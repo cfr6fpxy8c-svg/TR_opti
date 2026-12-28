@@ -147,8 +147,22 @@ def _metrics(rows, hypothesis):
 
 def _reserve(state, now):
     current = carm._budget_state(state, now)
-    calls = int(current.get("requests", 0) or 0)
-    reserved = float(current.get("reservedUsd", 0.0) or 0.0)
+    raw_calls = current.get("requests", 0)
+    raw_reserved = current.get("reservedUsd", 0.0)
+    raw_estimated = current.get("estimatedUsd", 0.0)
+    # A malformed or non-finite ledger must fail closed; never coerce booleans/strings to a valid budget.
+    if (isinstance(raw_calls, bool) or not isinstance(raw_calls, int)
+            or raw_calls < 0 or raw_calls > MAX_MONTHLY_CALLS):
+        return False, "invalid-budget-ledger-calls", current
+    if (isinstance(raw_reserved, bool) or not isinstance(raw_reserved, (int, float))
+            or not math.isfinite(float(raw_reserved)) or raw_reserved < 0
+            or raw_reserved > RESERVE_LIMIT):
+        return False, "invalid-budget-ledger-reservation", current
+    if (isinstance(raw_estimated, bool) or not isinstance(raw_estimated, (int, float))
+            or not math.isfinite(float(raw_estimated)) or raw_estimated < 0
+            or raw_estimated >= 5.0):
+        return False, "invalid-budget-ledger-estimate", current
+    calls, reserved = raw_calls, float(raw_reserved)
     if calls >= MAX_MONTHLY_CALLS:
         return False, "monthly-call-cap", current
     if reserved + RESERVE_PER_CALL > RESERVE_LIMIT + 1e-9:
