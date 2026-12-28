@@ -146,7 +146,7 @@ function miniChart(w, pos, p, marketOnly = false) {
   const lines = levels.map(([v, cls, from]) =>
     `<line class="${cls}" x1="${(PAD + from * step).toFixed(1)}" x2="${W - PAD}" y1="${y(v)}" y2="${y(v)}"/>`).join("");
   const legend = marketOnly ? "" : pos
-    ? `<span class="lg-entry">entrée</span><span class="lg-stop">stop</span><span class="lg-trail">sortie suiveuse</span>${pos.target != null ? '<span class="lg-target">objectif</span>' : ''}`
+    ? `<span class="lg-entry">entrée</span><span class="lg-stop">stop</span>${pos.trailLevel != null ? '<span class="lg-trail">sortie suiveuse</span>' : ''}${pos.target != null ? '<span class="lg-target">objectif</span>' : ''}`
     : `<span class="lg-trail">seuil d’achat</span><span class="lg-stop">seuil de vente</span>`;
   return `<svg class="mini-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Bougies 4H">${candles}${lines}</svg>
     <div class="mini-legend">${n} bougies 4H${legend ? ` · ${legend}` : ""}</div>`;
