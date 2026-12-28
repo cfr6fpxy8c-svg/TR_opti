@@ -180,8 +180,14 @@ def _post(project, token, prompt, timeout=35.0):
         raise ValueError("prompt exceeds character guard")
     url = ("https://aiplatform.googleapis.com/v1/projects/{}/locations/global/"
            "publishers/google/models/{}:generateContent").format(project, MODEL)
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": MAX_OUTPUT_TOKENS}}
+    body = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": MAX_OUTPUT_TOKENS,
+            "responseMimeType": "application/json",
+            "thinkingConfig": {"thinkingLevel": "MINIMAL"},
+        },
+    }
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
         headers={"Authorization": "Bearer " + token, "Content-Type": "application/json; charset=utf-8"})
     from .network_security import NoRedirects
