@@ -83,7 +83,10 @@ def test_advance_is_idempotent_for_same_bar():
 
 def test_experiment_context_reports_comparable_metrics_and_locks_risk():
     trend = trend_state(T0 + 60 * H4, candles(60))
-    ctx = lab.experiment_context(None, trend)
+    pf = lab.advance(None, trend, [], T0 + 60 * H4, T0 + 60 * H4)
+    trend["params"]["riskPct"] = 3.0
+    trend["params"]["channelBars"] = 25
+    ctx = lab.experiment_context(pf, trend)
     assert ctx["riskAndExecutionLocked"]["riskPct"] == 1.0
     assert ctx["referenceParameters"]["channelBars"] == 5
     assert "adaptivePaperResults" in ctx
@@ -99,6 +102,9 @@ def test_ai_parameters_are_applied_only_to_the_next_bar_against_a_fixed_referenc
     pf = lab.advance(None, prior_trend, [], old_bar, old_bar)
 
     current_trend = trend_state(next_bar, history + [signal])
+    # Even if the config changes after the experiment starts, its reference params/risk stay fixed.
+    current_trend["params"]["channelBars"] = 25
+    current_trend["params"]["riskPct"] = 3.0
     chosen = {
         "barClose": old_bar,
         "strategyProposal": {"regime": "trend", "confidence": 70, "reason": "Volatilité en expansion.",

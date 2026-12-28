@@ -140,7 +140,8 @@ def build_facts(trend: dict, bar_close: int, portfolio: dict | None = None, para
                    "emaCandidates4h": w.get("trendEmaCandidates") or {}}
     return {
         "barCloseUtc": _iso(bar_close), "assets": assets, "trend": btc,
-        "strategyBaseline": ai_parameter_lab.baseline_parameters(trend),
+        "strategyBaseline": dict((parameter_portfolio or {}).get("referenceParameters")
+                                  or ai_parameter_lab.baseline_parameters(trend)),
         "parameterExperiment": ai_parameter_lab.experiment_context(parameter_portfolio, trend),
     }
 

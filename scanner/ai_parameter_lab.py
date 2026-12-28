@@ -106,10 +106,26 @@ def _new_book(trend: dict, now: int, bar_close: int, mode: str) -> dict:
     }
 
 
+def _execution_snapshot(trend: dict) -> dict:
+    params = trend.get("params") or {}
+    defaults = {
+        "symbols": ["BTCUSDT"], "trendSymbol": "BTCUSDT", "atrPeriod": 14,
+        "riskPct": 1.0, "maxPositions": 5, "maxLeverage": 5.0,
+        "startCapital": 500.0, "takerFeePct": 0.05, "slippagePct": 0.025,
+    }
+    out = {}
+    for key, default in defaults.items():
+        value = params.get(key, default)
+        out[key] = list(value) if key == "symbols" and isinstance(value, list) else value
+    return out
+
+
 def _new_portfolio(trend: dict, now: int, bar_close: int) -> dict:
     pf = _new_book(trend, now, bar_close, "adaptive-parameters-paper")
     pf["version"] = 1
     pf["lastProcessedBar"] = int(bar_close or 0)
+    pf["referenceParameters"] = baseline_parameters(trend)
+    pf["lockedExecution"] = _execution_snapshot(trend)
     pf["referencePortfolio"] = _new_book(trend, now, bar_close, "reference-parameters-paper")
     return pf
 
@@ -333,7 +349,7 @@ def experiment_context(pf: dict | None, trend: dict) -> dict:
         } for t in (pf.get("trades") or [])[-8:]]
         current = pf.get("currentParams") or baseline
     return {
-        "referenceParameters": baseline,
+        "referenceParameters": dict((pf or {}).get("referenceParameters") or baseline),
         "referenceResults": {
             k: tstats.get(k) for k in ("trades", "winRate", "avgR", "returnPct", "maxDrawdownPct", "equityMarked")
             if k in tstats
@@ -347,11 +363,11 @@ def experiment_context(pf: dict | None, trend: dict) -> dict:
         "lastAppliedParameters": current,
         "lastEightAdaptiveTrades": recent,
         "riskAndExecutionLocked": {
-            "riskPct": float((trend.get("params") or {}).get("riskPct", 1.0)),
-            "maxPositions": int((trend.get("params") or {}).get("maxPositions", 5)),
-            "maxLeverage": float((trend.get("params") or {}).get("maxLeverage", 5.0)),
-            "takerFeePctPerSide": float((trend.get("params") or {}).get("takerFeePct", 0.05)),
-            "slippagePctPerSide": float((trend.get("params") or {}).get("slippagePct", 0.025)),
+            "riskPct": float(((pf or {}).get("lockedExecution") or _execution_snapshot(trend)).get("riskPct", 1.0)),
+            "maxPositions": int(((pf or {}).get("lockedExecution") or _execution_snapshot(trend)).get("maxPositions", 5)),
+            "maxLeverage": float(((pf or {}).get("lockedExecution") or _execution_snapshot(trend)).get("maxLeverage", 5.0)),
+            "takerFeePctPerSide": float(((pf or {}).get("lockedExecution") or _execution_snapshot(trend)).get("takerFeePct", 0.05)),
+            "slippagePctPerSide": float(((pf or {}).get("lockedExecution") or _execution_snapshot(trend)).get("slippagePct", 0.025)),
         },
     }
 
@@ -366,9 +382,17 @@ def advance(state: dict | None, trend: dict, analyses: list, now: int, bar_close
     if not isinstance(state, dict) or state.get("version") != 1:
         return _new_portfolio(trend, now, bar_close)
     pf = state
-    params = trend.get("params") or {}
     watch = trend.get("watch") or {}
-    baseline = baseline_parameters(trend)
+    baseline = dict(pf.get("referenceParameters") or baseline_parameters(trend))
+    if not isinstance(pf.get("referenceParameters"), dict):
+        pf["referenceParameters"] = dict(baseline)
+    locked_execution = dict(pf.get("lockedExecution") or _execution_snapshot(trend))
+    if not isinstance(pf.get("lockedExecution"), dict):
+        pf["lockedExecution"] = dict(locked_execution)
+    # Strategy knobs are frozen at experiment start for the reference book;
+    # all risk/execution settings are frozen too. Only the adaptive proposal varies.
+    params = {**locked_execution, **baseline}
+    simulation_trend = {"params": params, "watch": watch}
     reference = pf.get("referencePortfolio")
     if not isinstance(reference, dict) or reference.get("mode") != "reference-parameters-paper":
         reference = _new_book(trend, int(pf.get("startedAt") or now), int(pf.get("lastProcessedBar") or bar_close),
@@ -421,7 +445,7 @@ def advance(state: dict | None, trend: dict, analyses: list, now: int, bar_close
             _fill_pending(pf, symbol, row, params)
             exited = _manage_position(pf, symbol, row, prior_rows, w.get("fundingRate"), params)
             if is_latest and contiguous and not exited:
-                _evaluate_entry(pf, trend, symbol, row, prior_rows, effective, closebar)
+                _evaluate_entry(pf, simulation_trend, symbol, row, prior_rows, effective, closebar)
                 target_params = dict(effective["parameters"])
 
             # Fair forward comparison: same start time, risk, data, costs and execution rules,
@@ -429,7 +453,7 @@ def advance(state: dict | None, trend: dict, analyses: list, now: int, bar_close
             _fill_pending(reference, symbol, row, params)
             ref_exited = _manage_position(reference, symbol, row, prior_rows, w.get("fundingRate"), params)
             if is_latest and contiguous and not ref_exited:
-                _evaluate_entry(reference, trend, symbol, row, prior_rows,
+                _evaluate_entry(reference, simulation_trend, symbol, row, prior_rows,
                                 {"parameters": baseline}, closebar)
         last_known = closebar
         pf["lastProcessedBar"] = closebar
