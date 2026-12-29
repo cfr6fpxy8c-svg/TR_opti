@@ -6,6 +6,8 @@
 **Périmètre :** un seul portefeuille crypto, capital réel maximal de 500 €, passage en réel soumis à validation explicite.  
 **Statut :** plan de préparation ; aucun lancement réel autorisé par ce document.
 
+**Référentiel détaillé G0/G1 :** [Checklist complète d’acceptation G0/G1](CHECKLIST-G0-G1-PILOTE-REEL.md). Cette roadmap reste la vue synthétique du calendrier et des décisions ; la checklist est la référence opérationnelle pour les prérequis, contrôles, preuves et critères PASS/BLOCKED. Les seuils qui y sont marqués comme propositions doivent être ratifiés explicitement avant la décision finale.
+
 ## 1. Décision de principe
 
 Le choix de stratégie ne doit pas être dicté par la seule disponibilité du connecteur Binance Demo. Le miroir actuel exécute le portefeuille 2 ATR parce que sa source est actuellement câblée sur trend-opti-paper.json ; c'est un choix technique de test, pas une décision de conserver la variante 2 ATR au lancement.
@@ -93,6 +95,8 @@ Les dates sont des cibles de travail. Une gate n'est verte que si la preuve de r
 
 ### G0 — Candidat et critères de sélection (29–31 décembre)
 
+**Checklist de référence :** [critères détaillés G0/G1](CHECKLIST-G0-G1-PILOTE-REEL.md) — traçabilité des rapports, intégrité des backtests, frais/slippage/funding, indépendance OOS, métriques et décision formelle.
+
 **Objectif :** confirmer la façon de départager 2 ATR et 1,5 ATR.
 
 Travaux :
@@ -106,6 +110,8 @@ Travaux :
 **Gate BLOCKED :** rapport détaillé absent, métriques non comparables, absence de validation hors échantillon ou frais/funding manquants.
 
 ### G1 — Sizing du compte de 500 € (2–5 janvier)
+
+**Checklist de référence :** [critères détaillés G0/G1](CHECKLIST-G0-G1-PILOTE-REEL.md) — calcul de taille après arrondis et coûts, filtres Binance, risque/exposition agrégés, coupe-circuits, cas limites et preuves de validation.
 
 **Objectif :** traduire le risque de la stratégie gagnante en quantités d'ordre réellement compatibles avec 500 €.
 
