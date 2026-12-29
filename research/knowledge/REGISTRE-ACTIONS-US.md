@@ -26,3 +26,5 @@ Un statut « documenté » ne signifie ni implémentation, ni test réalisé, ni
 - Distinguer strictement l’observation publiée, l’extrapolation, et la règle proposée par TR_opti.
 - Toute recherche intraday doit traiter l’univers historique point-in-time, les titres radiés, corporate actions, spreads, fills réalistes, suspensions, calendrier et coûts.
 - Pas de backtest avant connexion du moteur adapté ; ne pas transférer automatiquement les hypothèses de coûts crypto aux actions.
+
+| `2026-12-29-US-01` | Continuation cross-sectionnelle au même créneau intraday sur plusieurs séances | Saisonnalité intraday / continuation temporelle | Actions ordinaires liquides NYSE/Nasdaq ; barres 30 min envisagées, à confirmer | NEEDS_MORE_EVIDENCE | [Archive 29/12](../alerts/2026-12-29.md) ; [Heston, Korajczyk & Sadka (2010)](https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2010.01573.x) | L'article ouvert rapporte une continuation à des demi-heures correspondant à des multiples exacts d'une journée, mais le signal complet et l'échantillon doivent être vérifiés avant formalisation. Proche du momentum relatif existant ; résultats du 16/11 inaccessibles. Aucun backtest. |
