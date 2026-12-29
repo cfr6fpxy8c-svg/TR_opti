@@ -26,3 +26,5 @@ Règle de lecture : ce registre suit les idées et questions de recherche ; un s
 - Ne jamais transformer une variation d’EMA ou de seuil en nouvelle famille.
 - Avant tout test futur, enregistrer avant les résultats les valeurs candidates, métriques, témoins, période hors échantillon et critères de décision.
 - La recherche actuelle n’autorise aucun backtest avant connexion fiable du moteur ; aucun résultat ne doit être inventé.
+
+| `ALERTE-2026-12-29-CRYPTO` | Approfondissement documentaire de POL-01 : surprise macro + confirmation prix/taux sur BTC/USDT | Événement macro / réaction intraday | BTC/USDT perpétuel ; fenêtre 15 min à formaliser | NEEDS_MORE_EVIDENCE — approfondissement, pas de candidat nouveau | [Archive 29/12](../alerts/2026-12-29.md) ; [fiche POL-01](../../docs/RECHERCHE-POLAIRYX-2026-12-28.md) | Règle directionnelle et confirmation restent extrapolées ; étude NBER citée dans le dossier existant non rouverte pendant ce run. Données macro/taux point-in-time et coûts d'annonce bloquants. Aucun backtest. |
