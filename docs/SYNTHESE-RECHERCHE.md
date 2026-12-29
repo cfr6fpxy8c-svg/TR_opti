@@ -3223,3 +3223,10 @@ Cette recommandation est architecturale, pas une affirmation de rendement attend
 - [Archive de recherche du 29 décembre 2026](../research/alerts/2026-12-29.md) — approfondissement de POL-01 crypto ; piste actions US de continuation à créneau intraday répétitif classée NEEDS_MORE_EVIDENCE. Aucun candidat inédit prêt à tester ; aucun backtest.
 - [Registre crypto](../research/knowledge/REGISTRE-CRYPTO.md) — ajout de l'alerte du 29/12.
 - [Registre actions US](../research/knowledge/REGISTRE-ACTIONS-US.md) — ajout de `2026-12-29-US-01`, à dédoublonner et documenter davantage.
+
+## Roadmap du pilote réel — janvier 2027
+
+- [Roadmap vers le premier pilote réel, cible 29 janvier 2027](ROADMAP-PILOTE-REEL-2027-01.md) — gates G0 à G7, sélection entre 2 ATR et 1,5 ATR sur les résultats nets déjà disponibles, dimensionnement du pilote à 500 €, branchement du candidat choisi à Binance Demo, tests de cycle de vie, frais/funding, sécurité GitHub/CI/GCP et décision GO/NO-GO.
+- Le miroir Binance Demo actuellement câblé sur le portefeuille 2 ATR est un banc d'essai d'exécution, pas un choix définitif de stratégie. Si 1,5 ATR offre la meilleure performance nette et passe les contraintes de risque, le connecteur doit être adapté et vérifié avant le pilote.
+- État au 29/12/2026 : trois trades Demo ont été clôturés, tous perdants, avec zéro position ouverte et rapprochement réussi lors du dernier état vérifié. Échantillon insuffisant pour conclure sur la rentabilité. Le calcul du PnL par trade doit encore inclure le funding et le chemin Demo doit échouer de façon bloquante en cas d'erreur critique avant d'autoriser le réel.
+- Aucun ordre réel n'est autorisé par cette roadmap. La date cible ne prime jamais sur les gates de sécurité.
