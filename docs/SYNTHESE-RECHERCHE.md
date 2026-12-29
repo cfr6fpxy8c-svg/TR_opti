@@ -3216,3 +3216,10 @@ Les archives sont chronologiques et ne remplacent pas les résultats historiques
 La revue [recherche/ia/05-ETAT-DE-LART-MARCHE.md](../research/ia/05-ETAT-DE-LART-MARCHE.md) compare les pratiques de marché, des études récentes sur la recherche factorielle avec LLM, l'écriture de règles fixes et les risques de divergence silencieuse du code généré. La candidate prioritaire documentée est [CARM — Context-Aware Risk Meta-labeler](../research/ia/06-STRATEGIE-CARM.md) : garder les signaux et sorties de la stratégie primaire, apprendre hors ligne à sélectionner les candidats selon leur résultat net attendu, et réserver le LLM à l'extraction d'événements non structurés ou à la génération de facteurs hors ligne dans un DSL limité. L'évaluation est strictement baseline vs modèle numérique vs modèle + variables d'événement ; l'IA reste désactivée et en shadow jusqu'à validation hors échantillon.
 
 Cette recommandation est architecturale, pas une affirmation de rendement attendu. Aucun nouveau backtest n'a été exécuté, aucun paramètre actif n'a été changé. Le dossier [research/ia/README.md](../research/ia/README.md) constitue le point d'entrée de toute recherche IA ultérieure.
+
+
+## Index de recherche — 29 décembre 2026
+
+- [Archive de recherche du 29 décembre 2026](../research/alerts/2026-12-29.md) — approfondissement de POL-01 crypto ; piste actions US de continuation à créneau intraday répétitif classée NEEDS_MORE_EVIDENCE. Aucun candidat inédit prêt à tester ; aucun backtest.
+- [Registre crypto](../research/knowledge/REGISTRE-CRYPTO.md) — ajout de l'alerte du 29/12.
+- [Registre actions US](../research/knowledge/REGISTRE-ACTIONS-US.md) — ajout de `2026-12-29-US-01`, à dédoublonner et documenter davantage.
