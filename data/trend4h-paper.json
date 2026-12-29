@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mode": "paper",
-  "generatedAt": 1798544787773,
+  "generatedAt": 1798545717149,
   "startedAt": 1793805526609,
   "startCapital": 500.0,
   "equity": 611.09998567,
@@ -33,11 +33,11 @@
     "_doc": "Tendance 4H en simulation (aucun ordre). Signal = cloture 4H au-dela du canal channelBars, dans le sens de trendSymbol vs EMA trendEma, volume > volumeMultiple x moyenne, financement < maxFundingRate dans le sens du trade. Entree a l'ouverture suivante, stop stopAtr x ATR, sortie a la cloture au-dela du canal trailBars oppose. Risque riskPct % du capital realise par trade, maxPositions, exposition <= maxLeverage x capital."
   },
   "lastBarClose": {
-    "BTCUSDT": 1798531199999,
-    "ETHUSDT": 1798531199999,
-    "XRPUSDT": 1798531199999,
-    "BNBUSDT": 1798531199999,
-    "SOLUSDT": 1798531199999
+    "BTCUSDT": 1798545599999,
+    "ETHUSDT": 1798545599999,
+    "XRPUSDT": 1798545599999,
+    "BNBUSDT": 1798545599999,
+    "SOLUSDT": 1798545599999
   },
   "positions": [],
   "pending": [],
@@ -2393,10 +2393,10 @@
         "side": "SHORT",
         "entryTime": 1798430400000,
         "riskPerUnit": 0.02724555124859531,
-        "lastBar": 1798531199999,
+        "lastBar": 1798545599999,
         "entryPrice": 0.7823,
         "stop": 0.8095455512485953,
-        "markR": 0.8442
+        "markR": 1.0057
       }
     },
     {
@@ -2417,10 +2417,10 @@
         "side": "SHORT",
         "entryTime": 1798444800000,
         "riskPerUnit": 1739.8899873532225,
-        "lastBar": 1798531199999,
+        "lastBar": 1798545599999,
         "entryPrice": 47981.6,
         "stop": 49721.48998735322,
-        "markR": -0.2896
+        "markR": -0.1635
       }
     },
     {
@@ -2441,10 +2441,10 @@
         "side": "SHORT",
         "entryTime": 1798444800000,
         "riskPerUnit": 0.0280851547308385,
-        "lastBar": 1798531199999,
+        "lastBar": 1798545599999,
         "entryPrice": 0.7675,
         "stop": 0.7955851547308385,
-        "markR": 0.292
+        "markR": 0.4486
       }
     },
     {
@@ -2465,10 +2465,10 @@
         "side": "SHORT",
         "entryTime": 1798444800000,
         "riskPerUnit": 13.07732248631368,
-        "lastBar": 1798531199999,
+        "lastBar": 1798545599999,
         "entryPrice": 454.11,
         "stop": 467.1873224863137,
-        "markR": -0.52
+        "markR": -0.4405
       }
     },
     {
@@ -2489,10 +2489,10 @@
         "side": "SHORT",
         "entryTime": 1798444800000,
         "riskPerUnit": 2.1966555670114585,
-        "lastBar": 1798531199999,
+        "lastBar": 1798545599999,
         "entryPrice": 58.44,
         "stop": 60.63665556701146,
-        "markR": -0.5417
+        "markR": -0.4917
       }
     },
     {
@@ -2513,10 +2513,31 @@
         "side": "SHORT",
         "entryTime": 1798473600000,
         "riskPerUnit": 0.026924444640365856,
-        "lastBar": 1798531199999,
+        "lastBar": 1798545599999,
         "entryPrice": 0.7601,
         "stop": 0.7870244446403658,
-        "markR": 0.0297
+        "markR": 0.1931
+      }
+    },
+    {
+      "symbol": "XRPUSDT",
+      "barClose": 1798545600000,
+      "side": "SHORT",
+      "close": 0.7549,
+      "channelLevel": 0.7551,
+      "relVolume": 1.238,
+      "trendAligned": true,
+      "fundingRate": 6.492e-05,
+      "taken": false,
+      "reasons": [
+        "volume 1.24x <= 2x"
+      ],
+      "shadow": {
+        "status": "pending",
+        "side": "SHORT",
+        "entryTime": 1798545600000,
+        "riskPerUnit": 0.026002976482744095,
+        "lastBar": 1798545599999
       }
     }
   ],
@@ -3928,6 +3949,10 @@
     {
       "t": 1798531306152,
       "equity": 611.099986
+    },
+    {
+      "t": 1798545717149,
+      "equity": 611.099986
     }
   ],
   "stats": {
@@ -3945,40 +3970,33 @@
     "exposure": 0.0
   },
   "lastRun": {
-    "at": 1798544787773,
+    "at": 1798545717149,
     "status": "ok",
     "errors": []
   },
   "watch": {
     "BTCUSDT": {
-      "price": 48365.1,
-      "barClose": 1798531200000,
+      "price": 48229.2,
+      "barClose": 1798545600000,
       "channelHigh": 50469.1,
       "channelLow": 47616.2,
-      "relVolume": 0.901,
+      "relVolume": 1.227,
       "volumeLookbackCandidates": {
-        "10": 0.75,
-        "15": 0.895,
-        "20": 0.901,
-        "30": 0.752,
-        "40": 0.703
+        "10": 1.04,
+        "15": 1.179,
+        "20": 1.227,
+        "30": 1.021,
+        "40": 0.954
       },
-      "fundingRate": 1.341e-05,
+      "fundingRate": 7.32e-06,
       "trendSide": "SHORT",
-      "trendClose": 48485.4,
-      "trendEma": 51335.957272,
-      "stopDistance": 1620.73621503,
+      "trendClose": 48266.1,
+      "trendEma": 51305.410597,
+      "stopDistance": 1605.78362824,
       "plannedStake": 6.111,
-      "plannedNotional": 182.361026,
-      "plannedLeverage": 0.2984,
+      "plannedNotional": 183.541935,
+      "plannedLeverage": 0.3003,
       "candles": [
-        [
-          1797667200000,
-          47231.9,
-          47470.6,
-          46838.0,
-          47205.7
-        ],
         [
           1797681600000,
           47205.6,
@@ -4397,47 +4415,47 @@
           48485.5,
           48845.8,
           48140.1,
-          48365.1
+          48266.1
+        ],
+        [
+          1798545600000,
+          48266.1,
+          48292.3,
+          48200.0,
+          48229.2
         ]
       ],
       "trendEmaCandidates": {
-        "100": 48317.400243,
-        "150": 49567.165687,
-        "175": 50419.280115,
-        "200": 51335.957272,
-        "250": 53203.55093,
-        "300": 54962.373558
+        "100": 48316.384396,
+        "150": 49549.932965,
+        "175": 50394.812458,
+        "200": 51305.410597,
+        "250": 53164.107439,
+        "300": 54917.585494
       }
     },
     "ETHUSDT": {
-      "price": 1551.49,
-      "barClose": 1798531200000,
+      "price": 1547.17,
+      "barClose": 1798545600000,
       "channelHigh": 1618.0,
       "channelLow": 1519.27,
-      "relVolume": 0.999,
+      "relVolume": 1.187,
       "volumeLookbackCandidates": {
-        "10": 0.832,
-        "15": 0.992,
-        "20": 0.999,
-        "30": 0.819,
-        "40": 0.782
+        "10": 1.028,
+        "15": 1.138,
+        "20": 1.187,
+        "30": 0.97,
+        "40": 0.928
       },
-      "fundingRate": 8.91e-05,
+      "fundingRate": 8.209e-05,
       "trendSide": "SHORT",
-      "trendClose": 48485.4,
-      "trendEma": 51335.957272,
-      "stopDistance": 57.17679664,
+      "trendClose": 48266.1,
+      "trendEma": 51305.410597,
+      "stopDistance": 56.3698826,
       "plannedStake": 6.111,
-      "plannedNotional": 165.821727,
-      "plannedLeverage": 0.2713,
+      "plannedNotional": 167.727077,
+      "plannedLeverage": 0.2745,
       "candles": [
-        [
-          1797667200000,
-          1575.33,
-          1589.99,
-          1557.03,
-          1562.82
-        ],
         [
           1797681600000,
           1562.82,
@@ -4856,39 +4874,39 @@
           1555.44,
           1565.98,
           1543.04,
-          1551.49
+          1548.08
+        ],
+        [
+          1798545600000,
+          1548.08,
+          1548.88,
+          1546.51,
+          1547.17
         ]
       ]
     },
     "XRPUSDT": {
-      "price": 0.7573,
-      "barClose": 1798531200000,
-      "channelHigh": 0.8212,
-      "channelLow": 0.7551,
-      "relVolume": 0.86,
+      "price": 0.7541,
+      "barClose": 1798545600000,
+      "channelHigh": 0.8102,
+      "channelLow": 0.7522,
+      "relVolume": 1.238,
       "volumeLookbackCandidates": {
-        "10": 0.677,
-        "15": 0.82,
-        "20": 0.86,
-        "30": 0.657,
-        "40": 0.623
+        "10": 1.021,
+        "15": 1.146,
+        "20": 1.238,
+        "30": 0.95,
+        "40": 0.903
       },
-      "fundingRate": 5.533e-05,
+      "fundingRate": 6.492e-05,
       "trendSide": "SHORT",
-      "trendClose": 48485.4,
-      "trendEma": 51335.957272,
-      "stopDistance": 0.02612628,
+      "trendClose": 48266.1,
+      "trendEma": 51305.410597,
+      "stopDistance": 0.02600298,
       "plannedStake": 6.111,
-      "plannedNotional": 177.134279,
-      "plannedLeverage": 0.2899,
+      "plannedNotional": 177.222211,
+      "plannedLeverage": 0.29,
       "candles": [
-        [
-          1797667200000,
-          0.7984,
-          0.8026,
-          0.7923,
-          0.7992
-        ],
         [
           1797681600000,
           0.7992,
@@ -5307,39 +5325,39 @@
           0.7593,
           0.7644,
           0.7522,
-          0.7573
+          0.7549
+        ],
+        [
+          1798545600000,
+          0.7548,
+          0.755,
+          0.7539,
+          0.7541
         ]
       ]
     },
     "BNBUSDT": {
-      "price": 460.67,
-      "barClose": 1798531200000,
+      "price": 459.38,
+      "barClose": 1798545600000,
       "channelHigh": 473.48,
       "channelLow": 451.66,
-      "relVolume": 0.926,
+      "relVolume": 1.13,
       "volumeLookbackCandidates": {
-        "10": 0.843,
-        "15": 0.958,
-        "20": 0.926,
-        "30": 0.756,
-        "40": 0.694
+        "10": 1.066,
+        "15": 1.137,
+        "20": 1.13,
+        "30": 0.928,
+        "40": 0.853
       },
-      "fundingRate": 6.067e-05,
+      "fundingRate": 6.2e-05,
       "trendSide": "SHORT",
-      "trendClose": 48485.4,
-      "trendEma": 51335.957272,
-      "stopDistance": 11.86190551,
+      "trendClose": 48266.1,
+      "trendEma": 51305.410597,
+      "stopDistance": 11.71176941,
       "plannedStake": 6.111,
-      "plannedNotional": 237.327325,
-      "plannedLeverage": 0.3884,
+      "plannedNotional": 239.696584,
+      "plannedLeverage": 0.3922,
       "candles": [
-        [
-          1797667200000,
-          456.53,
-          457.95,
-          453.77,
-          455.71
-        ],
         [
           1797681600000,
           455.71,
@@ -5758,39 +5776,39 @@
           460.91,
           463.98,
           459.1,
-          460.67
+          459.87
+        ],
+        [
+          1798545600000,
+          459.86,
+          460.03,
+          459.28,
+          459.38
         ]
       ]
     },
     "SOLUSDT": {
-      "price": 59.64,
-      "barClose": 1798531200000,
-      "channelHigh": 61.52,
+      "price": 59.45,
+      "barClose": 1798545600000,
+      "channelHigh": 61.32,
       "channelLow": 58.0,
-      "relVolume": 0.721,
+      "relVolume": 0.851,
       "volumeLookbackCandidates": {
-        "10": 0.614,
-        "15": 0.721,
-        "20": 0.721,
-        "30": 0.608,
-        "40": 0.545
+        "10": 0.751,
+        "15": 0.821,
+        "20": 0.851,
+        "30": 0.706,
+        "40": 0.637
       },
       "fundingRate": 0.0001,
       "trendSide": "SHORT",
-      "trendClose": 48485.4,
-      "trendEma": 51335.957272,
-      "stopDistance": 2.02138545,
+      "trendClose": 48266.1,
+      "trendEma": 51305.410597,
+      "stopDistance": 1.98414363,
       "plannedStake": 6.111,
-      "plannedNotional": 180.302095,
-      "plannedLeverage": 0.295,
+      "plannedNotional": 183.10113,
+      "plannedLeverage": 0.2996,
       "candles": [
-        [
-          1797667200000,
-          60.16,
-          60.65,
-          59.77,
-          60.49
-        ],
         [
           1797681600000,
           60.49,
@@ -6209,7 +6227,14 @@
           59.62,
           60.05,
           59.3,
-          59.64
+          59.52
+        ],
+        [
+          1798545600000,
+          59.52,
+          59.54,
+          59.43,
+          59.45
         ]
       ]
     }
@@ -6223,7 +6248,7 @@
       "totalR": 22.4644
     },
     "rejected": {
-      "count": 58,
+      "count": 59,
       "closed": 52,
       "wins": 6,
       "avgR": -0.436,
