@@ -394,6 +394,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Pas de signal technique clair ni de direction de cassure confirm\u00e9e."
+          },
+          "outcome": {
+            "retPct": 0.247,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -407,6 +411,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Aucun avantage statistique net pour un trade directionnel."
+          },
+          "outcome": {
+            "retPct": 1.22,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -420,6 +428,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Tendance baissi\u00e8re molle mais manque de dynamique pour un court terme."
+          },
+          "outcome": {
+            "retPct": -0.421,
+            "hit": true
           }
         },
         "BNBUSDT": {
@@ -433,6 +445,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Pas d'opportunit\u00e9 avec un risk/reward favorable."
+          },
+          "outcome": {
+            "retPct": -0.221,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -446,6 +462,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "R\u00e9gime technique neutre ne justifiant pas de position."
+          },
+          "outcome": {
+            "retPct": 0.688,
+            "hit": null
           }
         }
       },
@@ -1001,17 +1021,121 @@
         "totalTokenCount": 5602
       },
       "estimatedCostUsd": 0.00727
+    },
+    {
+      "barClose": 1798617600000,
+      "requestedAt": 1798617738432,
+      "analyzedAt": 1798617741984,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "horizonHours": 24,
+      "macro": "Analyse technique pure (donn\u00e9es OHLCV 4H, EMA, RSI, ATR). Aucun flux externe ou actualit\u00e9 fondamentale inclus.",
+      "strategyProposal": {
+        "regime": "range",
+        "confidence": 45,
+        "reason": "Les cours \u00e9voluent sous l'EMA 200 avec une volatilit\u00e9 mod\u00e9r\u00e9e et des RSI proches de 50, sugg\u00e9rant une absence de tendance directionnelle claire.",
+        "parameters": {
+          "channelBars": 20,
+          "trailBars": 10,
+          "stopAtr": 2.0,
+          "trendEma": 200,
+          "volumeLookback": 20,
+          "volumeMultiple": 2.0,
+          "maxFundingRate": 0.0003
+        },
+        "effectiveForBarClose": 1798632000000
+      },
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Le prix oscille autour de l'EMA 20 avec un RSI neutre \u00e0 50.4, sans signal de rupture des canaux.",
+          "risks": "Fausse cassure potentielle dans les bornes du canal 20 p\u00e9riodes.",
+          "price0": 48605.1,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Pas d'edge directionnel clair, le prix est confin\u00e9 dans son canal."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "UP",
+          "probUp": 52,
+          "reason": "L\u00e9ger biais haussier avec un RSI \u00e0 54.5 et un volume en hausse sur la derni\u00e8re bougie.",
+          "risks": "R\u00e9sistance proche du canal haut \u00e0 1618.",
+          "price0": 1574.4,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Rapprochement des r\u00e9sistances techniques sans cassure valid\u00e9e."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 45,
+          "reason": "RSI baissier \u00e0 38.9, prix sous les EMA 20 et 50.",
+          "risks": "Position SHORT d\u00e9j\u00e0 active, risque de rebond sur le support du canal bas.",
+          "price0": 0.7561,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short d\u00e9j\u00e0 ouverte sur cet actif, aucun trade suppl\u00e9mentaire autoris\u00e9."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 50,
+          "reason": "Indicateurs techniques neutres, RSI \u00e0 48.7 et cours proche de l'EMA 20.",
+          "risks": "Faible amplitude des mouvements r\u00e9cents.",
+          "price0": 459.89,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Absence de configuration technique exploitable."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "UP",
+          "probUp": 52,
+          "reason": "RSI \u00e0 52.6 et prix au-dessus de l'EMA 20, volume en l\u00e9g\u00e8re expansion.",
+          "risks": "Proximit\u00e9 du canal sup\u00e9rieur 20 p\u00e9riodes.",
+          "price0": 60.04,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Ratio rendement/risque insuffisant \u00e0 l'approche de la borne haute."
+          }
+        }
+      },
+      "queries": [],
+      "sources": [],
+      "grounding": {
+        "keys": [],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4523,
+        "candidatesTokenCount": 1040,
+        "totalTokenCount": 5563
+      },
+      "estimatedCostUsd": 0.007122
     }
   ],
   "attempts": {
-    "1798588800000": 1,
-    "1798603200000": 1
+    "1798603200000": 1,
+    "1798617600000": 1
   },
   "budget": {
     "monthUtc": "2026-12",
-    "calls": 9,
-    "reservedUsd": 0.18,
-    "estimatedUsd": 0.064496,
+    "calls": 10,
+    "reservedUsd": 0.2,
+    "estimatedUsd": 0.071618,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
     "limitUsd": 4.0,
@@ -1037,22 +1161,22 @@
         "conviction": 55,
         "reason": "Entr\u00e9e en vente suite au breakout baissier valid\u00e9 sous le canal 20 p\u00e9riodes.",
         "exitBy": 1798732800000,
-        "lastBar": 1798588800000,
-        "markR": -0.2293,
-        "markPrice": 0.7566
+        "lastBar": 1798603200000,
+        "markR": -0.2357,
+        "markPrice": 0.7568
       }
     ],
     "trades": [],
     "entryAfterAnalysisSince": 1798493431149
   },
-  "generatedAt": 1798616812393,
+  "generatedAt": 1798617738432,
   "model": "gemini-3.5-flash-lite",
   "horizonHours": 24,
   "lastRun": {
-    "at": 1798616812393,
-    "status": "up-to-date",
+    "at": 1798617738432,
+    "status": "ok",
     "error": null,
-    "barClose": 1798603200000
+    "barClose": 1798617600000
   },
   "parameterPortfolio": {
     "version": 1,
@@ -1108,6 +1232,10 @@
       {
         "t": 1798603200000,
         "equity": 500.0
+      },
+      {
+        "t": 1798617600000,
+        "equity": 500.0
       }
     ],
     "skipped": 0,
@@ -1126,13 +1254,13 @@
       "skipped": 0
     },
     "lastRun": {
-      "at": 1798616812393,
+      "at": 1798617738432,
       "status": "ok",
-      "processedBars": 0,
-      "barClose": 1798603200000,
+      "processedBars": 1,
+      "barClose": 1798617600000,
       "mode": "forward-only paper"
     },
-    "lastProcessedBar": 1798603200000,
+    "lastProcessedBar": 1798617600000,
     "referenceParameters": {
       "channelBars": 20,
       "trailBars": 10,
@@ -1213,6 +1341,10 @@
         {
           "t": 1798603200000,
           "equity": 500.0
+        },
+        {
+          "t": 1798617600000,
+          "equity": 500.0
         }
       ],
       "skipped": 0,
@@ -1231,10 +1363,10 @@
         "skipped": 0
       },
       "lastRun": {
-        "at": 1798616812393,
+        "at": 1798617738432,
         "status": "ok",
-        "processedBars": 0,
-        "barClose": 1798603200000,
+        "processedBars": 1,
+        "barClose": 1798617600000,
         "mode": "fixed reference / forward-only paper"
       }
     },
