@@ -270,6 +270,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Pas de signal technique clair ni de cassure de canal significative."
+          },
+          "outcome": {
+            "retPct": -2.558,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -283,6 +287,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Configuration technique neutre sans avantage directionnel."
+          },
+          "outcome": {
+            "retPct": -2.792,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -296,6 +304,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Tendance baissi\u00e8re \u00e0 court terme mais manque de cassure nette pour un trade."
+          },
+          "outcome": {
+            "retPct": -3.122,
+            "hit": true
           }
         },
         "BNBUSDT": {
@@ -309,6 +321,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Absence de catalyseur technique pour une position."
+          },
+          "outcome": {
+            "retPct": -1.993,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -322,6 +338,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Pas d'opportunit\u00e9 directionnelle \u00e9vidente."
+          },
+          "outcome": {
+            "retPct": -1.975,
+            "hit": null
           }
         }
       },
@@ -877,17 +897,121 @@
         "totalTokenCount": 5572
       },
       "estimatedCostUsd": 0.007111
+    },
+    {
+      "barClose": 1798603200000,
+      "requestedAt": 1798603340687,
+      "analyzedAt": 1798603344079,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "horizonHours": 24,
+      "macro": "Analyse technique pure uniquement. Pas de flux ETF, de nouvelles ou de donn\u00e9es carnets d'ordres.",
+      "strategyProposal": {
+        "regime": "uncertain",
+        "confidence": 40,
+        "reason": "Le march\u00e9 oscille pr\u00e8s des EMA \u00e0 court terme sans tendance claire, le prix du BTC reste sous l'EMA200. Param\u00e8tres par d\u00e9faut maintenus en l'absence de signal directionnel fort.",
+        "parameters": {
+          "channelBars": 20,
+          "trailBars": 10,
+          "stopAtr": 2.0,
+          "trendEma": 200,
+          "volumeLookback": 20,
+          "volumeMultiple": 2.0,
+          "maxFundingRate": 0.0003
+        },
+        "effectiveForBarClose": 1798617600000
+      },
+      "assets": {
+        "BTCUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "Le prix est sous les EMA 20 et 50 ainsi que sous l'EMA 200, RSI \u00e0 42. L\u00e9g\u00e8re pression vendeuse sans rupture des supports majeurs.",
+          "risks": "Volatilit\u00e9 potentielle si cassure des plus bas r\u00e9cents ou rebond sur le bas du canal.",
+          "price0": 47872.9,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Pas de signal de cassure net ni de tendance claire \u00e0 exploiter sur cette bougie."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "\u00c9volution similaire \u00e0 BTC, sous les EMA 20 et 50, RSI \u00e0 44.1, pas de dynamique claire.",
+          "risks": "Risque de poursuite de la baisse si cassure du canal bas.",
+          "price0": 1538.36,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Absence de configuration technique favorable pour un trade directionnel."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 40,
+          "reason": "RSI faible \u00e0 32.2, cours sous les EMA 20/50. Position short d\u00e9j\u00e0 ouverte en cours de gestion.",
+          "risks": "Position short active, risque de rebond technique sur le support proche.",
+          "price0": 0.7479,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position d\u00e9j\u00e0 ouverte sur cet actif, aucun nouveau trade autoris\u00e9."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 48,
+          "reason": "Consolidation au sein du canal 20 p\u00e9riodes, RSI \u00e0 40.6, volume faible.",
+          "risks": "Fausse cassure dans un march\u00e9 sans direction affirm\u00e9e.",
+          "price0": 454.87,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Pas d'avantage statistique mesurable aux niveaux actuels."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "NEUTRAL",
+          "probUp": 49,
+          "reason": "\u00c9volution lat\u00e9rale au centre du canal, RSI neutre \u00e0 44.7, volumes mod\u00e9r\u00e9s.",
+          "risks": "Ind\u00e9cision globale sur les altcoins majeurs.",
+          "price0": 59.07,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Attente d'une sortie nette de range avant d'engager du capital."
+          }
+        }
+      },
+      "queries": [],
+      "sources": [],
+      "grounding": {
+        "keys": [],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 4530,
+        "candidatesTokenCount": 1072,
+        "totalTokenCount": 5602
+      },
+      "estimatedCostUsd": 0.00727
     }
   ],
   "attempts": {
-    "1798574400000": 1,
-    "1798588800000": 1
+    "1798588800000": 1,
+    "1798603200000": 1
   },
   "budget": {
     "monthUtc": "2026-12",
-    "calls": 8,
-    "reservedUsd": 0.16,
-    "estimatedUsd": 0.057226,
+    "calls": 9,
+    "reservedUsd": 0.18,
+    "estimatedUsd": 0.064496,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
     "limitUsd": 4.0,
@@ -913,22 +1037,22 @@
         "conviction": 55,
         "reason": "Entr\u00e9e en vente suite au breakout baissier valid\u00e9 sous le canal 20 p\u00e9riodes.",
         "exitBy": 1798732800000,
-        "lastBar": 1798574400000,
-        "markR": -0.035,
-        "markPrice": 0.7505
+        "lastBar": 1798588800000,
+        "markR": 0.051,
+        "markPrice": 0.7478
       }
     ],
     "trades": [],
     "entryAfterAnalysisSince": 1798493431149
   },
-  "generatedAt": 1798602404650,
+  "generatedAt": 1798603340687,
   "model": "gemini-3.5-flash-lite",
   "horizonHours": 24,
   "lastRun": {
-    "at": 1798602404650,
-    "status": "up-to-date",
+    "at": 1798603340687,
+    "status": "ok",
     "error": null,
-    "barClose": 1798588800000
+    "barClose": 1798603200000
   },
   "parameterPortfolio": {
     "version": 1,
@@ -980,6 +1104,10 @@
       {
         "t": 1798588800000,
         "equity": 500.0
+      },
+      {
+        "t": 1798603200000,
+        "equity": 500.0
       }
     ],
     "skipped": 0,
@@ -998,13 +1126,13 @@
       "skipped": 0
     },
     "lastRun": {
-      "at": 1798602404650,
+      "at": 1798603340687,
       "status": "ok",
-      "processedBars": 0,
-      "barClose": 1798588800000,
+      "processedBars": 1,
+      "barClose": 1798603200000,
       "mode": "forward-only paper"
     },
-    "lastProcessedBar": 1798588800000,
+    "lastProcessedBar": 1798603200000,
     "referenceParameters": {
       "channelBars": 20,
       "trailBars": 10,
@@ -1081,6 +1209,10 @@
         {
           "t": 1798588800000,
           "equity": 500.0
+        },
+        {
+          "t": 1798603200000,
+          "equity": 500.0
         }
       ],
       "skipped": 0,
@@ -1099,10 +1231,10 @@
         "skipped": 0
       },
       "lastRun": {
-        "at": 1798602404650,
+        "at": 1798603340687,
         "status": "ok",
-        "processedBars": 0,
-        "barClose": 1798588800000,
+        "processedBars": 1,
+        "barClose": 1798603200000,
         "mode": "fixed reference / forward-only paper"
       }
     },
