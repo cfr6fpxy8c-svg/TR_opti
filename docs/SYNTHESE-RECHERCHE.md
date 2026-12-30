@@ -3230,3 +3230,12 @@ Cette recommandation est architecturale, pas une affirmation de rendement attend
 - Le miroir Binance Demo actuellement câblé sur le portefeuille 2 ATR est un banc d'essai d'exécution, pas un choix définitif de stratégie. Si 1,5 ATR offre la meilleure performance nette et passe les contraintes de risque, le connecteur doit être adapté et vérifié avant le pilote.
 - État au 29/12/2026 : trois trades Demo ont été clôturés, tous perdants, avec zéro position ouverte et rapprochement réussi lors du dernier état vérifié. Échantillon insuffisant pour conclure sur la rentabilité. Le calcul du PnL par trade doit encore inclure le funding et le chemin Demo doit échouer de façon bloquante en cas d'erreur critique avant d'autoriser le réel.
 - Aucun ordre réel n'est autorisé par cette roadmap. La date cible ne prime jamais sur les gates de sécurité.
+
+
+## Index de recherche — 30 décembre 2026
+
+- [Archive de recherche du 30 décembre 2026](../research/alerts/2026-12-30.md) — approfondissement de POL-01 crypto et de la réversion overnight actions via détecteur de saut; aucun candidat inédit prêt à tester.
+- [Registre crypto](../research/knowledge/REGISTRE-CRYPTO.md) — ajout de l'alerte du 30/12; POL-01 reste NEEDS_MORE_EVIDENCE.
+- [Registre actions US](../research/knowledge/REGISTRE-ACTIONS-US.md) — ajout de l'alerte du 30/12; la réversion après gap reste NEEDS_MORE_EVIDENCE.
+- Priorité documentaire du jour : actions US, car l'étude primaire ouverte permet de formaliser une comparaison détecteur BNS vs seuil de gap, sans prétendre que la stratégie TR_opti est validée.
+- Aucun backtest ni chiffre de performance TR_opti produit; aucun code, secret, runtime ou paramètre actif modifié.
