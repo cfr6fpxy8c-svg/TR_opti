@@ -3249,3 +3249,10 @@ Cette recommandation est architecturale, pas une affirmation de rendement attend
 - Priorité documentaire du jour : actions US, car l'article primaire accessible décrit un détecteur de saut et un protocole d'étude identifiables. Cela ne constitue pas une validation de la stratégie TR_opti.
 - La veille Talos du 30/12/2026 est descriptive de la structure crypto récente, pas une preuve de rentabilité. Les deux README de résultats du 16/11 renvoient 404 aux chemins testés; l'historique correspondant reste partiellement inaccessible.
 - Aucun backtest ni chiffre de performance TR_opti produit; aucun code, secret, runtime ou paramètre actif modifié.
+
+
+## Univers sectoriel IA — actions US — 31 décembre 2026
+
+- [Univers sectoriel de recherche actions US : IA et infrastructures](../research/knowledge/UNIVERS-ACTIONS-US-SECTORIEL.md) — univers V1 de fournisseurs d’accélérateurs, mémoire, fabrication, réseau/optique, alimentation/refroidissement, plus valeurs hyperscalers servant de sources de catalyseurs.
+- La première étape est d’appliquer et comparer les spécifications existantes ORB et momentum relatif à cet univers, avec ablations des filtres sectoriels. Une hypothèse distincte à approfondir ensuite : transmission d’une surprise de capex hyperscaler aux fournisseurs.
+- Statut : cadrage documentaire uniquement. Aucun backtest, résultat de performance, décision d’achat ou changement de stratégie active.
