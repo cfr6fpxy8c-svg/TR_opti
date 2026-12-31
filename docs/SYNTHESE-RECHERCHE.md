@@ -3239,3 +3239,13 @@ Cette recommandation est architecturale, pas une affirmation de rendement attend
 - [Registre actions US](../research/knowledge/REGISTRE-ACTIONS-US.md) — ajout de l'alerte du 30/12; la réversion après gap reste NEEDS_MORE_EVIDENCE.
 - Priorité documentaire du jour : actions US, car l'étude primaire ouverte permet de formaliser une comparaison détecteur BNS vs seuil de gap, sans prétendre que la stratégie TR_opti est validée.
 - Aucun backtest ni chiffre de performance TR_opti produit; aucun code, secret, runtime ou paramètre actif modifié.
+
+
+## Index de recherche — 31 décembre 2026
+
+- [Archive de recherche du 31 décembre 2026](../research/alerts/2026-12-31.md) — approfondissement sans candidat inédit : crypto POL-01 (surprise CPI vs prix seul) et actions US (réplication du détecteur BNS pour la réversion après gap).
+- [Registre crypto](../research/knowledge/REGISTRE-CRYPTO.md) — entrée `ALERTE-2026-12-31-CRYPTO`; statut NEEDS_MORE_EVIDENCE, source scientifique consultée ne testant pas directement le signal CPI.
+- [Registre actions US](../research/knowledge/REGISTRE-ACTIONS-US.md) — entrée `ALERTE-2026-12-31-US`; statut NEEDS_MORE_EVIDENCE, étude primaire BNS identifiée mais réplication exacte encore nécessaire.
+- Priorité documentaire du jour : actions US, car l'article primaire accessible décrit un détecteur de saut et un protocole d'étude identifiables. Cela ne constitue pas une validation de la stratégie TR_opti.
+- La veille Talos du 30/12/2026 est descriptive de la structure crypto récente, pas une preuve de rentabilité. Les deux README de résultats du 16/11 renvoient 404 aux chemins testés; l'historique correspondant reste partiellement inaccessible.
+- Aucun backtest ni chiffre de performance TR_opti produit; aucun code, secret, runtime ou paramètre actif modifié.
