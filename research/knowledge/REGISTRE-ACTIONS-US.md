@@ -31,3 +31,10 @@ Un statut « documenté » ne signifie ni implémentation, ni test réalisé, ni
 
 
 | ALERTE-2026-12-30-US | Approfondissement de la réversion après gap : détecteur de saut BNS vs simple seuil de gap | Réversion overnight / microstructure | Actions ordinaires liquides NYSE/Nasdaq ; intraday long-only | NEEDS_MORE_EVIDENCE — approfondissement, pas de nouveau candidat | [Archive 30/12](../alerts/2026-12-30.md) ; [Stübinger & Schneider (2019)](https://www.mdpi.com/1911-8074/12/2/51) | Source primaire ouverte, données S&P 500 constituents 1998–2015 et détecteur BNS; la règle complète n'est pas encore reproduite. Aucun nouveau candidat distinct de 24/12 et 27/12. Dossiers résultats 16/11 non vérifiables aux chemins testés (404), sans conclure qu'ils n'existent pas ailleurs. |
+
+
+## Alerte du 31 décembre 2026
+
+| ID | Candidat / question | Famille | Univers / timeframe | Statut | Trace principale | Décision / commentaire |
+|---|---|---|---|---|---|---|
+| `ALERTE-2026-12-31-US` | Réversion après gap : reproduction fidèle du détecteur BNS et comparaison au simple seuil | Réversion overnight / saut intraday | Constituants historiques S&P 500 dans l'étude; future réplication sur actions ordinaires NYSE/Nasdaq point-in-time | NEEDS_MORE_EVIDENCE — approfondissement, pas de nouveau candidat | [Archive 31/12](../alerts/2026-12-31.md); [Stübinger & Schneider (2019)](https://www.mdpi.com/1911-8074/12/2/51); [spécification ORB](../../docs/STRATEGIE-ACTIONS-ORB-SPEC.md); [momentum relatif](../../docs/STRATEGIE-ACTIONS-US-RELATIVE-STRENGTH-SPEC.md) | Article primaire publié le 01/04/2019, S&P 500 constituents, 1998–2015, données haute fréquence, gap détecté par BNS et modèle jump-diffusion à réversion; résultat publié après coûts mais non transférable à TR_opti. Règle complète à reproduire; percentile 5%, bougie verte, stop 1 ATR et cible 1,5R non validés par cette étude. Résultats du 16/11 non vérifiables aux chemins README testés. Aucun backtest TR_opti. |
