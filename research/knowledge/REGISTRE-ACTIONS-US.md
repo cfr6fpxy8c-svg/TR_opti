@@ -1,6 +1,6 @@
 # Registre de recherche — Actions US
 
-Dernière mise à jour : 2026-12-28  
+Dernière mise à jour : 2026-12-31  
 Un statut « documenté » ne signifie ni implémentation, ni test réalisé, ni rentabilité.
 
 | ID | Candidat / question | Famille | Univers / timeframe | Statut | Trace principale | Décision / commentaire |
@@ -38,3 +38,10 @@ Un statut « documenté » ne signifie ni implémentation, ni test réalisé, ni
 | ID | Candidat / question | Famille | Univers / timeframe | Statut | Trace principale | Décision / commentaire |
 |---|---|---|---|---|---|---|
 | `ALERTE-2026-12-31-US` | Réversion après gap : reproduction fidèle du détecteur BNS et comparaison au simple seuil | Réversion overnight / saut intraday | Constituants historiques S&P 500 dans l'étude; future réplication sur actions ordinaires NYSE/Nasdaq point-in-time | NEEDS_MORE_EVIDENCE — approfondissement, pas de nouveau candidat | [Archive 31/12](../alerts/2026-12-31.md); [Stübinger & Schneider (2019)](https://www.mdpi.com/1911-8074/12/2/51); [spécification ORB](../../docs/STRATEGIE-ACTIONS-ORB-SPEC.md); [momentum relatif](../../docs/STRATEGIE-ACTIONS-US-RELATIVE-STRENGTH-SPEC.md) | Article primaire publié le 01/04/2019, S&P 500 constituents, 1998–2015, données haute fréquence, gap détecté par BNS et modèle jump-diffusion à réversion; résultat publié après coûts mais non transférable à TR_opti. Règle complète à reproduire; percentile 5%, bougie verte, stop 1 ATR et cible 1,5R non validés par cette étude. Résultats du 16/11 non vérifiables aux chemins README testés. Aucun backtest TR_opti. |
+
+
+## Univers sectoriel IA — actions US — 31 décembre 2026
+
+| ID | Candidat / question | Famille | Univers / timeframe | Statut | Trace principale | Décision / commentaire |
+|---|---|---|---|---|---|---|
+| `US-AI-UNIVERSE-2026-12-31` | Définir un univers sectoriel V1 d’actions US exposées à l’IA et à ses infrastructures | Univers de recherche / cadrage préalable | NVDA, AMD, AVGO, MRVL, MU, TSM, ASML, AMAT, LRCX, KLAC, ANET, CIEN, COHR, LITE, VRT, ETN, GEV, PWR, HUBB ; MSFT, AMZN, GOOGL, META et ORCL suivis aussi comme sources de catalyseurs | DOCUMENTÉ — NON TESTÉ | [Univers sectoriel V1](UNIVERS-ACTIONS-US-SECTORIEL.md); [ORB](../../docs/STRATEGIE-ACTIONS-ORB-SPEC.md); [momentum relatif](../../docs/STRATEGIE-ACTIONS-US-RELATIVE-STRENGTH-SPEC.md) | Première étape : comparer les familles ORB et momentum relatif existantes sur un univers liquide et sectoriellement décrit, puis ablater les filtres sectoriels. À approfondir ensuite : surprise de capex hyperscaler vers fournisseurs, seulement si les données événementielles horodatées sont disponibles. La liste n’est pas une recommandation d’achat. Aucun backtest ni chiffre de performance TR_opti. |
