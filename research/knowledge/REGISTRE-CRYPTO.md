@@ -31,3 +31,10 @@ Règle de lecture : ce registre suit les idées et questions de recherche ; un s
 
 
 | ALERTE-2026-12-30-CRYPTO | Approfondissement de POL-01 : surprise CPI horodatée vs prix seul | Événement macro / réaction intraday | BTCUSDT perpétuel ; fenêtre à pré-enregistrer | NEEDS_MORE_EVIDENCE — approfondissement, pas de nouveau candidat | [Archive 30/12](../alerts/2026-12-30.md) ; [fiche POL-01](../../docs/RECHERCHE-POLAIRYX-2026-12-28.md) ; [Hudson & Urquhart](https://link.springer.com/article/10.1007/s10479-019-03357-1) | L'étude Springer ne teste pas le signal CPI; elle avertit sur data-snooping et la faiblesse hors-échantillon BTC. Consensus point-in-time et source événementielle directement pertinente non vérifiée; aucune performance TR_opti. EMA150/175/200 reste au backlog. |
+
+
+## Alerte du 31 décembre 2026
+
+| ID | Candidat / question | Famille | Univers / timeframe | Statut | Trace principale | Décision / commentaire |
+|---|---|---|---|---|---|---|
+| `ALERTE-2026-12-31-CRYPTO` | Approfondissement de POL-01 : surprise CPI point-in-time vs prix seul | Événement macro / réaction intraday | BTCUSDT perpétuel; intraday, fenêtre à pré-enregistrer | NEEDS_MORE_EVIDENCE — approfondissement, pas de nouveau candidat | [Archive 31/12](../alerts/2026-12-31.md); [fiche POL-01 référencée dans le registre](../../docs/RECHERCHE-POLAIRYX-2026-12-28.md) | Hudson & Urquhart (2019/2021) ne testent pas le signal CPI; Talos (30/12/2026) donne une description de marché, pas un signal validé. Consensus CPI horodaté et source primaire directement alignée manquants. Pas de changement sur le backlog EMA150/175/200. Aucun backtest. |
