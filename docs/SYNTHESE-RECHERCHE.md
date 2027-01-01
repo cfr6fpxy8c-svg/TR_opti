@@ -3256,3 +3256,10 @@ Cette recommandation est architecturale, pas une affirmation de rendement attend
 - [Univers sectoriel de recherche actions US : IA et infrastructures](../research/knowledge/UNIVERS-ACTIONS-US-SECTORIEL.md) — univers V1 de fournisseurs d’accélérateurs, mémoire, fabrication, réseau/optique, alimentation/refroidissement, plus valeurs hyperscalers servant de sources de catalyseurs.
 - La première étape est d’appliquer et comparer les spécifications existantes ORB et momentum relatif à cet univers, avec ablations des filtres sectoriels. Une hypothèse distincte à approfondir ensuite : transmission d’une surprise de capex hyperscaler aux fournisseurs.
 - Statut : cadrage documentaire uniquement. Aucun backtest, résultat de performance, décision d’achat ou changement de stratégie active.
+
+
+## Index des alertes quotidiennes — janvier 2027
+
+- [Alerte de recherche du 1er janvier 2027](../research/alerts/2027-01-01.md) — crypto : approfondissement de la prévisibilité du funding comme coût de carry; actions US : ablation du filtre sectoriel sur ORB et momentum relatif. Aucun candidat inédit retenu, aucun backtest.
+- Registres séparés : [crypto](../research/knowledge/REGISTRE-CRYPTO.md) · [actions US](../research/knowledge/REGISTRE-ACTIONS-US.md).
+- Pas de changement sur le test EMA150/175/200 : protocole déjà documenté, en attente du moteur. La réversion après gap actions et la règle crypto de rendement retardé sur 24 h restent NEEDS_MORE_EVIDENCE.
