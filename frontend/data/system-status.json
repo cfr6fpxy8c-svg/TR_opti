@@ -3,11 +3,11 @@
   "health": "HEALTHY",
   "version": "0.1.0",
   "lastScan": {
-    "scheduledAt": 1798839900000,
-    "executedAt": 1798839957327,
+    "scheduledAt": 1798840800000,
+    "executedAt": 1798840885943,
     "trigger": "schedule",
-    "jitterSeconds": 57.3,
-    "durationMs": 15575,
+    "jitterSeconds": 85.9,
+    "durationMs": 11570,
     "status": "OK",
     "universeSize": 1,
     "universeSource": "manual",
@@ -44,13 +44,13 @@
     "apiHealth": "DEGRADED",
     "dataFreshness": {
       "label": "LIVE",
-      "newestCandleCloseMs": 1798839899999,
-      "ageSeconds": 57.3
+      "newestCandleCloseMs": 1798840799999,
+      "ageSeconds": 85.9
     },
     "activeSignals": 0
   },
-  "lastSuccessfulScan": 1798839957327,
-  "nextExpectedScanAt": 1798840800000,
+  "lastSuccessfulScan": 1798840885943,
+  "nextExpectedScanAt": 1798841700000,
   "scanScheduleUtcMinutes": [
     0,
     15,
@@ -58,31 +58,6 @@
     45
   ],
   "logs": [
-    {
-      "ts": 1798796755063,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1798796700000 actual=1798796755057 (jitter 55.1s)"
-    },
-    {
-      "ts": 1798796765676,
-      "level": "info",
-      "msg": "derivatives: funding rates for 986 symbols"
-    },
-    {
-      "ts": 1798796766072,
-      "level": "info",
-      "msg": "rejected 2x duplicate_active (e.g. duplicate active signal (rule 11))"
-    },
-    {
-      "ts": 1798796766072,
-      "level": "info",
-      "msg": "no qualifying setups this scan -- zero signals generated"
-    },
-    {
-      "ts": 1798797706626,
-      "level": "info",
-      "msg": "scan start v0.1.0 scheduled=1798797600000 actual=1798797706619 (jitter 106.6s)"
-    },
     {
       "ts": 1798797716608,
       "level": "info",
@@ -1055,6 +1030,31 @@
     },
     {
       "ts": 1798839972863,
+      "level": "info",
+      "msg": "no qualifying setups this scan -- zero signals generated"
+    },
+    {
+      "ts": 1798840885949,
+      "level": "info",
+      "msg": "scan start v0.1.0 scheduled=1798840800000 actual=1798840885943 (jitter 85.9s)"
+    },
+    {
+      "ts": 1798840897219,
+      "level": "info",
+      "msg": "derivatives: funding rates for 986 symbols"
+    },
+    {
+      "ts": 1798840897474,
+      "level": "info",
+      "msg": "rejected 1x score_below_threshold (e.g. score 28.9 < 50)"
+    },
+    {
+      "ts": 1798840897474,
+      "level": "info",
+      "msg": "rejected 1x symbol_cooldown (e.g. symbol cooldown (rule 12))"
+    },
+    {
+      "ts": 1798840897474,
       "level": "info",
       "msg": "no qualifying setups this scan -- zero signals generated"
     }
