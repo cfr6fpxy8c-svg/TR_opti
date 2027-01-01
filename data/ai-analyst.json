@@ -2086,6 +2086,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Position longue deja ouverte sur cet actif."
+          },
+          "outcome": {
+            "retPct": -3.141,
+            "hit": false
           }
         },
         "ETHUSDT": {
@@ -2099,6 +2103,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Position longue deja ouverte."
+          },
+          "outcome": {
+            "retPct": -1.699,
+            "hit": false
           }
         },
         "XRPUSDT": {
@@ -2112,6 +2120,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Position courte deja en cours."
+          },
+          "outcome": {
+            "retPct": -1.33,
+            "hit": null
           }
         },
         "BNBUSDT": {
@@ -2125,6 +2137,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Position longue deja ouverte."
+          },
+          "outcome": {
+            "retPct": -2.372,
+            "hit": false
           }
         },
         "SOLUSDT": {
@@ -2138,6 +2154,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Position longue deja ouverte."
+          },
+          "outcome": {
+            "retPct": -1.189,
+            "hit": false
           }
         }
       },
@@ -2573,13 +2593,13 @@
     }
   ],
   "attempts": {
-    "1798776000000": 1,
-    "1798790400000": 1
+    "1798790400000": 1,
+    "1798804800000": 1
   },
   "budget": {
     "monthUtc": "2027-01",
-    "calls": 3,
-    "reservedUsd": 0.06,
+    "calls": 4,
+    "reservedUsd": 0.08,
     "estimatedUsd": 0.014953,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
@@ -2606,9 +2626,9 @@
         "conviction": 50,
         "reason": "Tendance haussi\u00e8re saine au-dessus de l'EMA 20.",
         "exitBy": 1798876800000,
-        "lastBar": 1798776000000,
-        "markR": -0.1019,
-        "markPrice": 60.79
+        "lastBar": 1798790400000,
+        "markR": -0.1389,
+        "markPrice": 60.71
       }
     ],
     "trades": [
@@ -2687,14 +2707,14 @@
     ],
     "entryAfterAnalysisSince": 1798493431149
   },
-  "generatedAt": 1798804000734,
+  "generatedAt": 1798804937351,
   "model": "gemini-3.5-flash-lite",
   "horizonHours": 24,
   "lastRun": {
-    "at": 1798804000734,
-    "status": "skipped-late",
-    "error": null,
-    "barClose": 1798790400000
+    "at": 1798804937351,
+    "status": "error",
+    "error": "unparseable JSON: Expecting property name enclosed in double quotes",
+    "barClose": 1798804800000
   },
   "parameterPortfolio": {
     "version": 1,
@@ -2705,10 +2725,10 @@
     "currentParams": {
       "channelBars": 20,
       "trailBars": 10,
-      "stopAtr": 2.0,
+      "stopAtr": 2,
       "trendEma": 200,
       "volumeLookback": 20,
-      "volumeMultiple": 2.0,
+      "volumeMultiple": 2,
       "maxFundingRate": 0.0003
     },
     "positions": [],
@@ -2884,6 +2904,10 @@
       {
         "t": 1798790400000,
         "equity": 484.220248
+      },
+      {
+        "t": 1798804800000,
+        "equity": 484.220248
       }
     ],
     "skipped": 0,
@@ -2902,13 +2926,13 @@
       "skipped": 0
     },
     "lastRun": {
-      "at": 1798804000734,
+      "at": 1798804937351,
       "status": "ok",
-      "processedBars": 0,
-      "barClose": 1798790400000,
+      "processedBars": 1,
+      "barClose": 1798804800000,
       "mode": "forward-only paper"
     },
-    "lastProcessedBar": 1798790400000,
+    "lastProcessedBar": 1798804800000,
     "referenceParameters": {
       "channelBars": 20,
       "trailBars": 10,
@@ -3123,6 +3147,10 @@
         {
           "t": 1798790400000,
           "equity": 484.220248
+        },
+        {
+          "t": 1798804800000,
+          "equity": 484.220248
         }
       ],
       "skipped": 0,
@@ -3141,10 +3169,10 @@
         "skipped": 0
       },
       "lastRun": {
-        "at": 1798804000734,
+        "at": 1798804937351,
         "status": "ok",
-        "processedBars": 0,
-        "barClose": 1798790400000,
+        "processedBars": 1,
+        "barClose": 1798804800000,
         "mode": "fixed reference / forward-only paper"
       }
     },
