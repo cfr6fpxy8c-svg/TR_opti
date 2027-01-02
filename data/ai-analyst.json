@@ -2582,6 +2582,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Ind\u00e9cision technique, prix sous l'EMA 200 (51000) mais sans \u00e9lan baissier confirm\u00e9."
+          },
+          "outcome": {
+            "retPct": -3.933,
+            "hit": null
           }
         },
         "ETHUSDT": {
@@ -2595,6 +2599,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Pas d'avantage statistique suffisant entre les bornes du canal."
+          },
+          "outcome": {
+            "retPct": -3.046,
+            "hit": null
           }
         },
         "XRPUSDT": {
@@ -2608,6 +2616,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Proche du support bas de 10 jours, risque de rebond sur les niveaux actuels (0.7408)."
+          },
+          "outcome": {
+            "retPct": -2.389,
+            "hit": true
           }
         },
         "BNBUSDT": {
@@ -2621,6 +2633,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Aucun signal directionnel clair sur BNB."
+          },
+          "outcome": {
+            "retPct": -3.577,
+            "hit": null
           }
         },
         "SOLUSDT": {
@@ -2634,6 +2650,10 @@
             "action": "NONE",
             "conviction": 0,
             "reason": "Position LONG d\u00e9j\u00e0 ouverte sur cet actif, respect de la r\u00e8gle d'unicit\u00e9."
+          },
+          "outcome": {
+            "retPct": -3.267,
+            "hit": null
           }
         }
       },
@@ -2909,7 +2929,8 @@
             "stop": 49127.57,
             "target": 43706.86,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "ETHUSDT": {
@@ -2926,7 +2947,8 @@
             "stop": 1612.66,
             "target": 1422.79,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "XRPUSDT": {
@@ -2950,7 +2972,8 @@
             "stop": 0.7549,
             "target": 0.6781,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "BNBUSDT": {
@@ -2974,7 +2997,8 @@
             "stop": 462.95,
             "target": 423.35,
             "maxHoldHours": 48,
-            "valid": true
+            "valid": true,
+            "status": "opened"
           }
         },
         "SOLUSDT": {
@@ -3004,17 +3028,132 @@
         "totalTokenCount": 6169
       },
       "estimatedCostUsd": 0.00838
+    },
+    {
+      "barClose": 1798862400000,
+      "requestedAt": 1798862535249,
+      "analyzedAt": 1798862538778,
+      "model": "gemini-3.5-flash-lite",
+      "modelVersion": "gemini-3.5-flash-lite",
+      "horizonHours": 24,
+      "macro": "Analyse technique pure uniquement. Pas de donn\u00e9es macro\u00e9conomiques ou flux externes.",
+      "strategyProposal": {
+        "regime": "trend",
+        "confidence": 75,
+        "reason": "Le march\u00e9 est en tendance baissi\u00e8re sous les EMA cl\u00e9s (EMA 200 \u00e0 50860). RSI survendu mais dynamique baissi\u00e8re forte. Param\u00e8tres conserv\u00e9s proches de la base pour capturer les breakouts baissiers.",
+        "parameters": {
+          "channelBars": 20,
+          "trailBars": 10,
+          "stopAtr": 2.0,
+          "trendEma": 200,
+          "volumeLookback": 20,
+          "volumeMultiple": 1.8,
+          "maxFundingRate": 0.0003
+        },
+        "effectiveForBarClose": 1798876800000
+      },
+      "assets": {
+        "BTCUSDT": {
+          "direction": "DOWN",
+          "probUp": 35,
+          "reason": "Cl\u00f4ture sous EMA 20 et 50, RSI \u00e0 35.1. Pression vendeuse persistante.",
+          "risks": "Risque de rebond technique depuis le support bas du canal (46375).",
+          "price0": 47269.7,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short d\u00e9j\u00e0 ouverte sur cet actif."
+          }
+        },
+        "ETHUSDT": {
+          "direction": "DOWN",
+          "probUp": 38,
+          "reason": "Sous EMA 20/50, RSI faible \u00e0 40.1, rupture r\u00e9cente du canal.",
+          "risks": "Support de canal \u00e0 1524.26 proche.",
+          "price0": 1543.86,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short d\u00e9j\u00e0 ouverte sur cet actif."
+          }
+        },
+        "XRPUSDT": {
+          "direction": "DOWN",
+          "probUp": 30,
+          "reason": "RSI \u00e0 32.4, forte baisse sur 7 jours (-10.02%), volume en hausse sur la derni\u00e8re bougie.",
+          "risks": "Proximit\u00e9 du support 10 jours \u00e0 0.7161.",
+          "price0": 0.7231,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short d\u00e9j\u00e0 ouverte sur cet actif."
+          }
+        },
+        "BNBUSDT": {
+          "direction": "DOWN",
+          "probUp": 35,
+          "reason": "RSI de 35.6, prix sous EMA 20/50, volume \u00e9lev\u00e9 sur la rupture du bas du canal.",
+          "risks": "Support bas 10 jours \u00e0 440.71.",
+          "price0": 449.08,
+          "breakout": null,
+          "trade": {
+            "action": "NONE",
+            "conviction": 0,
+            "reason": "Position short d\u00e9j\u00e0 ouverte sur cet actif."
+          }
+        },
+        "SOLUSDT": {
+          "direction": "DOWN",
+          "probUp": 32,
+          "reason": "Rupture confirm\u00e9e du niveau 58.31 avec volume relatif de 1.404. RSI \u00e0 38.5.",
+          "risks": "Support bas 10 jours \u00e0 57.16 proche du cours actuel (58.03).",
+          "price0": 58.03,
+          "breakout": {
+            "side": "SHORT",
+            "level": 58.31,
+            "decision": "GO",
+            "probTarget": 55,
+            "reason": "Cassure du canal bas \u00e0 58.31 valid\u00e9e avec volume sup\u00e9rieur \u00e0 la moyenne.",
+            "ours": "rejected"
+          },
+          "trade": {
+            "action": "SHORT",
+            "conviction": 70,
+            "reason": "Breakout baissier valid\u00e9 par le volume et la configuration technique des EMA.",
+            "stop": 60.53,
+            "target": 53.53,
+            "maxHoldHours": 72,
+            "valid": true
+          }
+        }
+      },
+      "queries": [],
+      "sources": [],
+      "grounding": {
+        "keys": [],
+        "chunks": 0,
+        "supports": 0
+      },
+      "usage": {
+        "promptTokenCount": 5074,
+        "candidatesTokenCount": 1118,
+        "totalTokenCount": 6192
+      },
+      "estimatedCostUsd": 0.007771
     }
   ],
   "attempts": {
-    "1798833600000": 1,
-    "1798848000000": 1
+    "1798848000000": 1,
+    "1798862400000": 1
   },
   "budget": {
     "monthUtc": "2027-01",
-    "calls": 7,
-    "reservedUsd": 0.14,
-    "estimatedUsd": 0.038701,
+    "calls": 8,
+    "reservedUsd": 0.16,
+    "estimatedUsd": 0.046472,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
     "limitUsd": 4.0,
@@ -3026,7 +3165,76 @@
   "portfolio": {
     "startCapital": 500.0,
     "equity": 474.763413,
-    "positions": [],
+    "positions": [
+      {
+        "id": "BTCUSDT-1798848000000",
+        "symbol": "BTCUSDT",
+        "side": "SHORT",
+        "entryTime": 1798862400000,
+        "entryPrice": 47269.8,
+        "stop": 49127.57,
+        "target": 43706.86,
+        "risk": 1857.7699999999968,
+        "stake": 4.747634,
+        "conviction": 70,
+        "reason": "Signal de rupture baissi\u00e8re confirm\u00e9 par les volumes et la position sous les moyennes mobiles cl\u00e9s.",
+        "exitBy": 1799035200000,
+        "lastBar": 1798862399999,
+        "markR": 0.0363,
+        "markPrice": 47202.4
+      },
+      {
+        "id": "ETHUSDT-1798848000000",
+        "symbol": "ETHUSDT",
+        "side": "SHORT",
+        "entryTime": 1798862400000,
+        "entryPrice": 1543.85,
+        "stop": 1612.66,
+        "target": 1422.79,
+        "risk": 68.81000000000017,
+        "stake": 4.747634,
+        "conviction": 65,
+        "reason": "Impulsion baissi\u00e8re nette sous le canal avec volume de cassure \u00e9lev\u00e9.",
+        "exitBy": 1799035200000,
+        "lastBar": 1798862399999,
+        "markR": 0.036,
+        "markPrice": 1541.37
+      },
+      {
+        "id": "XRPUSDT-1798848000000",
+        "symbol": "XRPUSDT",
+        "side": "SHORT",
+        "entryTime": 1798862400000,
+        "entryPrice": 0.7231,
+        "stop": 0.7549,
+        "target": 0.6781,
+        "risk": 0.03180000000000005,
+        "stake": 4.747634,
+        "conviction": 65,
+        "reason": "Sortie de canal baissi\u00e8re nette avec volume significatif.",
+        "exitBy": 1799035200000,
+        "lastBar": 1798862399999,
+        "markR": 0.0314,
+        "markPrice": 0.7221
+      },
+      {
+        "id": "BNBUSDT-1798848000000",
+        "symbol": "BNBUSDT",
+        "side": "SHORT",
+        "entryTime": 1798862400000,
+        "entryPrice": 449.09,
+        "stop": 462.95,
+        "target": 423.35,
+        "risk": 13.860000000000014,
+        "stake": 4.747634,
+        "conviction": 65,
+        "reason": "Rupture baissi\u00e8re valide sous le support du canal.",
+        "exitBy": 1799035200000,
+        "lastBar": 1798862399999,
+        "markR": 0.0563,
+        "markPrice": 448.31
+      }
+    ],
     "trades": [
       {
         "id": "XRPUSDT-1798545600000",
@@ -3139,14 +3347,14 @@
     ],
     "entryAfterAnalysisSince": 1798493431149
   },
-  "generatedAt": 1798861601053,
+  "generatedAt": 1798862535249,
   "model": "gemini-3.5-flash-lite",
   "horizonHours": 24,
   "lastRun": {
-    "at": 1798861601053,
-    "status": "up-to-date",
+    "at": 1798862535249,
+    "status": "ok",
     "error": null,
-    "barClose": 1798848000000
+    "barClose": 1798862400000
   },
   "parameterPortfolio": {
     "version": 1,
@@ -3155,12 +3363,12 @@
     "startCapital": 500.0,
     "equity": 484.22024831,
     "currentParams": {
-      "channelBars": 20,
-      "trailBars": 10,
+      "channelBars": 15,
+      "trailBars": 8,
       "stopAtr": 2.0,
       "trendEma": 200,
       "volumeLookback": 20,
-      "volumeMultiple": 2.0,
+      "volumeMultiple": 1.8,
       "maxFundingRate": 0.0003
     },
     "positions": [
@@ -3187,8 +3395,8 @@
         },
         "fundingPaid": 0.0,
         "lastFundingTs": 1798848000000,
-        "markPrice": 0.7293,
-        "markR": 0.0
+        "markPrice": 0.7231,
+        "markR": 0.2417
       },
       {
         "id": "AI-PARAM-BNBUSDT-1798848000000",
@@ -3213,8 +3421,8 @@
         },
         "fundingPaid": 0.0,
         "lastFundingTs": 1798848000000,
-        "markPrice": 449.74,
-        "markR": 0.0
+        "markPrice": 449.08,
+        "markR": 0.0501
       }
     ],
     "pending": [],
@@ -3405,6 +3613,10 @@
       {
         "t": 1798848000000,
         "equity": 484.220248
+      },
+      {
+        "t": 1798862400000,
+        "equity": 485.633203
       }
     ],
     "skipped": 0,
@@ -3415,21 +3627,21 @@
       "avgR": -1.052,
       "totalR": -3.156,
       "realizedPnl": -15.779752,
-      "equityMarked": 484.220248,
-      "returnPct": -3.156,
+      "equityMarked": 485.633203,
+      "returnPct": -2.8734,
       "maxDrawdownPct": 3.201,
       "openPositions": 2,
       "pending": 0,
       "skipped": 0
     },
     "lastRun": {
-      "at": 1798861601053,
+      "at": 1798862535249,
       "status": "ok",
-      "processedBars": 0,
-      "barClose": 1798848000000,
+      "processedBars": 1,
+      "barClose": 1798862400000,
       "mode": "forward-only paper"
     },
-    "lastProcessedBar": 1798848000000,
+    "lastProcessedBar": 1798862400000,
     "referenceParameters": {
       "channelBars": 20,
       "trailBars": 10,
@@ -3495,8 +3707,8 @@
           },
           "fundingPaid": 0.0,
           "lastFundingTs": 1798848000000,
-          "markPrice": 0.7293,
-          "markR": 0.0
+          "markPrice": 0.7231,
+          "markR": 0.2417
         },
         {
           "id": "AI-PARAM-BNBUSDT-1798848000000",
@@ -3521,8 +3733,8 @@
           },
           "fundingPaid": 0.0,
           "lastFundingTs": 1798848000000,
-          "markPrice": 449.74,
-          "markR": 0.0
+          "markPrice": 449.08,
+          "markR": 0.0501
         }
       ],
       "pending": [],
@@ -3713,6 +3925,10 @@
         {
           "t": 1798848000000,
           "equity": 484.220248
+        },
+        {
+          "t": 1798862400000,
+          "equity": 485.633203
         }
       ],
       "skipped": 0,
@@ -3723,25 +3939,25 @@
         "avgR": -1.052,
         "totalR": -3.156,
         "realizedPnl": -15.779752,
-        "equityMarked": 484.220248,
-        "returnPct": -3.156,
+        "equityMarked": 485.633203,
+        "returnPct": -2.8734,
         "maxDrawdownPct": 3.201,
         "openPositions": 2,
         "pending": 0,
         "skipped": 0
       },
       "lastRun": {
-        "at": 1798861601053,
+        "at": 1798862535249,
         "status": "ok",
-        "processedBars": 0,
-        "barClose": 1798848000000,
+        "processedBars": 1,
+        "barClose": 1798862400000,
         "mode": "fixed reference / forward-only paper"
       }
     },
     "comparison": {
       "sameStartCapital": true,
-      "adaptiveReturnPct": -3.156,
-      "referenceReturnPct": -3.156,
+      "adaptiveReturnPct": -2.8734,
+      "referenceReturnPct": -2.8734,
       "returnDeltaPct": 0.0,
       "adaptiveTrades": 3,
       "referenceTrades": 3,
