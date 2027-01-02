@@ -3258,13 +3258,13 @@
     }
   ],
   "attempts": {
-    "1798862400000": 1,
-    "1798876800000": 1
+    "1798876800000": 1,
+    "1798891200000": 1
   },
   "budget": {
     "monthUtc": "2027-01",
-    "calls": 9,
-    "reservedUsd": 0.18,
+    "calls": 10,
+    "reservedUsd": 0.2,
     "estimatedUsd": 0.054462,
     "maxCallsPerMonth": 200,
     "reservedCostPerCallUsd": 0.02,
@@ -3291,9 +3291,9 @@
         "conviction": 70,
         "reason": "Signal de rupture baissi\u00e8re confirm\u00e9 par les volumes et la position sous les moyennes mobiles cl\u00e9s.",
         "exitBy": 1799035200000,
-        "lastBar": 1798862400000,
-        "markR": 0.0746,
-        "markPrice": 47131.2
+        "lastBar": 1798876800000,
+        "markR": 0.0762,
+        "markPrice": 47128.2
       },
       {
         "id": "ETHUSDT-1798848000000",
@@ -3308,9 +3308,9 @@
         "conviction": 65,
         "reason": "Impulsion baissi\u00e8re nette sous le canal avec volume de cassure \u00e9lev\u00e9.",
         "exitBy": 1799035200000,
-        "lastBar": 1798862400000,
-        "markR": 0.2158,
-        "markPrice": 1529.0
+        "lastBar": 1798876800000,
+        "markR": 0.1879,
+        "markPrice": 1530.92
       },
       {
         "id": "XRPUSDT-1798848000000",
@@ -3325,9 +3325,9 @@
         "conviction": 65,
         "reason": "Sortie de canal baissi\u00e8re nette avec volume significatif.",
         "exitBy": 1799035200000,
-        "lastBar": 1798862400000,
-        "markR": 0.0881,
-        "markPrice": 0.7203
+        "lastBar": 1798876800000,
+        "markR": 0.066,
+        "markPrice": 0.721
       },
       {
         "id": "BNBUSDT-1798848000000",
@@ -3342,9 +3342,9 @@
         "conviction": 65,
         "reason": "Rupture baissi\u00e8re valide sous le support du canal.",
         "exitBy": 1799035200000,
-        "lastBar": 1798862400000,
-        "markR": -0.0649,
-        "markPrice": 449.99
+        "lastBar": 1798876800000,
+        "markR": -0.0722,
+        "markPrice": 450.09
       },
       {
         "id": "SOLUSDT-1798862400000",
@@ -3359,7 +3359,7 @@
         "conviction": 70,
         "reason": "Breakout baissier valid\u00e9 par le volume et la configuration technique des EMA.",
         "exitBy": 1799136000000,
-        "lastBar": 1798876799999,
+        "lastBar": 1798876800000,
         "markR": -0.1148,
         "markPrice": 57.6
       }
@@ -3476,14 +3476,14 @@
     ],
     "entryAfterAnalysisSince": 1798493431149
   },
-  "generatedAt": 1798890398722,
+  "generatedAt": 1798891333812,
   "model": "gemini-3.5-flash-lite",
   "horizonHours": 24,
   "lastRun": {
-    "at": 1798890398722,
-    "status": "up-to-date",
-    "error": null,
-    "barClose": 1798876800000
+    "at": 1798891333812,
+    "status": "error",
+    "error": "unparseable JSON: Expecting property name enclosed in double quotes",
+    "barClose": 1798891200000
   },
   "parameterPortfolio": {
     "version": 1,
@@ -3497,7 +3497,7 @@
       "stopAtr": 2.0,
       "trendEma": 200,
       "volumeLookback": 20,
-      "volumeMultiple": 1.8,
+      "volumeMultiple": 2.0,
       "maxFundingRate": 0.0003
     },
     "positions": [
@@ -3524,8 +3524,8 @@
         },
         "fundingPaid": 0.011947563503630838,
         "lastFundingTs": 1798876800000,
-        "markPrice": 0.7153,
-        "markR": 0.5458
+        "markPrice": 0.7207,
+        "markR": 0.3353
       },
       {
         "id": "AI-PARAM-BNBUSDT-1798848000000",
@@ -3550,8 +3550,8 @@
         },
         "fundingPaid": 0.0,
         "lastFundingTs": 1798876800000,
-        "markPrice": 445.54,
-        "markR": 0.3188
+        "markPrice": 450.22,
+        "markR": -0.0364
       }
     ],
     "pending": [],
@@ -3750,6 +3750,10 @@
       {
         "t": 1798876800000,
         "equity": 488.394869
+      },
+      {
+        "t": 1798891200000,
+        "equity": 485.655635
       }
     ],
     "skipped": 0,
@@ -3760,21 +3764,21 @@
       "avgR": -1.052,
       "totalR": -3.156,
       "realizedPnl": -15.779752,
-      "equityMarked": 488.394869,
-      "returnPct": -2.321,
+      "equityMarked": 485.655635,
+      "returnPct": -2.8689,
       "maxDrawdownPct": 3.201,
       "openPositions": 2,
       "pending": 0,
       "skipped": 0
     },
     "lastRun": {
-      "at": 1798890398722,
+      "at": 1798891333812,
       "status": "ok",
-      "processedBars": 0,
-      "barClose": 1798876800000,
+      "processedBars": 1,
+      "barClose": 1798891200000,
       "mode": "forward-only paper"
     },
-    "lastProcessedBar": 1798876800000,
+    "lastProcessedBar": 1798891200000,
     "referenceParameters": {
       "channelBars": 20,
       "trailBars": 10,
@@ -3840,8 +3844,8 @@
           },
           "fundingPaid": 0.011947563503630838,
           "lastFundingTs": 1798876800000,
-          "markPrice": 0.7153,
-          "markR": 0.5458
+          "markPrice": 0.7207,
+          "markR": 0.3353
         },
         {
           "id": "AI-PARAM-BNBUSDT-1798848000000",
@@ -3866,8 +3870,8 @@
           },
           "fundingPaid": 0.0,
           "lastFundingTs": 1798876800000,
-          "markPrice": 445.54,
-          "markR": 0.3188
+          "markPrice": 450.22,
+          "markR": -0.0364
         }
       ],
       "pending": [],
@@ -4066,6 +4070,10 @@
         {
           "t": 1798876800000,
           "equity": 488.394869
+        },
+        {
+          "t": 1798891200000,
+          "equity": 485.655635
         }
       ],
       "skipped": 0,
@@ -4076,25 +4084,25 @@
         "avgR": -1.052,
         "totalR": -3.156,
         "realizedPnl": -15.779752,
-        "equityMarked": 488.394869,
-        "returnPct": -2.321,
+        "equityMarked": 485.655635,
+        "returnPct": -2.8689,
         "maxDrawdownPct": 3.201,
         "openPositions": 2,
         "pending": 0,
         "skipped": 0
       },
       "lastRun": {
-        "at": 1798890398722,
+        "at": 1798891333812,
         "status": "ok",
-        "processedBars": 0,
-        "barClose": 1798876800000,
+        "processedBars": 1,
+        "barClose": 1798891200000,
         "mode": "fixed reference / forward-only paper"
       }
     },
     "comparison": {
       "sameStartCapital": true,
-      "adaptiveReturnPct": -2.321,
-      "referenceReturnPct": -2.321,
+      "adaptiveReturnPct": -2.8689,
+      "referenceReturnPct": -2.8689,
       "returnDeltaPct": 0.0,
       "adaptiveTrades": 3,
       "referenceTrades": 3,
